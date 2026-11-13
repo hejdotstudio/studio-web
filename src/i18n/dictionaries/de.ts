@@ -30,12 +30,12 @@ export const de: Dictionary = {
     notifications: "Benachrichtigungen",
     dismiss: "Schließen",
     optional: "optional",
-    localTime: "Ortszeit",
     privacy: "Datenschutz",
     terms: "Nutzungsbedingungen",
     cookies: {
       label: "Hinweis zu Cookies",
-      message: "Diese Website verwendet keine Cookies und kein Tracking. Gespeichert wird nur Ihre Sprachwahl – auf Ihrem Gerät.",
+      message:
+        "Diese Website verwendet keine Cookies und kein Tracking. Gespeichert wird nur Ihre Sprachwahl – auf Ihrem Gerät.",
       ok: "Verstanden",
     },
     language: "Sprache",
@@ -48,8 +48,6 @@ export const de: Dictionary = {
     about: "Über uns",
     contact: "Kontakt",
   },
-
-  location: "Ostrava, Tschechien",
 
   suggestion: {
     message: "Diese Seite gibt es auch auf Deutsch.",
@@ -65,8 +63,14 @@ export const de: Dictionary = {
     clients: "Sie vertrauen uns",
     work: { label: "Ausgewählte Arbeiten", title: "Aktuelle Projekte." },
     services: { label: "Leistungen", title: "Vier Dinge, die wir gut können." },
-    process: { label: "So arbeiten wir", title: "Von hej bis live in Wochen, nicht Quartalen." },
-    products: { label: "Unsere Produkte", title: "Wir bauen auch eigene Produkte." },
+    process: {
+      label: "So arbeiten wir",
+      title: "Von hej bis live in Wochen, nicht Quartalen.",
+    },
+    products: {
+      label: "Unsere Produkte",
+      title: "Wir bauen auch eigene Produkte.",
+    },
     reviews: { label: "Stimmen", title: "Wie es ist, mit uns zu arbeiten." },
   },
 
@@ -89,7 +93,8 @@ export const de: Dictionary = {
     metaDescription: "Ausgewählte Kundenprojekte und Produkte von Hej Studio.",
     label: "Arbeiten",
     title: "Ausgewählte Projekte und Produkte.",
-    intro: "Ein paar Dinge, die wir zuletzt gestaltet und gebaut haben – für Kunden und für uns selbst.",
+    intro:
+      "Ein paar Dinge, die wir zuletzt gestaltet und gebaut haben – für Kunden und für uns selbst.",
     filterLabel: "Projekte filtern",
     all: "Alle",
     showing: { one: "# Projekt angezeigt", other: "# Projekte angezeigt" },
@@ -108,7 +113,8 @@ export const de: Dictionary = {
   },
 
   productsPage: {
-    metaDescription: "Produkte, die Hej Studio gestaltet, entwickelt und betreibt.",
+    metaDescription:
+      "Produkte, die Hej Studio gestaltet, entwickelt und betreibt.",
     label: "Produkte",
     title: "Dinge, die wir für uns selbst bauen.",
     intro:
@@ -118,21 +124,27 @@ export const de: Dictionary = {
   },
 
   about: {
-    metaDescription: "Hej Studio ist ein kleines, erfahrenes Softwarestudio. Lerne das Team kennen und erfahre, wie wir arbeiten.",
+    metaDescription:
+      "Hej Studio ist ein kleines, erfahrenes Softwarestudio. Lerne das Team kennen und erfahre, wie wir arbeiten.",
     label: "Über uns",
     title: "Ein kleines Studio mit einer Schwäche für gut gemachte Software.",
     photo: "Studio – Teamfoto",
-    principles: { label: "Prinzipien", title: "Woran wir glauben, in vier Sätzen." },
+    principles: {
+      label: "Prinzipien",
+      title: "Woran wir glauben, in vier Sätzen.",
+    },
     process: { label: "Ablauf", title: "So läuft ein Projekt." },
     team: { label: "Team", title: "Die Menschen, mit denen du arbeitest." },
     teammate: "Teammitglied",
   },
 
   contact: {
-    metaDescription: "Erzähl uns von deinem Projekt. Wir antworten innerhalb von zwei Werktagen.",
+    metaDescription:
+      "Erzähl uns von deinem Projekt. Wir antworten innerhalb von zwei Werktagen.",
     label: "Projekt starten",
     title: "Erzähl uns, was du baust.",
-    intro: "Ein paar Details helfen uns, gut vorbereitet zu sein. Lieber per E-Mail? Schreib an",
+    intro:
+      "Ein paar Details helfen uns, gut vorbereitet zu sein. Lieber per E-Mail? Schreib an",
     faqTitle: "Häufige Fragen",
     fields: {
       services: "Wobei brauchst du Hilfe?",
@@ -143,8 +155,10 @@ export const de: Dictionary = {
       company: "Unternehmen",
       details: "Projektdetails",
     },
-    detailsPlaceholder: "Was baust du, und was würde es zu einem Erfolg machen?",
-    footnote: "Wir antworten innerhalb von zwei Werktagen. Keine Newsletter, niemals.",
+    detailsPlaceholder:
+      "Was baust du, und was würde es zu einem Erfolg machen?",
+    footnote:
+      "Wir antworten innerhalb von zwei Werktagen. Keine Newsletter, niemals.",
     privacyNote: "Wie wir mit deinen Daten umgehen:",
     send: "Anfrage senden",
     sending: "Wird gesendet…",
@@ -159,9 +173,26 @@ export const de: Dictionary = {
       send: "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an #.",
     },
     options: {
-      services: ["Produktdesign", "Web-App", "Mobile App", "KI & Automatisierung", "Langfristige Zusammenarbeit", "Noch unklar"],
-      budgets: ["< 30.000 €", "30.000 – 60.000 €", "60.000 – 120.000 €", "120.000 € +"],
-      timelines: ["So bald wie möglich", "Innerhalb von 3 Monaten", "Später in diesem Jahr", "Nur am Umschauen"],
+      services: [
+        "Produktdesign",
+        "Web-App",
+        "Mobile App",
+        "KI & Automatisierung",
+        "Langfristige Zusammenarbeit",
+        "Noch unklar",
+      ],
+      budgets: [
+        "< 30.000 €",
+        "30.000 – 60.000 €",
+        "60.000 – 120.000 €",
+        "120.000 € +",
+      ],
+      timelines: [
+        "So bald wie möglich",
+        "Innerhalb von 3 Monaten",
+        "Später in diesem Jahr",
+        "Nur am Umschauen",
+      ],
     },
   },
 
@@ -173,11 +204,13 @@ export const de: Dictionary = {
 
   email: {
     subject: "Ihre Nachricht ist angekommen",
-    preview: "Danke für Ihre Anfrage. Wir antworten innerhalb von zwei Werktagen.",
+    preview:
+      "Danke für Ihre Anfrage. Wir antworten innerhalb von zwei Werktagen.",
     greeting: "Hej #!",
     intro:
       "Danke, dass Sie uns von Ihrem Projekt erzählen. Ihre Nachricht ist beim Team, und jemand von uns meldet sich innerhalb von zwei Werktagen, oft schon früher.",
-    replyHint: "Etwas vergessen? Antworten Sie einfach auf diese E-Mail – sie landet direkt bei uns.",
+    replyHint:
+      "Etwas vergessen? Antworten Sie einfach auf diese E-Mail – sie landet direkt bei uns.",
     summary: "Ihre Anfrage",
     signoff: "Bis bald,",
     team: "Das Team von Hej Studio",
@@ -212,22 +245,36 @@ export const de: Dictionary = {
   services: [
     {
       title: "Produktdesign",
-      description: "Research, Abläufe und Interfaces für Produkte, die Menschen jeden Tag nutzen – nicht nur am Launch-Tag.",
+      description:
+        "Research, Abläufe und Interfaces für Produkte, die Menschen jeden Tag nutzen – nicht nur am Launch-Tag.",
       items: ["Discovery", "UX & UI", "Prototyping", "Designsysteme"],
     },
     {
       title: "Web- & Mobile-Apps",
-      description: "Schnelle, barrierefreie Web-Apps und Mobile-Apps, die sich nativ anfühlen – gebaut, um übergeben und weiterentwickelt zu werden.",
-      items: ["Next.js & React", "React Native", "APIs & Backends", "Infrastruktur"],
+      description:
+        "Schnelle, barrierefreie Web-Apps und Mobile-Apps, die sich nativ anfühlen – gebaut, um übergeben und weiterentwickelt zu werden.",
+      items: [
+        "Next.js & React",
+        "React Native",
+        "APIs & Backends",
+        "Infrastruktur",
+      ],
     },
     {
       title: "KI & Automatisierung",
-      description: "Praktische KI, die Routinearbeit abnimmt: Datenextraktion, Assistenten und Agenten mit Menschen im Loop.",
-      items: ["LLM-Funktionen", "Agenten & Workflows", "Evaluation", "Integrationen"],
+      description:
+        "Praktische KI, die Routinearbeit abnimmt: Datenextraktion, Assistenten und Agenten mit Menschen im Loop.",
+      items: [
+        "LLM-Funktionen",
+        "Agenten & Workflows",
+        "Evaluation",
+        "Integrationen",
+      ],
     },
     {
       title: "Langfristige Zusammenarbeit",
-      description: "Ein kleines, erfahrenes Team, das sich deinem anschließt – entwickelt, begleitet und das Produkt in Bewegung hält.",
+      description:
+        "Ein kleines, erfahrenes Team, das sich deinem anschließt – entwickelt, begleitet und das Produkt in Bewegung hält.",
       items: ["Team bei dir", "Produktstrategie", "Code-Reviews", "Support"],
     },
   ],
@@ -238,46 +285,67 @@ export const de: Dictionary = {
       duration: "Woche 0",
       description:
         "Ein 30-minütiges Gespräch, um das Problem, die Menschen und die Rahmenbedingungen zu verstehen. Du bekommst eine ehrliche Einschätzung – auch wenn sie „ihr braucht uns nicht“ lautet.",
-      deliverables: ["Kennenlerngespräch", "Ehrliche Ersteinschätzung", "Grobe Schätzung"],
+      deliverables: [
+        "Kennenlerngespräch",
+        "Ehrliche Ersteinschätzung",
+        "Grobe Schätzung",
+      ],
     },
     {
       title: "Konzept",
       duration: "1–2 Wochen",
       description:
         "Wir schauen uns Nutzer, Daten und das bestehende System an und einigen uns dann auf Umfang, Plan und einen Festpreis für die erste Version.",
-      deliverables: ["Research & Workshops", "Umfang & Roadmap", "Festpreisangebot"],
+      deliverables: [
+        "Research & Workshops",
+        "Umfang & Roadmap",
+        "Festpreisangebot",
+      ],
     },
     {
       title: "Entwicklung",
       duration: "6–12 Wochen",
       description:
         "Jede Woche eine Demo funktionierender Software statt Folien. Du siehst den Fortschritt, gibst Feedback und kannst früh umsteuern.",
-      deliverables: ["Wöchentliche Demos", "Gemeinsamer Kanal", "Staging ab Woche eins"],
+      deliverables: [
+        "Wöchentliche Demos",
+        "Gemeinsamer Kanal",
+        "Staging ab Woche eins",
+      ],
     },
     {
       title: "Launch & Wachstum",
       duration: "Laufend",
-      description: "Wir gehen live, messen und übergeben sauberen Code samt Doku – oder bleiben als dein Produktteam.",
-      deliverables: ["Launch & Monitoring", "Doku & Übergabe", "Optionale Betreuung"],
+      description:
+        "Wir gehen live, messen und übergeben sauberen Code samt Doku – oder bleiben als dein Produktteam.",
+      deliverables: [
+        "Launch & Monitoring",
+        "Doku & Übergabe",
+        "Optionale Betreuung",
+      ],
     },
   ],
 
   principles: [
     {
       title: "Bewusst klein",
-      description: "Nur erfahrene Leute. Die Menschen, die du kennenlernst, machen auch die Arbeit.",
+      description:
+        "Nur erfahrene Leute. Die Menschen, die du kennenlernst, machen auch die Arbeit.",
     },
     {
       title: "Software statt Folien",
-      description: "Wir zeigen jede Woche lauffähige Versionen. Entschieden wird an echten Dingen.",
+      description:
+        "Wir zeigen jede Woche lauffähige Versionen. Entschieden wird an echten Dingen.",
     },
     {
       title: "Gebaut zum Übergeben",
-      description: "Lesbarer Code, dokumentierte Entscheidungen und kein Lock-in. Alles gehört dir.",
+      description:
+        "Lesbarer Code, dokumentierte Entscheidungen und kein Lock-in. Alles gehört dir.",
     },
     {
       title: "Wir bauen auch Eigenes",
-      description: "Eigene Produkte zu betreiben hält uns ehrlich darüber, was Launch und Wartung wirklich bedeuten.",
+      description:
+        "Eigene Produkte zu betreiben hält uns ehrlich darüber, was Launch und Wartung wirklich bedeuten.",
     },
   ],
 
@@ -307,15 +375,18 @@ export const de: Dictionary = {
   products: {
     "hej-forms": {
       tagline: "Formulare, die sich wie ein Gespräch anfühlen.",
-      description: "Gehostete Formulare mit 4-kB-Embed, klugen Voreinstellungen und Antworten, die direkt in deinen Tools landen.",
+      description:
+        "Gehostete Formulare mit 4-kB-Embed, klugen Voreinstellungen und Antworten, die direkt in deinen Tools landen.",
     },
     standup: {
       tagline: "Asynchrone Check-ins für kleine Teams.",
-      description: "Eine zweiminütige Notiz am Tag statt eines fünfzehnminütigen Meetings. Zusammenfassungen kommen jeden Morgen in Slack an.",
+      description:
+        "Eine zweiminütige Notiz am Tag statt eines fünfzehnminütigen Meetings. Zusammenfassungen kommen jeden Morgen in Slack an.",
     },
     ledgerline: {
       tagline: "Rechnungsextraktion als API.",
-      description: "Die Engine hinter unserer Arbeit für Buchhaltungen, verpackt für Entwickler. PDF rein, sauberes JSON raus.",
+      description:
+        "Die Engine hinter unserer Arbeit für Buchhaltungen, verpackt für Entwickler. PDF rein, sauberes JSON raus.",
     },
   },
 
@@ -338,7 +409,8 @@ export const de: Dictionary = {
     },
     "fika-booking": {
       title: "Termine buchen wie eine Nachricht an Freunde",
-      summary: "Eine ruhige iOS- und Android-App für eine Kette von 40 Physiotherapie-Praxen.",
+      summary:
+        "Eine ruhige iOS- und Android-App für eine Kette von 40 Physiotherapie-Praxen.",
       services: ["Mobile App", "Designsystem", "Backend"],
       challenge:
         "Patienten brachen die Buchung auf halbem Weg ab. Der alte Ablauf verlangte zwölf Angaben, bevor er einen einzigen freien Termin zeigte.",
@@ -353,14 +425,17 @@ export const de: Dictionary = {
       ],
     },
     "ledger-assistant": {
-      title: "Ein KI-Assistent, der Rechnungen liest, damit Buchhalter es nicht müssen",
-      summary: "Extraktion, Abgleich und Prüfung von 200.000 Rechnungen im Monat.",
+      title:
+        "Ein KI-Assistent, der Rechnungen liest, damit Buchhalter es nicht müssen",
+      summary:
+        "Extraktion, Abgleich und Prüfung von 200.000 Rechnungen im Monat.",
       services: ["KI & Automatisierung", "Produktdesign", "Integrationen"],
       challenge:
         "Buchhalter verbrachten den Großteil ihrer Woche damit, Zahlen aus PDFs ins Hauptbuch abzutippen und danach gegenseitig ihre Arbeit zu prüfen.",
       approach:
         "Wir haben eine Extraktions-Pipeline gebaut, bei der die menschliche Prüfung von Anfang an mitgedacht ist: Jeder Vorschlag zeigt seine Quelle, seine Sicherheit und lässt sich mit einer Taste übernehmen.",
-      outcome: "Prüfer bestätigen jetzt, statt abzutippen. Das Team schafft das doppelte Volumen ohne neue Stellen.",
+      outcome:
+        "Prüfer bestätigen jetzt, statt abzutippen. Das Team schafft das doppelte Volumen ohne neue Stellen.",
       results: [
         { value: "2×", label: "Rechnungen pro Buchhalter" },
         { value: "96 %", label: "Felder unverändert übernommen" },
@@ -369,13 +444,15 @@ export const de: Dictionary = {
     },
     "hej-forms": {
       title: "Hej Forms – Formulare, die sich wie ein Gespräch anfühlen",
-      summary: "Unser eigenes Produkt, entstanden aus Lösungen, die wir für Kunden immer wieder gebaut haben.",
+      summary:
+        "Unser eigenes Produkt, entstanden aus Lösungen, die wir für Kunden immer wieder gebaut haben.",
       services: ["Produkt", "Design", "Entwicklung"],
       challenge:
         "Fast jedes Kundenprojekt brauchte dasselbe: ein Formular, das sich nicht nach Papierkram anfühlt. Wir haben es jedes Mal neu gebaut.",
       approach:
         "Was funktioniert hat, haben wir in ein gehostetes Produkt überführt – mit winzigem Embed, sinnvollen Voreinstellungen und einem Editor, mit dem auch Nicht-Designer nichts Hässliches bauen können.",
-      outcome: "Hej Forms ist jetzt in der öffentlichen Beta und nimmt bei mehreren unserer Kunden Anfragen entgegen.",
+      outcome:
+        "Hej Forms ist jetzt in der öffentlichen Beta und nimmt bei mehreren unserer Kunden Anfragen entgegen.",
       results: [
         { value: "Beta", label: "Status" },
         { value: "4 kB", label: "Embed-Größe" },

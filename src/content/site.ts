@@ -52,4 +52,12 @@ export const nav = [
 ] as const;
 
 /** Every page, for the sitemap and language alternates. Case studies are added from projects.ts. */
-export const pages = ["/", "/work", "/products", "/about", "/contact", "/privacy", "/terms"];
+export const pages = [
+  "/",
+  "/work",
+  "/products",
+  "/about",
+  "/contact",
+  "/privacy",
+  "/terms",
+];

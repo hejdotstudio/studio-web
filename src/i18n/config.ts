@@ -24,7 +24,9 @@ export const localeTags: Record<Locale, string> = {
 };
 
 export function isLocale(value: unknown): value is Locale {
-  return typeof value === "string" && (locales as readonly string[]).includes(value);
+  return (
+    typeof value === "string" && (locales as readonly string[]).includes(value)
+  );
 }
 
 /** "/work" in Czech → "/cs/work". Keeps any #hash or ?query; leaves external URLs alone. */
@@ -41,7 +43,10 @@ export function localizePath(locale: Locale, path: string) {
  * "/cs/work" → { locale: "cs", path: "/work" }; "/work" → { locale: "en", path: "/work" }.
  * "/en/work" too: English pages are prerendered at their internal /en path (see proxy.ts).
  */
-export function splitLocale(pathname: string): { locale: Locale; path: string } {
+export function splitLocale(pathname: string): {
+  locale: Locale;
+  path: string;
+} {
   const first = pathname.split("/")[1];
   if (isLocale(first)) {
     return { locale: first, path: pathname.slice(first.length + 1) || "/" };

@@ -21,14 +21,22 @@ export type Client = {
 
 export const clients: Client[] = [
   { name: "Google", logo: "/clients/google.svg", symbol: true, sample: true },
-  { name: "Microsoft", logo: "/clients/microsoft.svg", symbol: true, sample: true },
+  {
+    name: "Microsoft",
+    logo: "/clients/microsoft.svg",
+    symbol: true,
+    sample: true,
+  },
   { name: "IBM", logo: "/clients/ibm.svg", sample: true },
   { name: "Spotify", logo: "/clients/spotify.svg", symbol: true, sample: true },
   { name: "Stripe", logo: "/clients/stripe.svg", symbol: true, sample: true },
   { name: "Slack", logo: "/clients/slack.svg", symbol: true, sample: true },
 ];
 
-const showSamples = process.env.NODE_ENV !== "production" || process.env.SITE_ENV === "staging";
+const showSamples =
+  process.env.NODE_ENV !== "production" || process.env.SITE_ENV === "staging";
 
 /** The clients to show: sample entries only in development and on staging. */
-export const shownClients = clients.filter((client) => !client.sample || showSamples);
+export const shownClients = clients.filter(
+  (client) => !client.sample || showSamples,
+);

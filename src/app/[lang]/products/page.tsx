@@ -40,12 +40,17 @@ export default async function ProductsPage() {
             <div className="flex flex-col md:col-span-5">
               <div className="label flex items-center gap-4 text-ink-muted">
                 <span>{String(index + 1).padStart(2, "0")}</span>
-                <StatusBadge status={product.status} label={dict.status[product.status]} />
+                <StatusBadge
+                  status={product.status}
+                  label={dict.status[product.status]}
+                />
                 {product.sample && <SampleTag />}
               </div>
               <h2 className="mt-8 text-h2">{product.name}</h2>
               <p className="mt-4 text-lead">{product.tagline}</p>
-              <p className="mt-4 max-w-[44ch] text-ink-muted">{product.description}</p>
+              <p className="mt-4 max-w-[44ch] text-ink-muted">
+                {product.description}
+              </p>
               <div className="mt-8">
                 {product.href ? (
                   <ButtonLink href={product.href} variant="secondary">

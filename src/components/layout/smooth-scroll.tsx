@@ -11,7 +11,10 @@ import type { ReactNode } from "react";
  */
 export function SmoothScroll({ children }: { children: ReactNode }) {
   return (
-    <ReactLenis root options={{ lerp: 0.1, anchors: true, stopInertiaOnNavigate: true }}>
+    <ReactLenis
+      root
+      options={{ lerp: 0.1, anchors: true, stopInertiaOnNavigate: true }}
+    >
       {children}
     </ReactLenis>
   );

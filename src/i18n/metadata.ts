@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { locales, localizePath, type Locale } from "./config";
 
 /** Canonical URL plus hreflang links to the same page in every language. */
-export function alternates(locale: Locale, path: string): Metadata["alternates"] {
+export function alternates(
+  locale: Locale,
+  path: string,
+): Metadata["alternates"] {
   return {
     canonical: localizePath(locale, path),
     languages: {

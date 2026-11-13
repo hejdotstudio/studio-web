@@ -12,7 +12,12 @@ type AccordionProps = {
   className?: string;
 };
 
-export function Accordion({ items, numbered, tone = "cream", className }: AccordionProps) {
+export function Accordion({
+  items,
+  numbered,
+  tone = "cream",
+  className,
+}: AccordionProps) {
   const rule = tone === "cobalt" ? "border-cobalt-line" : "border-line";
   const muted = tone === "cobalt" ? "text-cobalt-muted" : "text-ink-muted";
 
@@ -27,13 +32,28 @@ export function Accordion({ items, numbered, tone = "cream", className }: Accord
                   {String(index + 1).padStart(2, "0")}
                 </span>
               )}
-              <span className="flex-1 text-lg font-medium tracking-tight md:text-h3">{item.title}</span>
-              {item.meta && <span className={cn("label hidden sm:block", muted)}>{item.meta}</span>}
-              <Plus aria-hidden className="size-5 shrink-0 self-center transition-transform duration-300 ease-out-soft group-data-panel-open:rotate-45" />
+              <span className="flex-1 text-lg font-medium tracking-tight md:text-h3">
+                {item.title}
+              </span>
+              {item.meta && (
+                <span className={cn("label hidden sm:block", muted)}>
+                  {item.meta}
+                </span>
+              )}
+              <Plus
+                aria-hidden
+                className="size-5 shrink-0 self-center transition-transform duration-300 ease-out-soft group-data-panel-open:rotate-45"
+              />
             </BaseAccordion.Trigger>
           </BaseAccordion.Header>
           <BaseAccordion.Panel className="h-(--accordion-panel-height) overflow-hidden transition-[height] duration-300 ease-out-soft data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none">
-            <div className={cn("max-w-[60ch] pb-6", numbered && "pl-12 md:pl-14", muted)}>
+            <div
+              className={cn(
+                "max-w-[60ch] pb-6",
+                numbered && "pl-12 md:pl-14",
+                muted,
+              )}
+            >
               {item.content}
             </div>
           </BaseAccordion.Panel>
@@ -42,4 +62,3 @@ export function Accordion({ items, numbered, tone = "cream", className }: Accord
     </BaseAccordion.Root>
   );
 }
-

@@ -4,7 +4,13 @@ import { Menu } from "@base-ui/react/menu";
 import { usePathname } from "next/navigation";
 import { CaretDown, Check, Globe } from "@/components/ui/icons";
 import { useI18n } from "@/i18n/client";
-import { localeNames, locales, localizePath, splitLocale, type Locale } from "@/i18n/config";
+import {
+  localeNames,
+  locales,
+  localizePath,
+  splitLocale,
+  type Locale,
+} from "@/i18n/config";
 import { cn } from "@/lib/cn";
 
 export const LOCALE_CHOICE_KEY = "hej-locale";
@@ -13,7 +19,10 @@ export const LOCALE_CHOICE_KEY = "hej-locale";
 function useAlternates() {
   const pathname = usePathname();
   const { path } = splitLocale(pathname);
-  return locales.map((locale) => ({ locale, href: localizePath(locale, path) }));
+  return locales.map((locale) => ({
+    locale,
+    href: localizePath(locale, path),
+  }));
 }
 
 // Language links are plain <a>, not next/link: each language has its own root layout, so
@@ -48,7 +57,11 @@ export function LanguageMenu() {
         />
       </Menu.Trigger>
       <Menu.Portal>
-        <Menu.Positioner sideOffset={8} align="end" className="z-50 outline-none">
+        <Menu.Positioner
+          sideOffset={8}
+          align="end"
+          className="z-50 outline-none"
+        >
           <Menu.Popup className="min-w-40 origin-(--transform-origin) rounded-md border border-line bg-cream p-1 text-ink shadow-pop outline-none transition-[scale,opacity] duration-150 ease-out-soft data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none">
             {alternates.map((item) => (
               <Menu.LinkItem
@@ -66,7 +79,9 @@ export function LanguageMenu() {
                 className="flex cursor-pointer items-center justify-between gap-6 rounded-sm px-3 py-2 text-[0.9375rem] outline-none select-none data-highlighted:bg-surface"
               >
                 {localeNames[item.locale]}
-                {item.locale === locale && <Check aria-hidden className="size-4 text-cobalt" />}
+                {item.locale === locale && (
+                  <Check aria-hidden className="size-4 text-cobalt" />
+                )}
               </Menu.LinkItem>
             ))}
           </Menu.Popup>
@@ -77,7 +92,13 @@ export function LanguageMenu() {
 }
 
 /** Inline language links, for the footer and the mobile menu. */
-export function LanguageLinks({ tone = "cream", className }: { tone?: "cream" | "cobalt"; className?: string }) {
+export function LanguageLinks({
+  tone = "cream",
+  className,
+}: {
+  tone?: "cream" | "cobalt";
+  className?: string;
+}) {
   const { locale, ui } = useI18n();
   const alternates = useAlternates();
 
@@ -96,7 +117,9 @@ export function LanguageLinks({ tone = "cream", className }: { tone?: "cream" | 
                 onClick={() => rememberChoice(item.locale)}
                 className={cn(
                   "transition-colors",
-                  tone === "cobalt" ? "text-cobalt-muted hover:text-cream" : "text-ink-muted hover:text-ink",
+                  tone === "cobalt"
+                    ? "text-cobalt-muted hover:text-cream"
+                    : "text-ink-muted hover:text-ink",
                   current && (tone === "cobalt" ? "text-cream" : "text-ink"),
                   current && "underline decoration-1 underline-offset-4",
                 )}

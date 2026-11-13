@@ -16,8 +16,11 @@
   --color-error-on-cobalt: #ffd4c7;
   --color-success: #1d7044;
 
-  --font-sans: var(--font-geist-sans), var(--font-noto-kr), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), var(--font-noto-kr), ui-monospace, monospace;
+  --font-sans:
+    var(--font-geist-sans), var(--font-noto-kr), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-mono:
+    var(--font-geist-mono), var(--font-noto-kr), ui-monospace, monospace;
 
   --text-display: clamp(3rem, 7.5vw, 7rem);
   --text-display--line-height: 0.95;
@@ -164,12 +167,6 @@
 @keyframes fill-word {
   from {
     opacity: 0.18;
-  }
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0.2;
   }
 }
 
@@ -416,8 +413,11 @@ html[data-transitioning] .hej-bubble-load * {
 /* Japanese: Noto Sans JP before the Korean face, so kanji use Japanese glyph shapes.
    Headings break between phrases (auto-phrase, where supported) rather than mid-word. */
 :lang(ja) {
-  --font-sans: var(--font-geist-sans), var(--font-noto-jp), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), var(--font-noto-jp), ui-monospace, monospace;
+  --font-sans:
+    var(--font-geist-sans), var(--font-noto-jp), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-mono:
+    var(--font-geist-mono), var(--font-noto-jp), ui-monospace, monospace;
   line-break: strict;
 }
 :lang(ja) :is(h1, h2, h3, .text-display, .text-h1, .text-h2) {

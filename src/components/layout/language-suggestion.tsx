@@ -5,7 +5,12 @@ import { useSyncExternalStore } from "react";
 import { Close } from "@/components/ui/icons";
 import { buttonClasses } from "@/components/ui/button";
 import { useI18n } from "@/i18n/client";
-import { isLocale, localizePath, splitLocale, type Locale } from "@/i18n/config";
+import {
+  isLocale,
+  localizePath,
+  splitLocale,
+  type Locale,
+} from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { LOCALE_CHOICE_KEY } from "./language-switcher";
 
@@ -66,7 +71,11 @@ export function useSuggestedLocale() {
  * "This page is also available in Czech." It is written in *their* language, never
  * redirects, and stays away once they switch, dismiss it or pick a language themselves.
  */
-export function LanguageSuggestion({ suggestions }: { suggestions: Suggestions }) {
+export function LanguageSuggestion({
+  suggestions,
+}: {
+  suggestions: Suggestions;
+}) {
   const { locale } = useI18n();
   const pathname = usePathname();
   const suggested = useSuggestedLocale();

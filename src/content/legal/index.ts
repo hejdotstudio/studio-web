@@ -10,7 +10,13 @@ import type { LegalDocs } from "./types";
 
 export type { LegalBlock, LegalDoc } from "./types";
 
-const docs: Record<Locale, LegalDocs> = { en, cs: withCzechSpacing(cs), de, ko, ja };
+const docs: Record<Locale, LegalDocs> = {
+  en,
+  cs: withCzechSpacing(cs),
+  de,
+  ko,
+  ja,
+};
 
 const tokens: Record<string, string> = {
   company: company.name,
@@ -22,7 +28,10 @@ const tokens: Record<string, string> = {
 
 /** Fills {company}, {email}, … in a legal text with the details from site.ts. */
 export function fillLegal(text: string) {
-  return text.replace(/\{(\w+)\}/g, (match, key: string) => tokens[key] ?? match);
+  return text.replace(
+    /\{(\w+)\}/g,
+    (match, key: string) => tokens[key] ?? match,
+  );
 }
 
 export function getLegal(locale: Locale, doc: keyof LegalDocs) {

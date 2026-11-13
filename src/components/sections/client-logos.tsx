@@ -9,13 +9,22 @@ import type { Client } from "@/content/clients";
  * so no brand shouts and the row reads as one piece. Symbol-only logos get the name beside
  * them; clients without a logo yet show just their name.
  */
-export function ClientLogos({ label, clients }: { label: string; clients: Client[] }) {
+export function ClientLogos({
+  label,
+  clients,
+}: {
+  label: string;
+  clients: Client[];
+}) {
   if (clients.length === 0) return null;
 
   return (
     <section aria-labelledby="clients-label" className="container-page">
       <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-16">
-        <p id="clients-label" className="label flex shrink-0 items-center gap-3 text-ink-muted lg:w-44">
+        <p
+          id="clients-label"
+          className="label flex shrink-0 items-center gap-3 text-ink-muted lg:w-44"
+        >
           {label}
           {clients.some((client) => client.sample) && <SampleTag />}
         </p>
@@ -25,9 +34,16 @@ export function ClientLogos({ label, clients }: { label: string; clients: Client
               key={client.name}
               className="flex h-8 items-center gap-2.5 text-ink-muted transition-colors duration-300 hover:text-ink"
             >
-              {client.logo && <Logo src={client.logo} label={client.symbol ? undefined : client.name} />}
+              {client.logo && (
+                <Logo
+                  src={client.logo}
+                  label={client.symbol ? undefined : client.name}
+                />
+              )}
               {(!client.logo || client.symbol) && (
-                <span className="text-lg font-semibold tracking-[-0.02em] whitespace-nowrap">{client.name}</span>
+                <span className="text-lg font-semibold tracking-[-0.02em] whitespace-nowrap">
+                  {client.name}
+                </span>
               )}
             </li>
           ))}
@@ -46,10 +62,12 @@ export function ClientLogos({ label, clients }: { label: string; clients: Client
 function Logo({ src, label }: { src: string; label?: string }) {
   const file = readFileSync(join(process.cwd(), "public", src), "utf8");
   const viewBox = file.match(/viewBox="([^"]+)"/)?.[1];
-  const paths = [...file.matchAll(/<path\b[^>]*?\sd="([^"]+)"[^>]*>/g)].map(([tag, d]) => ({
-    d,
-    evenOdd: /fill-rule="evenodd"/.test(tag),
-  }));
+  const paths = [...file.matchAll(/<path\b[^>]*?\sd="([^"]+)"[^>]*>/g)].map(
+    ([tag, d]) => ({
+      d,
+      evenOdd: /fill-rule="evenodd"/.test(tag),
+    }),
+  );
   const [, , width = 1, height = 1] = viewBox?.split(/\s+/).map(Number) ?? [];
 
   return (
@@ -63,7 +81,11 @@ function Logo({ src, label }: { src: string; label?: string }) {
       className={width / height > 1.5 ? "h-7 w-auto" : "h-6 w-auto shrink-0"}
     >
       {paths.map((path, i) => (
-        <path key={i} d={path.d} fillRule={path.evenOdd ? "evenodd" : undefined} />
+        <path
+          key={i}
+          d={path.d}
+          fillRule={path.evenOdd ? "evenodd" : undefined}
+        />
       ))}
     </svg>
   );

@@ -51,7 +51,8 @@ export function PageTransition() {
     const onClick = (event: MouseEvent) => {
       if (reducedMotion.matches) return;
       if (event.defaultPrevented || event.button !== 0) return;
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
 
       const anchor = (event.target as Element | null)?.closest("a");
       if (!anchor || !anchor.href || anchor.hasAttribute("download")) return;
@@ -74,15 +75,19 @@ export function PageTransition() {
 
       const symbol = curtain.querySelector("svg")!;
       const water = curtain.querySelector<SVGGElement>("[data-water]")!;
-      const [back, front] = curtain.querySelectorAll<SVGPathElement>("[data-wave]");
+      const [back, front] =
+        curtain.querySelectorAll<SVGPathElement>("[data-wave]");
       curtain.style.visibility = "visible";
 
       // 1. Cover: the curtain slides up while the symbol's outline draws itself.
-      const cover = curtain.animate([{ transform: "translateY(100%)" }, { transform: "translateY(0)" }], {
-        duration: COVER_MS,
-        easing: EASE,
-        fill: "forwards",
-      });
+      const cover = curtain.animate(
+        [{ transform: "translateY(100%)" }, { transform: "translateY(0)" }],
+        {
+          duration: COVER_MS,
+          easing: EASE,
+          fill: "forwards",
+        },
+      );
       curtain.querySelectorAll("[data-outline]").forEach((outline) =>
         outline.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
           duration: 700,
@@ -94,18 +99,33 @@ export function PageTransition() {
 
       // Then water rises inside it, its two waves drifting at different speeds, and the symbol
       // glows brighter as it fills. Full, it drains and fills again: a loop until the page is ready.
-      front.animate([{ transform: "translateX(0)" }, { transform: "translateX(-50px)" }], {
-        duration: 1300,
+      front.animate(
+        [{ transform: "translateX(0)" }, { transform: "translateX(-50px)" }],
+        {
+          duration: 1300,
+          iterations: Infinity,
+        },
+      );
+      back.animate(
+        [{ transform: "translateX(-50px)" }, { transform: "translateX(0)" }],
+        {
+          duration: 2100,
+          iterations: Infinity,
+        },
+      );
+      const cycle = {
+        duration: FILL_MS,
+        delay: FILL_DELAY_MS,
         iterations: Infinity,
-      });
-      back.animate([{ transform: "translateX(-50px)" }, { transform: "translateX(0)" }], {
-        duration: 2100,
-        iterations: Infinity,
-      });
-      const cycle = { duration: FILL_MS, delay: FILL_DELAY_MS, iterations: Infinity, fill: "backwards" } as const;
+        fill: "backwards",
+      } as const;
       water.animate(
         [
-          { transform: "translateY(66px)", opacity: 1, easing: "cubic-bezier(0.35, 0, 0.25, 1)" },
+          {
+            transform: "translateY(66px)",
+            opacity: 1,
+            easing: "cubic-bezier(0.35, 0, 0.25, 1)",
+          },
           { transform: "translateY(-3px)", opacity: 1, offset: FULL_AT },
           { transform: "translateY(-3px)", opacity: 1, offset: 0.85 },
           { transform: "translateY(-3px)", opacity: 0 },
@@ -115,8 +135,14 @@ export function PageTransition() {
       symbol.animate(
         [
           { filter: "drop-shadow(0 0 2px rgb(255 244 230 / 0.25))" },
-          { filter: "drop-shadow(0 0 14px rgb(255 244 230 / 0.6))", offset: FULL_AT },
-          { filter: "drop-shadow(0 0 14px rgb(255 244 230 / 0.6))", offset: 0.85 },
+          {
+            filter: "drop-shadow(0 0 14px rgb(255 244 230 / 0.6))",
+            offset: FULL_AT,
+          },
+          {
+            filter: "drop-shadow(0 0 14px rgb(255 244 230 / 0.6))",
+            offset: 0.85,
+          },
           { filter: "drop-shadow(0 0 2px rgb(255 244 230 / 0.25))" },
         ],
         cycle,
@@ -127,7 +153,9 @@ export function PageTransition() {
 
       // 2. Navigate behind the curtain. Page intros wait (see globals.css) until it lifts.
       document.documentElement.dataset.transitioning = "";
-      const arrived = new Promise<void>((resolve) => (arrivedRef.current = resolve));
+      const arrived = new Promise<void>(
+        (resolve) => (arrivedRef.current = resolve),
+      );
       router.push(href, { scroll: false });
       await Promise.race([arrived, wait(MAX_WAIT_MS)]);
       const top = anchorTop(new URL(href, window.location.href).hash);
@@ -137,21 +165,27 @@ export function PageTransition() {
 
       // 3. Reveal: the curtain slides away and the new page's intro plays.
       delete document.documentElement.dataset.transitioning;
-      const reveal = curtain.animate([{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }], {
-        duration: REVEAL_MS,
-        easing: EASE,
-        fill: "forwards",
-      });
+      const reveal = curtain.animate(
+        [{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }],
+        {
+          duration: REVEAL_MS,
+          easing: EASE,
+          fill: "forwards",
+        },
+      );
       await reveal.finished;
 
-      curtain.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
+      curtain
+        .getAnimations({ subtree: true })
+        .forEach((animation) => animation.cancel());
       curtain.style.visibility = "hidden";
       busyRef.current = false;
     };
 
     // Window capture runs before React's listeners, so <Link> sees the prevented click.
     window.addEventListener("click", onClick, { capture: true });
-    return () => window.removeEventListener("click", onClick, { capture: true });
+    return () =>
+      window.removeEventListener("click", onClick, { capture: true });
   }, [router]);
 
   return (
@@ -161,7 +195,10 @@ export function PageTransition() {
       style={{ visibility: "hidden", transform: "translateY(100%)" }}
       className="pointer-events-none fixed inset-0 z-[100] grid place-items-center bg-cobalt"
     >
-      <svg viewBox="0 0 100 62.5" className="w-24 overflow-visible text-cream md:w-32">
+      <svg
+        viewBox="0 0 100 62.5"
+        className="w-24 overflow-visible text-cream md:w-32"
+      >
         <defs>
           <clipPath id="transition-symbol">
             {SYMBOL.map((d) => (
@@ -204,15 +241,22 @@ const SYMBOL = [
 /** A wave 200 units wide with a 50-unit period, so sliding it 50 units sideways loops seamlessly. */
 const WAVE = (() => {
   let d = "M0,0";
-  for (let x = 0; x < 200; x += 25) d += ` Q${x + 12.5},${(x / 25) % 2 === 0 ? -2.5 : 2.5} ${x + 25},0`;
+  for (let x = 0; x < 200; x += 25)
+    d += ` Q${x + 12.5},${(x / 25) % 2 === 0 ? -2.5 : 2.5} ${x + 25},0`;
   return `${d} V80 H0 Z`;
 })();
 
 /** Where a #hash target sits on the new page (respecting its scroll-margin), or the top. */
 function anchorTop(hash: string) {
-  const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+  const target = hash
+    ? document.getElementById(decodeURIComponent(hash.slice(1)))
+    : null;
   if (!target) return 0;
-  return target.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(target).scrollMarginTop);
+  return (
+    target.getBoundingClientRect().top +
+    window.scrollY -
+    parseFloat(getComputedStyle(target).scrollMarginTop)
+  );
 }
 
 function wait(ms: number) {

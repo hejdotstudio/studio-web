@@ -31,12 +31,12 @@ export const cs: Dictionary = {
     notifications: "Oznámení",
     dismiss: "Zavřít",
     optional: "nepovinné",
-    localTime: "Místní čas",
     privacy: "Ochrana osobních údajů",
     terms: "Podmínky užívání",
     cookies: {
       label: "Informace o cookies",
-      message: "Tento web nepoužívá cookies a nesleduje vás. Ukládá se jen zvolený jazyk, a to ve vašem zařízení.",
+      message:
+        "Tento web nepoužívá cookies a nesleduje vás. Ukládá se jen zvolený jazyk, a to ve vašem zařízení.",
       ok: "Rozumím",
     },
     language: "Jazyk",
@@ -49,8 +49,6 @@ export const cs: Dictionary = {
     about: "O nás",
     contact: "Kontakt",
   },
-
-  location: "Ostrava, Česká republika",
 
   suggestion: {
     message: "Tato stránka je dostupná i v češtině.",
@@ -66,7 +64,10 @@ export const cs: Dictionary = {
     clients: "Důvěřují nám",
     work: { label: "Vybrané projekty", title: "Poslední projekty." },
     services: { label: "Služby", title: "Čtyři věci, které umíme dobře." },
-    process: { label: "Jak pracujeme", title: "Od hej k hotovému produktu za týdny, ne čtvrtletí." },
+    process: {
+      label: "Jak pracujeme",
+      title: "Od hej k hotovému produktu za týdny, ne čtvrtletí.",
+    },
     products: { label: "Naše produkty", title: "Vyvíjíme i vlastní produkty." },
     reviews: { label: "Reference", title: "Jaké je to s námi pracovat." },
   },
@@ -90,7 +91,8 @@ export const cs: Dictionary = {
     metaDescription: "Vybrané klientské projekty a produkty od Hej Studia.",
     label: "Práce",
     title: "Vybrané projekty a produkty.",
-    intro: "Pár věcí, které jsme nedávno navrhli a postavili — pro klienty i pro sebe.",
+    intro:
+      "Pár věcí, které jsme nedávno navrhli a postavili — pro klienty i pro sebe.",
     filterLabel: "Filtrovat projekty",
     all: "Vše",
     showing: {
@@ -124,7 +126,8 @@ export const cs: Dictionary = {
   },
 
   about: {
-    metaDescription: "Hej Studio je malé softwarové studio zkušených lidí. Poznejte tým a to, jak pracujeme.",
+    metaDescription:
+      "Hej Studio je malé softwarové studio zkušených lidí. Poznejte tým a to, jak pracujeme.",
     label: "O nás",
     title: "Malé studio se slabostí pro dobře udělaný software.",
     photo: "Studio — foto týmu",
@@ -135,7 +138,8 @@ export const cs: Dictionary = {
   },
 
   contact: {
-    metaDescription: "Řekněte nám o svém projektu. Odpovídáme do dvou pracovních dnů.",
+    metaDescription:
+      "Řekněte nám o svém projektu. Odpovídáme do dvou pracovních dnů.",
     label: "Začít projekt",
     title: "Řekněte nám, co stavíte.",
     intro: "Pár detailů nám pomůže se připravit. Raději e-mailem? Napište na",
@@ -165,9 +169,26 @@ export const cs: Dictionary = {
       send: "Zprávu se nepodařilo odeslat. Zkuste to prosím znovu, nebo nám napište na #.",
     },
     options: {
-      services: ["Produktový design", "Webová aplikace", "Mobilní aplikace", "AI a automatizace", "Dlouhodobá spolupráce", "Zatím nevím"],
-      budgets: ["< 30 000 €", "30 000 – 60 000 €", "60 000 – 120 000 €", "120 000 € +"],
-      timelines: ["Co nejdřív", "Do 3 měsíců", "Později letos", "Zatím se jen rozhlížím"],
+      services: [
+        "Produktový design",
+        "Webová aplikace",
+        "Mobilní aplikace",
+        "AI a automatizace",
+        "Dlouhodobá spolupráce",
+        "Zatím nevím",
+      ],
+      budgets: [
+        "< 30 000 €",
+        "30 000 – 60 000 €",
+        "60 000 – 120 000 €",
+        "120 000 € +",
+      ],
+      timelines: [
+        "Co nejdřív",
+        "Do 3 měsíců",
+        "Později letos",
+        "Zatím se jen rozhlížím",
+      ],
     },
   },
 
@@ -183,7 +204,8 @@ export const cs: Dictionary = {
     greeting: "Hej, #!",
     intro:
       "Děkujeme, že jste nám o svém projektu napsali. Zpráva je u nás a do dvou pracovních dnů se vám někdo z týmu ozve, často i dřív.",
-    replyHint: "Na něco jste zapomněli? Stačí odpovědět na tento e-mail a dorazí přímo k nám.",
+    replyHint:
+      "Na něco jste zapomněli? Stačí odpovědět na tento e-mail a dorazí přímo k nám.",
     summary: "Vaše poptávka",
     signoff: "Brzy na slyšenou,",
     team: "Tým Hej Studio",
@@ -218,22 +240,31 @@ export const cs: Dictionary = {
   services: [
     {
       title: "Produktový design",
-      description: "Výzkum, uživatelské toky a rozhraní pro produkty, které lidé používají každý den — nejen v den spuštění.",
+      description:
+        "Výzkum, uživatelské toky a rozhraní pro produkty, které lidé používají každý den — nejen v den spuštění.",
       items: ["Discovery", "UX a UI", "Prototypy", "Design systémy"],
     },
     {
       title: "Webové a mobilní aplikace",
-      description: "Rychlé, přístupné webové aplikace a mobilní aplikace s nativním pocitem, postavené tak, aby se daly předat a dál rozvíjet.",
-      items: ["Next.js a React", "React Native", "API a backend", "Infrastruktura"],
+      description:
+        "Rychlé, přístupné webové aplikace a mobilní aplikace s nativním pocitem, postavené tak, aby se daly předat a dál rozvíjet.",
+      items: [
+        "Next.js a React",
+        "React Native",
+        "API a backend",
+        "Infrastruktura",
+      ],
     },
     {
       title: "AI a automatizace",
-      description: "Praktická AI, která odstraní rutinu: vytěžování dat, asistenti a agenti s člověkem ve smyčce.",
+      description:
+        "Praktická AI, která odstraní rutinu: vytěžování dat, asistenti a agenti s člověkem ve smyčce.",
       items: ["Funkce s LLM", "Agenti a workflow", "Evaluace", "Integrace"],
     },
     {
       title: "Dlouhodobá spolupráce",
-      description: "Malý tým zkušených lidí, který se přidá k tomu vašemu — vyvíjí, učí a udržuje produkt v pohybu.",
+      description:
+        "Malý tým zkušených lidí, který se přidá k tomu vašemu — vyvíjí, učí a udržuje produkt v pohybu.",
       items: ["Tým u vás", "Produktová strategie", "Code review", "Podpora"],
     },
   ],
@@ -251,39 +282,56 @@ export const cs: Dictionary = {
       duration: "1–2 týdny",
       description:
         "Projdeme uživatele, data a stávající systém. Pak se dohodneme na rozsahu, plánu a pevné ceně za první verzi.",
-      deliverables: ["Výzkum a workshopy", "Rozsah a roadmapa", "Nabídka za pevnou cenu"],
+      deliverables: [
+        "Výzkum a workshopy",
+        "Rozsah a roadmapa",
+        "Nabídka za pevnou cenu",
+      ],
     },
     {
       title: "Vývoj",
       duration: "6–12 týdnů",
       description:
         "Každý týden ukázka fungujícího softwaru, ne prezentace. Vidíte pokrok, dáváte zpětnou vazbu a můžete včas změnit směr.",
-      deliverables: ["Týdenní ukázky", "Sdílený kanál", "Testovací prostředí od prvního týdne"],
+      deliverables: [
+        "Týdenní ukázky",
+        "Sdílený kanál",
+        "Testovací prostředí od prvního týdne",
+      ],
     },
     {
       title: "Spuštění a růst",
       duration: "Průběžně",
-      description: "Spustíme, měříme a předáme čistý kód i dokumentaci — nebo zůstaneme jako váš produktový tým.",
-      deliverables: ["Spuštění a monitoring", "Dokumentace a předání", "Volitelná podpora"],
+      description:
+        "Spustíme, měříme a předáme čistý kód i dokumentaci — nebo zůstaneme jako váš produktový tým.",
+      deliverables: [
+        "Spuštění a monitoring",
+        "Dokumentace a předání",
+        "Volitelná podpora",
+      ],
     },
   ],
 
   principles: [
     {
       title: "Malí schválně",
-      description: "Jen zkušení lidé. Ti, které poznáte, jsou ti, kdo dělají samotnou práci.",
+      description:
+        "Jen zkušení lidé. Ti, které poznáte, jsou ti, kdo dělají samotnou práci.",
     },
     {
       title: "Software, ne prezentace",
-      description: "Každý týden ukazujeme fungující verzi. Rozhoduje se nad skutečnými věcmi.",
+      description:
+        "Každý týden ukazujeme fungující verzi. Rozhoduje se nad skutečnými věcmi.",
     },
     {
       title: "Stavěno k předání",
-      description: "Čitelný kód, sepsaná rozhodnutí a žádná závislost na nás. Všechno patří vám.",
+      description:
+        "Čitelný kód, sepsaná rozhodnutí a žádná závislost na nás. Všechno patří vám.",
     },
     {
       title: "Děláme i vlastní",
-      description: "Provoz vlastních produktů nás drží při zemi v tom, co obnáší software vydat a udržovat.",
+      description:
+        "Provoz vlastních produktů nás drží při zemi v tom, co obnáší software vydat a udržovat.",
     },
   ],
 
@@ -313,15 +361,18 @@ export const cs: Dictionary = {
   products: {
     "hej-forms": {
       tagline: "Formuláře, které působí jako rozhovor.",
-      description: "Hostované formuláře se 4 kB vložením, chytrými výchozími nastaveními a odpověďmi rovnou ve vašich nástrojích.",
+      description:
+        "Hostované formuláře se 4 kB vložením, chytrými výchozími nastaveními a odpověďmi rovnou ve vašich nástrojích.",
     },
     standup: {
       tagline: "Asynchronní check-iny pro malé týmy.",
-      description: "Dvouminutová denní poznámka místo patnáctiminutové porady. Shrnutí dorazí každé ráno do Slacku.",
+      description:
+        "Dvouminutová denní poznámka místo patnáctiminutové porady. Shrnutí dorazí každé ráno do Slacku.",
     },
     ledgerline: {
       tagline: "Vytěžování faktur jako API.",
-      description: "Engine za naší prací pro účetní, zabalený pro vývojáře. Pošlete PDF, dostanete čistý JSON.",
+      description:
+        "Engine za naší prací pro účetní, zabalený pro vývojáře. Pošlete PDF, dostanete čistý JSON.",
     },
   },
 
@@ -344,13 +395,15 @@ export const cs: Dictionary = {
     },
     "fika-booking": {
       title: "Rezervace, které působí jako zpráva kamarádovi",
-      summary: "Klidná aplikace pro iOS a Android pro síť 40 fyzioterapeutických klinik.",
+      summary:
+        "Klidná aplikace pro iOS a Android pro síť 40 fyzioterapeutických klinik.",
       services: ["Mobilní aplikace", "Design systém", "Backend"],
       challenge:
         "Pacienti odcházeli v půlce rezervace. Starý postup chtěl dvanáct údajů, než ukázal jediný volný termín.",
       approach:
         "Postup jsme otočili: nejdřív termíny, údaje až potom. Sdílený kód v React Native a malý design systém umožnily týmu kliniky pokračovat ve vývoji i po předání.",
-      outcome: "Dokončených rezervací v prvním měsíci výrazně přibylo a telefonátů na podporu kvůli termínům ubylo zhruba na polovinu.",
+      outcome:
+        "Dokončených rezervací v prvním měsíci výrazně přibylo a telefonátů na podporu kvůli termínům ubylo zhruba na polovinu.",
       results: [
         { value: "+52 %", label: "Dokončené rezervace" },
         { value: "4,8", label: "Hodnocení v App Storu" },
@@ -365,7 +418,8 @@ export const cs: Dictionary = {
         "Účetní trávili většinu týdne přepisováním čísel z PDF do účetnictví a pak si navzájem kontrolovali práci.",
       approach:
         "Postavili jsme vytěžovací pipeline s lidskou kontrolou navrženou od prvního dne: každý návrh ukazuje svůj zdroj, míru jistoty a potvrzení jedinou klávesou.",
-      outcome: "Kontroloři teď schvalují místo přepisování. Tým zvládne dvojnásobný objem bez nových lidí.",
+      outcome:
+        "Kontroloři teď schvalují místo přepisování. Tým zvládne dvojnásobný objem bez nových lidí.",
       results: [
         { value: "2×", label: "Faktur na účetního" },
         { value: "96 %", label: "Polí přijatých beze změny" },
@@ -374,13 +428,15 @@ export const cs: Dictionary = {
     },
     "hej-forms": {
       title: "Hej Forms — formuláře, které působí jako rozhovor",
-      summary: "Náš vlastní produkt, postavený z řešení, která jsme pro klienty stavěli pořád znovu.",
+      summary:
+        "Náš vlastní produkt, postavený z řešení, která jsme pro klienty stavěli pořád znovu.",
       services: ["Produkt", "Design", "Vývoj"],
       challenge:
         "Skoro každý klientský projekt potřeboval totéž: formulář, který nepůsobí jako úřední papír. Pořád jsme ho stavěli od nuly.",
       approach:
         "Co fungovalo, jsme převedli do hostovaného produktu s malým vložením, rozumnými výchozími nastaveními a editorem, ve kterém ani nedesignér nevytvoří nic ošklivého.",
-      outcome: "Hej Forms je teď ve veřejné betě a sbírá poptávky pro několik našich klientů.",
+      outcome:
+        "Hej Forms je teď ve veřejné betě a sbírá poptávky pro několik našich klientů.",
       results: [
         { value: "Beta", label: "Stav" },
         { value: "4 kB", label: "Velikost vložení" },

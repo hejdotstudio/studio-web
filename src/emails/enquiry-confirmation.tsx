@@ -21,23 +21,35 @@ export default function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
       preview={copy.preview}
       footer={
         <>
-          <Text className="m-0 text-[12px] leading-[18px] text-ink-muted">{copy.why}</Text>
+          <Text className="m-0 text-[12px] leading-[18px] text-ink-muted">
+            {copy.why}
+          </Text>
           <Text className="m-0 mt-[8px] text-[12px] leading-[18px] text-ink-muted">
             {fillLegal(dict.footer.imprint)}
           </Text>
           <Text className="m-0 mt-[8px] text-[12px] leading-[18px]">
-            <Link href={site.url + localizePath(locale, "/privacy")} className="text-ink-muted underline">
+            <Link
+              href={site.url + localizePath(locale, "/privacy")}
+              className="text-ink-muted underline"
+            >
               {dict.ui.privacy}
             </Link>
           </Text>
         </>
       }
     >
-      <Heading as="h1" className="m-0 text-[30px] leading-[36px] font-medium tracking-[-0.02em] text-ink">
+      <Heading
+        as="h1"
+        className="m-0 text-[30px] leading-[36px] font-medium tracking-[-0.02em] text-ink"
+      >
         {fill(copy.greeting, enquiry.name.split(" ")[0])}
       </Heading>
-      <Text className="m-0 mt-[16px] text-[16px] leading-[25px] text-ink">{copy.intro}</Text>
-      <Text className="m-0 mt-[12px] text-[16px] leading-[25px] text-ink-muted">{copy.replyHint}</Text>
+      <Text className="m-0 mt-[16px] text-[16px] leading-[25px] text-ink">
+        {copy.intro}
+      </Text>
+      <Text className="m-0 mt-[12px] text-[16px] leading-[25px] text-ink-muted">
+        {copy.replyHint}
+      </Text>
 
       <Section className="mt-[40px] pb-[10px]">
         <Label locale={locale}>{copy.summary}</Label>

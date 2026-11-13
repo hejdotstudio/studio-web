@@ -27,12 +27,25 @@ const colors = {
 
 // Geist shows where it's installed; everyone else gets their system sans. Japanese lists its
 // fonts before Korean ones so kanji use Japanese glyph shapes, as on the site.
-const latin = ["Geist", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Helvetica Neue", "Arial"];
-const japanese = ["Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo"];
+const latin = [
+  "Geist",
+  "-apple-system",
+  "BlinkMacSystemFont",
+  "Segoe UI",
+  "Helvetica Neue",
+  "Arial",
+];
+const japanese = [
+  "Hiragino Sans",
+  "Hiragino Kaku Gothic ProN",
+  "Yu Gothic",
+  "Meiryo",
+];
 const korean = ["Apple SD Gothic Neo", "Malgun Gothic"];
 
 function config(locale: Locale) {
-  const cjk = locale === "ja" ? [...japanese, ...korean] : [...korean, ...japanese];
+  const cjk =
+    locale === "ja" ? [...japanese, ...korean] : [...korean, ...japanese];
   return {
     presets: [pixelBasedPreset],
     theme: {
@@ -40,7 +53,13 @@ function config(locale: Locale) {
         colors,
         fontFamily: {
           sans: [...latin, ...cjk, "sans-serif"],
-          mono: ["Geist Mono", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+          mono: [
+            "Geist Mono",
+            "SFMono-Regular",
+            "Menlo",
+            "Consolas",
+            "monospace",
+          ],
         },
       },
     },
@@ -48,7 +67,13 @@ function config(locale: Locale) {
 }
 
 /** Labels are mono and uppercase, like `.label` on the site. CJK labels use the sans face. */
-export function Label({ locale, children }: { locale: Locale; children: ReactNode }) {
+export function Label({
+  locale,
+  children,
+}: {
+  locale: Locale;
+  children: ReactNode;
+}) {
   const cjk = locale === "ko" || locale === "ja";
   return (
     <Text
@@ -64,11 +89,21 @@ export function Label({ locale, children }: { locale: Locale; children: ReactNod
 }
 
 /** One row of a summary: a label above its value, separated by a hairline, like the site's forms. */
-export function Row({ locale, label, children }: { locale: Locale; label: string; children: ReactNode }) {
+export function Row({
+  locale,
+  label,
+  children,
+}: {
+  locale: Locale;
+  label: string;
+  children: ReactNode;
+}) {
   return (
     <Section className="border-0 border-t border-solid border-line py-[14px]">
       <Label locale={locale}>{label}</Label>
-      <Text className="m-0 mt-[4px] text-[15px] leading-[22px] whitespace-pre-wrap text-ink">{children}</Text>
+      <Text className="m-0 mt-[4px] text-[15px] leading-[22px] whitespace-pre-wrap text-ink">
+        {children}
+      </Text>
     </Section>
   );
 }
@@ -98,12 +133,17 @@ export function EmailLayout({
         <Body className="m-0 bg-cream px-[12px] py-[40px] font-sans text-ink">
           <Preview>{preview}</Preview>
           <Container className="mx-auto max-w-[560px]">
-            <Link href={site.url} className="text-[22px] leading-[28px] font-semibold tracking-[-0.02em] text-cobalt no-underline">
+            <Link
+              href={site.url}
+              className="text-[22px] leading-[28px] font-semibold tracking-[-0.02em] text-cobalt no-underline"
+            >
               hej.studio
             </Link>
             <Section className="mt-[40px]">{children}</Section>
             <Hr className="mt-[40px] mb-[20px] border-0 border-t border-solid border-line" />
-            <Section className="text-[12px] leading-[18px] text-ink-muted">{footer}</Section>
+            <Section className="text-[12px] leading-[18px] text-ink-muted">
+              {footer}
+            </Section>
           </Container>
         </Body>
       </Tailwind>

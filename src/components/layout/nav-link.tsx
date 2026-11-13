@@ -6,7 +6,13 @@ import type { ReactNode } from "react";
 import { localizePath, splitLocale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 
-export function NavLink({ href, children }: { href: string; children: ReactNode }) {
+export function NavLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: ReactNode;
+}) {
   // Normalized, so the internal /en path English pages are prerendered at matches "/work".
   const { locale, path } = splitLocale(usePathname());
   const pathname = localizePath(locale, path);

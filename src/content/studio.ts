@@ -14,7 +14,11 @@ export type TeamMember = {
 
 export function teamEmail(name: string) {
   const slug = (part: string) =>
-    part.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+    part
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z]/g, "");
   const parts = name.trim().split(/\s+/);
   return `${slug(parts[0])}.${slug(parts[parts.length - 1])}@hej.studio`;
 }

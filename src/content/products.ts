@@ -20,9 +20,29 @@ type ProductMeta = {
 export type Product = ProductMeta & Dictionary["products"][ProductMeta["id"]];
 
 export const productMeta: ProductMeta[] = [
-  { id: "hej-forms", name: "Hej Forms", status: "beta", art: "split", sample: true, href: "https://example.com" },
-  { id: "standup", name: "Standup", status: "live", art: "phone", sample: true, href: "https://example.com" },
-  { id: "ledgerline", name: "Ledgerline", status: "soon", art: "document", sample: true },
+  {
+    id: "hej-forms",
+    name: "Hej Forms",
+    status: "beta",
+    art: "split",
+    sample: true,
+    href: "https://example.com",
+  },
+  {
+    id: "standup",
+    name: "Standup",
+    status: "live",
+    art: "phone",
+    sample: true,
+    href: "https://example.com",
+  },
+  {
+    id: "ledgerline",
+    name: "Ledgerline",
+    status: "soon",
+    art: "document",
+    sample: true,
+  },
 ];
 
 export function getProducts(dict: Dictionary): Product[] {

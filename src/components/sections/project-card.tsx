@@ -15,9 +15,20 @@ type ProjectCardProps = {
 };
 
 /** Rendered from both Server (home) and Client (work filter) components, so it takes copy as props. */
-export function ProjectCard({ project, href, categoryLabel, cursorLabel, priority, heading: Heading = "h3" }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  href,
+  categoryLabel,
+  cursorLabel,
+  priority,
+  heading: Heading = "h3",
+}: ProjectCardProps) {
   return (
-    <Link href={href} className="group reveal block rounded-md" data-cursor={cursorLabel}>
+    <Link
+      href={href}
+      className="group reveal block rounded-md"
+      data-cursor={cursorLabel}
+    >
       <Placeholder
         caption={project.client}
         art={project.art}
@@ -25,7 +36,9 @@ export function ProjectCard({ project, href, categoryLabel, cursorLabel, priorit
         ratio={priority === "large" ? "16/10" : "4/3"}
       />
       <div className="mt-5 flex items-baseline justify-between gap-4">
-        <Heading className="text-h3 decoration-1 underline-offset-4 group-hover:underline">{project.client}</Heading>
+        <Heading className="text-h3 decoration-1 underline-offset-4 group-hover:underline">
+          {project.client}
+        </Heading>
         <span className="label flex items-center gap-2 text-ink-muted">
           {project.sample && <SampleTag />}
           {project.year}
@@ -33,9 +46,14 @@ export function ProjectCard({ project, href, categoryLabel, cursorLabel, priorit
       </div>
       <p className="mt-2 max-w-[48ch] text-ink-muted">{project.summary}</p>
       <ul className="mt-4 flex flex-wrap gap-1.5">
-        <li className="label rounded-sm bg-surface px-2 py-1 text-ink">{categoryLabel}</li>
+        <li className="label rounded-sm bg-surface px-2 py-1 text-ink">
+          {categoryLabel}
+        </li>
         {project.services.slice(0, 2).map((service) => (
-          <li key={service} className="label rounded-sm border border-line px-2 py-1 text-ink-muted">
+          <li
+            key={service}
+            className="label rounded-sm border border-line px-2 py-1 text-ink-muted"
+          >
             {service}
           </li>
         ))}

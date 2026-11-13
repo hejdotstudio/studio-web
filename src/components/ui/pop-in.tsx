@@ -11,7 +11,13 @@ import { cn } from "@/lib/cn";
  * Content is only hidden beforehand when scripting is on and motion is allowed
  * (see `.pop-in` in globals.css), so nothing can get stuck invisible.
  */
-export function PopIn({ children, className }: { children: ReactNode; className?: string }) {
+export function PopIn({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

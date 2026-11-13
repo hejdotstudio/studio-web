@@ -55,7 +55,11 @@ export function CookieNotice() {
     >
       <p className="text-[0.9375rem]">{ui.cookies.message}</p>
       <div className="flex items-center gap-5">
-        <button type="button" onClick={dismiss} className={buttonClasses({ size: "sm" })}>
+        <button
+          type="button"
+          onClick={dismiss}
+          className={buttonClasses({ size: "sm" })}
+        >
           {ui.cookies.ok}
         </button>
         <Link

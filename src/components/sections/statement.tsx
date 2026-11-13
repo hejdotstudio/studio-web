@@ -14,7 +14,9 @@ const FILL_END = 63;
  * The first sentence is the claim and stays ink; the rest explains it, in muted ink.
  */
 export function Statement({ text, locale }: { text: string; locale: Locale }) {
-  const [first] = new Intl.Segmenter(localeTags[locale], { granularity: "sentence" }).segment(text);
+  const [first] = new Intl.Segmenter(localeTags[locale], {
+    granularity: "sentence",
+  }).segment(text);
   const lead = splitWords(first.segment.trim(), locale);
   const rest = splitWords(text.slice(first.segment.length).trim(), locale);
   const gap = wordGap(locale);
@@ -24,7 +26,10 @@ export function Statement({ text, locale }: { text: string; locale: Locale }) {
     words.map((word, i) => {
       const start = FILL_START + (offset + i) * step;
       // Each word fades over ~3 words' worth of scroll, so the fill reads as a wave.
-      const range = { "--from": `${start}%`, "--to": `${start + step * 3}%` } as CSSProperties;
+      const range = {
+        "--from": `${start}%`,
+        "--to": `${start + step * 3}%`,
+      } as CSSProperties;
       return (
         <span key={i}>
           <span className="fill-word" style={range}>

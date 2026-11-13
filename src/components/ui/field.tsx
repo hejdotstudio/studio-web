@@ -12,7 +12,8 @@ import { cn } from "@/lib/cn";
 
 // Form controls are designed for the cobalt contact page (cream on cobalt).
 
-const rowClasses = "grid gap-3 border-t border-cobalt-line py-6 md:grid-cols-12 md:gap-x-10";
+const rowClasses =
+  "grid gap-3 border-t border-cobalt-line py-6 md:grid-cols-12 md:gap-x-10";
 const labelClasses = "label text-cobalt-muted md:col-span-4";
 const errorClasses = "mt-2 text-sm text-error-on-cobalt";
 
@@ -25,7 +26,15 @@ type TextFieldProps = {
   errorMessage?: string;
 } & Omit<ComponentProps<"input">, "name">;
 
-export function TextField({ name, label, index, multiline, required, errorMessage, ...props }: TextFieldProps) {
+export function TextField({
+  name,
+  label,
+  index,
+  multiline,
+  required,
+  errorMessage,
+  ...props
+}: TextFieldProps) {
   const { ui } = useI18n();
   const controlClasses =
     "w-full border-0 border-b border-cobalt-line bg-transparent pb-2 text-lg text-cream outline-none transition-colors duration-150 placeholder:text-cobalt-muted/70 focus:border-cream data-invalid:border-error-on-cobalt";
@@ -35,7 +44,9 @@ export function TextField({ name, label, index, multiline, required, errorMessag
       <Field.Label className={labelClasses}>
         <span className="mr-3 text-cream">{index}</span>
         {label}
-        {!required && <span className="ml-2 normal-case opacity-80">({ui.optional})</span>}
+        {!required && (
+          <span className="ml-2 normal-case opacity-80">({ui.optional})</span>
+        )}
       </Field.Label>
       <div className="md:col-span-8">
         {multiline ? (
@@ -46,7 +57,11 @@ export function TextField({ name, label, index, multiline, required, errorMessag
             placeholder={props.placeholder}
           />
         ) : (
-          <Field.Control required={required} className={controlClasses} {...props} />
+          <Field.Control
+            required={required}
+            className={controlClasses}
+            {...props}
+          />
         )}
         <Field.Error className={errorClasses}>{errorMessage}</Field.Error>
       </div>
@@ -68,16 +83,28 @@ type ChoiceFieldProps = {
 };
 
 /** Multi-select chips (Base UI CheckboxGroup). */
-export function ChipsField({ name, label, index, options, required, requiredMessage }: ChoiceFieldProps) {
+export function ChipsField({
+  name,
+  label,
+  index,
+  options,
+  required,
+  requiredMessage,
+}: ChoiceFieldProps) {
   return (
     <Field.Root
       name={name}
       className={rowClasses}
       validate={(value) =>
-        required && (!Array.isArray(value) || value.length === 0) ? (requiredMessage ?? null) : null
+        required && (!Array.isArray(value) || value.length === 0)
+          ? (requiredMessage ?? null)
+          : null
       }
     >
-      <Fieldset.Root render={<CheckboxGroup defaultValue={[]} />} className="contents">
+      <Fieldset.Root
+        render={<CheckboxGroup defaultValue={[]} />}
+        className="contents"
+      >
         <Fieldset.Legend className={labelClasses}>
           <span className="mr-3 text-cream">{index}</span>
           {label}
@@ -101,10 +128,19 @@ export function ChipsField({ name, label, index, options, required, requiredMess
 }
 
 /** Single-select chips (Base UI RadioGroup). */
-export function RadioChipsField({ name, label, index, options, required }: ChoiceFieldProps) {
+export function RadioChipsField({
+  name,
+  label,
+  index,
+  options,
+  required,
+}: ChoiceFieldProps) {
   return (
     <Field.Root name={name} className={rowClasses}>
-      <Fieldset.Root render={<RadioGroup required={required} />} className="contents">
+      <Fieldset.Root
+        render={<RadioGroup required={required} />}
+        className="contents"
+      >
         <Fieldset.Legend className={labelClasses}>
           <span className="mr-3 text-cream">{index}</span>
           {label}

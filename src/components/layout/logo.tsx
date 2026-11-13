@@ -34,11 +34,20 @@ export function Symbol({ tone = "cobalt", className }: ImageProps) {
   );
 }
 
-type LogoProps = { tone?: Tone; className?: string; href: string; label: string };
+type LogoProps = {
+  tone?: Tone;
+  className?: string;
+  href: string;
+  label: string;
+};
 
 export function Logo({ tone = "cobalt", className, href, label }: LogoProps) {
   return (
-    <Link href={href} aria-label={label} className={cn("inline-flex shrink-0 rounded-sm py-1", className)}>
+    <Link
+      href={href}
+      aria-label={label}
+      className={cn("inline-flex shrink-0 rounded-sm py-1", className)}
+    >
       <Wordmark tone={tone} eager className="w-[104px] md:w-[116px]" />
     </Link>
   );

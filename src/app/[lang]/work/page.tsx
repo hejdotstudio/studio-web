@@ -17,14 +17,25 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function WorkPage() {
   const { dict, href } = await getI18n();
-  const projects = getProjects(dict).map((project) => ({ ...project, href: href(`/work/${project.slug}`) }));
+  const projects = getProjects(dict).map((project) => ({
+    ...project,
+    href: href(`/work/${project.slug}`),
+  }));
 
   return (
     <>
-      <PageHeader label={dict.work.label} title={dict.work.title} intro={dict.work.intro} />
+      <PageHeader
+        label={dict.work.label}
+        title={dict.work.title}
+        intro={dict.work.intro}
+      />
       <WorkIndex
         projects={projects}
-        copy={{ ...dict.work, categories: dict.categories, viewCase: dict.ui.viewCase }}
+        copy={{
+          ...dict.work,
+          categories: dict.categories,
+          viewCase: dict.ui.viewCase,
+        }}
       />
       <div className="mt-24 md:mt-36">
         <CtaBand />

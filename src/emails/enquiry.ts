@@ -21,11 +21,12 @@ export type Enquiry = {
 export function choiceLabels(enquiry: Enquiry, locale: Locale) {
   const { options } = dictionaries[locale].contact;
   return {
-    services: new Intl.ListFormat(localeTags[locale], { type: "conjunction" }).format(
-      enquiry.services.map((i) => options.services[i]),
-    ),
+    services: new Intl.ListFormat(localeTags[locale], {
+      type: "conjunction",
+    }).format(enquiry.services.map((i) => options.services[i])),
     budget: enquiry.budget === null ? null : options.budgets[enquiry.budget],
-    timeline: enquiry.timeline === null ? null : options.timelines[enquiry.timeline],
+    timeline:
+      enquiry.timeline === null ? null : options.timelines[enquiry.timeline],
   };
 }
 

@@ -45,7 +45,9 @@ export function Testimonials({
                 <figcaption className="mt-8 flex flex-wrap items-center gap-3 text-[0.9375rem] lg:mt-auto lg:pt-10">
                   {/* The attribution is in the quote's language; the Sample tag is in the page's. */}
                   <span lang={item.lang}>
-                    {item.name && <span className="block font-medium">{item.name}</span>}
+                    {item.name && (
+                      <span className="block font-medium">{item.name}</span>
+                    )}
                     <span className="text-ink-muted">
                       {item.role}, {item.company}
                     </span>

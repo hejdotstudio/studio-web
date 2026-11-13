@@ -36,7 +36,10 @@ export async function Footer() {
             ))}
           </dl>
         </div>
-        <FooterColumn title={dict.footer.studio} className="lg:col-span-2 lg:col-start-7">
+        <FooterColumn
+          title={dict.footer.studio}
+          className="lg:col-span-2 lg:col-start-7"
+        >
           {nav.map((item) => (
             <FooterLink key={item.path} href={href(item.path)}>
               {dict.nav[item.key]}
@@ -67,22 +70,38 @@ export async function Footer() {
           © <CopyrightYear /> {site.name}
         </span>
         <span className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Link href={href("/privacy")} className="transition-colors hover:text-ink">
+          <Link
+            href={href("/privacy")}
+            className="transition-colors hover:text-ink"
+          >
             {dict.ui.privacy}
           </Link>
-          <Link href={href("/terms")} className="transition-colors hover:text-ink">
+          <Link
+            href={href("/terms")}
+            className="transition-colors hover:text-ink"
+          >
             {dict.ui.terms}
           </Link>
           <LanguageMenu />
         </span>
       </div>
       {/* Business details required on a Czech trader's website (§ 435 of the Civil Code). */}
-      <p className="mt-4 max-w-[90ch] text-xs text-ink-muted">{fillLegal(dict.footer.imprint)}</p>
+      <p className="mt-4 max-w-[90ch] text-xs text-ink-muted">
+        {fillLegal(dict.footer.imprint)}
+      </p>
     </footer>
   );
 }
 
-function FooterColumn({ title, className, children }: { title: string; className?: string; children: React.ReactNode }) {
+function FooterColumn({
+  title,
+  className,
+  children,
+}: {
+  title: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className={className}>
       <p className="label text-ink-muted">{title}</p>
@@ -91,14 +110,31 @@ function FooterColumn({ title, className, children }: { title: string; className
   );
 }
 
-function FooterLink({ href, external, children }: { href: string; external?: boolean; children: React.ReactNode }) {
-  const classes = "text-[0.9375rem] text-ink transition-colors hover:text-cobalt";
+function FooterLink({
+  href,
+  external,
+  children,
+}: {
+  href: string;
+  external?: boolean;
+  children: React.ReactNode;
+}) {
+  const classes =
+    "text-[0.9375rem] text-ink transition-colors hover:text-cobalt";
   return (
     <li>
       {external ? (
-        <a href={href} target="_blank" rel="noreferrer" className={cn(classes, "group/link")}>
+        <a
+          href={href}
+          target="_blank"
+          rel="noreferrer"
+          className={cn(classes, "group/link")}
+        >
           {children}
-          <ArrowUpRight aria-hidden className="ml-1 inline size-3.5 align-[-0.125em] text-ink-muted transition-transform duration-300 ease-out-soft group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+          <ArrowUpRight
+            aria-hidden
+            className="ml-1 inline size-3.5 align-[-0.125em] text-ink-muted transition-transform duration-300 ease-out-soft group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+          />
         </a>
       ) : (
         <Link href={href} className={classes}>
@@ -117,7 +153,10 @@ async function CopyrightYear() {
 
 /** "Great web design starts with hej!" — the last word is the chat bubble. */
 function Motto({ text }: { text: string }) {
-  const [lead, last] = [text.slice(0, text.lastIndexOf(" ")), text.slice(text.lastIndexOf(" ") + 1)];
+  const [lead, last] = [
+    text.slice(0, text.lastIndexOf(" ")),
+    text.slice(text.lastIndexOf(" ") + 1),
+  ];
   return (
     <p className="max-w-[20ch] text-h3">
       {lead} <HejWord draw="view">{last}</HejWord>

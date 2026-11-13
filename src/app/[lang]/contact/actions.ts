@@ -40,13 +40,17 @@ const line = (value: FormDataEntryValue | null, max: number) =>
     .trim()
     .slice(0, max);
 
-export async function submitContact(_prev: ContactState, formData: FormData): Promise<ContactState> {
+export async function submitContact(
+  _prev: ContactState,
+  formData: FormData,
+): Promise<ContactState> {
   const lang = formData.get("lang");
   const locale = isLocale(lang) ? lang : defaultLocale;
   const { errors: messages, options } = dictionaries[locale].contact;
 
   // Spam trap: people never see or fill the "website" field, bots often do. Pretend it worked.
-  if (formData.get("website")) return { status: "success", submittedAt: Date.now() };
+  if (formData.get("website"))
+    return { status: "success", submittedAt: Date.now() };
 
   // Choices arrive as labels in the visitor's language; keep their indexes so each email can
   // show them in its own language. Anything that isn't one of our options is dropped.
@@ -83,7 +87,9 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
 
   // Without a client IP from the host, skip the limit rather than lump every visitor together.
   const requestHeaders = await headers();
-  const ip = requestHeaders.get("x-forwarded-for")?.split(",")[0].trim() || requestHeaders.get("x-real-ip");
+  const ip =
+    requestHeaders.get("x-forwarded-for")?.split(",")[0].trim() ||
+    requestHeaders.get("x-real-ip");
   if (ip && rateLimited(ip)) {
     return { status: "error", message: fill(messages.send, site.email.sales) };
   }

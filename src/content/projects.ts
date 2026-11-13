@@ -23,10 +23,38 @@ type ProjectMeta = {
 export type Project = ProjectMeta & Dictionary["projects"][ProjectMeta["slug"]];
 
 export const projectMeta: ProjectMeta[] = [
-  { slug: "northwind-fleet", client: "Northwind Freight", year: "2026", category: "client", art: "browser", sample: true },
-  { slug: "fika-booking", client: "Fika Clinics", year: "2025", category: "client", art: "phone", sample: true },
-  { slug: "ledger-assistant", client: "Ledgerly", year: "2026", category: "ai", art: "document", sample: true },
-  { slug: "hej-forms", client: "Hej Studio", year: "2026", category: "product", art: "split", sample: true },
+  {
+    slug: "northwind-fleet",
+    client: "Northwind Freight",
+    year: "2026",
+    category: "client",
+    art: "browser",
+    sample: true,
+  },
+  {
+    slug: "fika-booking",
+    client: "Fika Clinics",
+    year: "2025",
+    category: "client",
+    art: "phone",
+    sample: true,
+  },
+  {
+    slug: "ledger-assistant",
+    client: "Ledgerly",
+    year: "2026",
+    category: "ai",
+    art: "document",
+    sample: true,
+  },
+  {
+    slug: "hej-forms",
+    client: "Hej Studio",
+    year: "2026",
+    category: "product",
+    art: "split",
+    sample: true,
+  },
 ];
 
 export const categories: ProjectCategory[] = ["client", "product", "ai"];

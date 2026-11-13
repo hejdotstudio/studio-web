@@ -6,7 +6,8 @@ import type { LegalDocs } from "./types";
 export const de: LegalDocs = {
   privacy: {
     title: "Datenschutzerklärung",
-    description: "Wie Hej Studio auf dieser Website mit personenbezogenen Daten umgeht.",
+    description:
+      "Wie Hej Studio auf dieser Website mit personenbezogenen Daten umgeht.",
     intro:
       "Wir erheben so wenig wie möglich. Diese Website verwendet kein Tracking, keine Analyse-Tools und keine Werbung. Die einzigen personenbezogenen Daten, die wir erhalten, sind die, die Sie uns über das Kontaktformular oder per E-Mail senden.",
     sections: [

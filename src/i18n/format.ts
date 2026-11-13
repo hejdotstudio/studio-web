@@ -8,7 +8,9 @@ export function fill(template: string, value: string | number) {
 
 /** Picks the right plural form for a count in the given language and fills it in. */
 export function plural(locale: Locale, forms: Plural, count: number) {
-  const category = new Intl.PluralRules(localeTags[locale]).select(count) as keyof Plural;
+  const category = new Intl.PluralRules(localeTags[locale]).select(
+    count,
+  ) as keyof Plural;
   return fill(forms[category] ?? forms.other, count);
 }
 
@@ -30,12 +32,15 @@ export function wordGap(locale: Locale) {
 export function splitWords(text: string, locale: Locale) {
   if (!unspaced.includes(locale)) return text.split(" ");
   const chunks: string[] = [];
-  for (const { segment } of new Intl.Segmenter(localeTags[locale], { granularity: "word" }).segment(text)) {
+  for (const { segment } of new Intl.Segmenter(localeTags[locale], {
+    granularity: "word",
+  }).segment(text)) {
     const last = chunks.at(-1);
     const attaches =
       last !== undefined &&
       (/^[\p{P}\s]+$/u.test(segment) ||
-        (!/[\p{P}]$/u.test(last) && /^(?:[\p{Script=Hiragana}]+|[的性化])$/u.test(segment)));
+        (!/[\p{P}]$/u.test(last) &&
+          /^(?:[\p{Script=Hiragana}]+|[的性化])$/u.test(segment)));
     if (attaches) chunks[chunks.length - 1] += segment;
     else chunks.push(segment);
   }

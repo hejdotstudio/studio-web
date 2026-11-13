@@ -38,7 +38,11 @@ export async function CtaBand() {
               >
                 {dict.ui.startProject}
               </ButtonLink>
-              <ButtonLink href={`mailto:${site.email.sales}`}>
+              <ButtonLink
+                href={`mailto:${site.email.sales}`}
+                tone="cobalt"
+                variant="quiet"
+              >
                 {site.email.sales}
               </ButtonLink>
             </div>

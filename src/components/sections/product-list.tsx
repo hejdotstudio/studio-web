@@ -15,18 +15,26 @@ export async function ProductList() {
           <>
             <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 md:col-span-4">
               <h3 className="text-h3">{product.name}</h3>
-              <StatusBadge status={product.status} label={dict.status[product.status]} />
+              <StatusBadge
+                status={product.status}
+                label={dict.status[product.status]}
+              />
               {product.sample && <SampleTag className="text-ink-muted" />}
             </div>
             <div className="md:col-span-4">
               <p className="font-medium">{product.tagline}</p>
-              <p className="mt-2 max-w-[44ch] text-ink-muted">{product.description}</p>
+              <p className="mt-2 max-w-[44ch] text-ink-muted">
+                {product.description}
+              </p>
             </div>
             <span className="label self-start text-ink-muted md:col-span-1 md:justify-self-end">
               {product.href ? (
                 <span className="inline-flex items-center gap-1">
                   {dict.ui.visit}
-                  <ArrowUpRight aria-hidden className="size-3.5 transition-transform duration-300 ease-out-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRight
+                    aria-hidden
+                    className="size-3.5 transition-transform duration-300 ease-out-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
                 </span>
               ) : (
                 dict.ui.soon
@@ -34,7 +42,8 @@ export async function ProductList() {
             </span>
           </>
         );
-        const rowClasses = "reveal grid gap-4 rounded-md bg-surface p-6 md:grid-cols-9 md:gap-x-10 md:px-10 md:py-10";
+        const rowClasses =
+          "reveal grid gap-4 rounded-md bg-surface p-6 md:grid-cols-9 md:gap-x-10 md:px-10 md:py-10";
 
         return (
           <li key={product.name}>
@@ -43,7 +52,10 @@ export async function ProductList() {
                 href={product.href}
                 target="_blank"
                 rel="noreferrer"
-                className={cn(rowClasses, "group transition-colors duration-300 hover:bg-surface-strong")}
+                className={cn(
+                  rowClasses,
+                  "group transition-colors duration-300 hover:bg-surface-strong",
+                )}
               >
                 {content}
               </a>
@@ -57,7 +69,13 @@ export async function ProductList() {
   );
 }
 
-export function StatusBadge({ status, label }: { status: ProductStatus; label: string }) {
+export function StatusBadge({
+  status,
+  label,
+}: {
+  status: ProductStatus;
+  label: string;
+}) {
   return (
     <span
       className={cn(

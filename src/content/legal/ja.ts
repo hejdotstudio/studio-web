@@ -5,7 +5,8 @@ import type { LegalDocs } from "./types";
 export const ja: LegalDocs = {
   privacy: {
     title: "プライバシーポリシー",
-    description: "Hej Studioがこのウェブサイトで個人情報をどのように取り扱うかについて。",
+    description:
+      "Hej Studioがこのウェブサイトで個人情報をどのように取り扱うかについて。",
     intro:
       "私たちは必要最小限の情報しか収集しません。このサイトでは、トラッキング、アクセス解析、広告を一切使用していません。私たちが受け取る個人情報は、お問い合わせフォームまたはメールでお送りいただいた情報のみです。",
     sections: [
@@ -131,7 +132,9 @@ export const ja: LegalDocs = {
       },
       {
         heading: "変更",
-        blocks: ["本規約は随時更新されることがあります。上記の日付は最終更新日を示しています。"],
+        blocks: [
+          "本規約は随時更新されることがあります。上記の日付は最終更新日を示しています。",
+        ],
       },
       {
         heading: "準拠法",

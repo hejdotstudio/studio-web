@@ -8,21 +8,21 @@ All tokens live in `src/app/globals.css` (`@theme`). Pages use token names and n
 
 ## Color
 
-| Token | Value | Role |
-|---|---|---|
-| `cream` | `#fff4e6` | Page background. Text color on cobalt |
-| `surface` | `#fbeedd` | Soft panels (product rows, reviews, results, principles), image placeholders, subtle fills. Close to cream on purpose: it groups without boxing in |
-| `surface-strong` | `#f6e8d5` | Hover on `surface` panels that are links |
-| `line` | `#e6d7c4` | Borders of popups, chips and inputs on cream. Not for dividing sections or rows |
-| `ink` | `#0d1430` | Headings and body text (16.7:1 on cream) |
-| `ink-muted` | `#565b70` | Secondary text and captions (6.2:1 on cream) |
-| `cobalt` | `#2a47e8` | Primary buttons, links, focus ring, the full-bleed brand section (6.1:1 with cream) |
-| `cobalt-hover` | `#1f38c4` | Hover and pressed state for cobalt |
-| `cobalt-line` | `#4b63ee` | Dividers and input borders on a cobalt background |
-| `cobalt-muted` | `#d6dcfc` | Secondary text on cobalt (4.9:1) |
-| `error` | `#b42318` | Field errors on cream |
-| `error-on-cobalt` | `#ffd4c7` | Field errors on cobalt |
-| `success` | `#1d7044` | The "Live" status badge |
+| Token             | Value     | Role                                                                                                                                               |
+| ----------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cream`           | `#fff4e6` | Page background. Text color on cobalt                                                                                                              |
+| `surface`         | `#fbeedd` | Soft panels (product rows, reviews, results, principles), image placeholders, subtle fills. Close to cream on purpose: it groups without boxing in |
+| `surface-strong`  | `#f6e8d5` | Hover on `surface` panels that are links                                                                                                           |
+| `line`            | `#e6d7c4` | Borders of popups, chips and inputs on cream. Not for dividing sections or rows                                                                    |
+| `ink`             | `#0d1430` | Headings and body text (16.7:1 on cream)                                                                                                           |
+| `ink-muted`       | `#565b70` | Secondary text and captions (6.2:1 on cream)                                                                                                       |
+| `cobalt`          | `#2a47e8` | Primary buttons, links, focus ring, the full-bleed brand section (6.1:1 with cream)                                                                |
+| `cobalt-hover`    | `#1f38c4` | Hover and pressed state for cobalt                                                                                                                 |
+| `cobalt-line`     | `#4b63ee` | Dividers and input borders on a cobalt background                                                                                                  |
+| `cobalt-muted`    | `#d6dcfc` | Secondary text on cobalt (4.9:1)                                                                                                                   |
+| `error`           | `#b42318` | Field errors on cream                                                                                                                              |
+| `error-on-cobalt` | `#ffd4c7` | Field errors on cobalt                                                                                                                             |
+| `success`         | `#1d7044` | The "Live" status badge                                                                                                                            |
 
 Rules: there's no pure white or pure black anywhere. Cobalt is the only accent color. Use at most one full-bleed cobalt section per page: the home page CTA or the whole Contact page.
 
@@ -31,16 +31,16 @@ Rules: there's no pure white or pure black anywhere. Cobalt is the only accent c
 - **Geist Sans**: display, headings and body
 - **Geist Mono**: small uppercase labels, index numbers ("01"), meta rows and tags
 
-| Token | Size / line height | Use |
-|---|---|---|
-| `text-display` | clamp(3rem, 7.5vw, 7rem) / 0.95, tracking -0.045em | Hero statement only |
-| `text-h1` | clamp(2.5rem, 5vw, 4.5rem) / 1.0, tracking -0.035em | Page titles |
-| `text-h2` | clamp(2rem, 3.5vw, 3rem) / 1.05, tracking -0.03em | Section titles |
-| `text-h3` | 1.5rem / 1.2, tracking -0.015em | Row titles, card titles |
-| `text-lead` | 1.25rem / 1.5 | Intro paragraphs |
-| `text-base` | 1rem / 1.6 | Body |
-| `text-sm` | 0.875rem / 1.5 | Captions, buttons |
-| `text-label` | 0.75rem / 1.4, mono, uppercase, tracking 0.06em | Section labels, tags, meta |
+| Token          | Size / line height                                  | Use                        |
+| -------------- | --------------------------------------------------- | -------------------------- |
+| `text-display` | clamp(3rem, 7.5vw, 7rem) / 0.95, tracking -0.045em  | Hero statement only        |
+| `text-h1`      | clamp(2.5rem, 5vw, 4.5rem) / 1.0, tracking -0.035em | Page titles                |
+| `text-h2`      | clamp(2rem, 3.5vw, 3rem) / 1.05, tracking -0.03em   | Section titles             |
+| `text-h3`      | 1.5rem / 1.2, tracking -0.015em                     | Row titles, card titles    |
+| `text-lead`    | 1.25rem / 1.5                                       | Intro paragraphs           |
+| `text-base`    | 1rem / 1.6                                          | Body                       |
+| `text-sm`      | 0.875rem / 1.5                                      | Captions, buttons          |
+| `text-label`   | 0.75rem / 1.4, mono, uppercase, tracking 0.06em     | Section labels, tags, meta |
 
 Weights are 400 for body and 500 for headings, buttons and labels. Nothing bolder. Body text is capped at 65ch.
 
@@ -64,13 +64,13 @@ Weights are 400 for body and 500 for headings, buttons and labels. Nothing bolde
 
 ## Components (built on Base UI, in `src/components/ui`)
 
-- **Button**: `primary` is cobalt with cream text, `secondary` is a 1px ink border with ink text, `quiet` is text with an underline on hover. On cobalt sections it's inverted (cream fill with cobalt text). Height is 44px for md and 36px for sm. Focus is a 2px cobalt ring with a 2px offset (a cream ring on cobalt). Disabled is 40% opacity with `cursor-not-allowed`.
+- **Button**: `primary` is cobalt with cream text, `secondary` is a 1px ink border with ink text, `quiet` is text with an underline on hover. On cobalt surfaces (CTA card, Contact page, mobile menu) never use a cream-filled button: the main action is `secondary` (a cream outline that fills on hover) and the rest are `quiet` cream text links. Height is 44px for md and 36px for sm. Focus is a 2px cobalt ring with a 2px offset (a cream ring on cobalt). Disabled is 40% opacity with `cursor-not-allowed`.
 - **Link**: ink, with an underline that grows from the left on hover (motion-safe only).
 - **Input/Textarea**: a borderless field with a bottom `line` rule. The label sits above it in `text-label`. On focus the rule turns cobalt; on error it turns `error` and the message appears below.
 - **Chip** (Checkbox / Toggle): a 1px border pill-rectangle (`rounded-sm`). When selected it fills cobalt (or cream on cobalt).
 - **Lists**: services are an open two-by-two grid with large cobalt numbers, like the process steps; process steps are columns carried by large cobalt numbers; products are padded `surface` panels that deepen to `surface-strong` on hover. The FAQ accordion keeps its rules, because they mark what expands. No other divider rules.
 - **Work card**: a `surface` image block (4:3 or 16:10), then the title (h3), a one-line description in muted text and mono tags.
-- **Nav**: a sticky header on a cream background that blurs when it overlaps content. Logo on the left, links in the center or right, and a sm primary "Start a project" button. On mobile, a full-screen Dialog with large links.
+- **Nav**: a sticky header on a cream background that blurs when it overlaps content. Logo on the left, links in the center or right, and a primary "Start a project" button at the default size. On mobile, a full-screen Dialog with large links.
 
 ## Logo
 
@@ -81,7 +81,7 @@ Weights are 400 for body and 500 for headings, buttons and labels. Nothing bolde
 
 ## Imagery and icons
 
-- Icons: **Phosphor**, regular weight, `currentColor`, at 14, 16 or 20px. Import them only from `src/components/ui/icons.tsx`, which keeps the set small: arrows (→ internal, ↗ external, ← back), plus, close and menu. The hero scroll hint is a small CSS mouse whose wheel rolls (`.scroll-wheel`). `ButtonLink` adds ↗ to external links by itself. No emoji, and no hand-drawn SVG icons.
+- Icons: **Phosphor**, regular weight, `currentColor`, at 14, 16 or 20px. Import them only from `src/components/ui/icons.tsx`, which keeps the set small: arrows (→ internal, ↗ external, ← back), plus, close and menu. `ButtonLink` adds ↗ to external links by itself. No emoji, and no hand-drawn SVG icons.
 - Project, product and team images: set `image` or `photo` in `src/content` to use a real file. Until then, `Placeholder` draws a composition chosen by `art` (browser, phone, document, split, portrait).
 - Placeholder content carries `sample: true`, which shows a "Sample" tag and a build warning. Remove the flag once the content is real.
 
@@ -92,7 +92,7 @@ Small and soft, so the site feels alive without getting in the way. Every effect
 - **Smooth scroll**: Lenis (`smooth-scroll.tsx`, `lerp: 0.1`) on top of native scroll. It pauses while the mobile menu is open.
 - **Load-in**: `.intro` rises and fades (stagger set with `--i`, 70ms apart). The hero headline uses `.word > .word-inner` for a masked word-by-word rise.
 - **Scroll-driven (CSS only)**: `.reveal` fades content up, `.zoom-settle` settles the hero image, `.grow-y` grows chart bars, `.rise-in-view` handles the footer wordmark, and `.header-settle` fades in the header rule after 96px of scroll.
-- **Idle**: `.float` for phones and `.nudge` for arrows. The colon in the live Ostrava clock (`LocalTime`) blinks.
+- **Idle**: `.float` for phones and `.nudge` for arrows.
 - **"hej!"** (`HejWord`): a cobalt chat bubble with cream text and a tail at its bottom-left, like a sent message. In the hero it springs in from the tail after the headline rises, shows typing dots for a beat, then "hej!" appears. In the footer it pops in as it scrolls into view. Hovering tilts it slightly. It sits outside the clipping word mask, and its vertical padding is cancelled by negative margins, so it never changes the line height. With reduced motion it shows as a static bubble.
 - **Hover**: images inside any `.group` zoom to 1.03 over 700ms. Arrows slide 4px. Buttons press to 0.98. Text links draw their underline from the left.
 - **Cursor label**: anything with `data-cursor="Label"` (project cards) shows a small cobalt pill that trails the pointer. Mouse and trackpad only.
@@ -120,4 +120,4 @@ English (default, unprefixed: `/work`), Czech (`/cs/work`), German (`/de/work`),
 ## Don'ts
 
 - Don't write user-facing text in components; add it to the dictionaries.
-No gradients, glassmorphism, gradient text, three identical icon cards, centered-everything layouts or stock photography.
+  No gradients, glassmorphism, gradient text, three identical icon cards, centered-everything layouts or stock photography.

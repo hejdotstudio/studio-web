@@ -6,7 +6,9 @@ import { EmailLayout, Label, Row } from "./layout";
 /** To the studio (sales@): a new enquiry, always in English. Replying goes to the sender. */
 export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
   const choices = choiceLabels(enquiry, "en");
-  const language = new Intl.DisplayNames(["en"], { type: "language" }).of(enquiry.locale);
+  const language = new Intl.DisplayNames(["en"], { type: "language" }).of(
+    enquiry.locale,
+  );
   const received = enquiry.submittedAt.toLocaleString("en-GB", {
     timeZone: site.timeZone,
     dateStyle: "long",
@@ -19,14 +21,20 @@ export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
       preview={`${enquiry.name}${enquiry.company ? ` (${enquiry.company})` : ""}: ${choices.services}`}
       footer={
         <Text className="m-0 text-[12px] leading-[18px] text-ink-muted">
-          Sent from the contact form on hej.studio on {received}. The sender got a confirmation in {language}.
+          Sent from the contact form on hej.studio on {received}. The sender got
+          a confirmation in {language}.
         </Text>
       }
     >
       <Label locale="en">New enquiry</Label>
-      <Heading as="h1" className="m-0 mt-[8px] text-[30px] leading-[34px] font-medium tracking-[-0.03em] text-ink">
+      <Heading
+        as="h1"
+        className="m-0 mt-[8px] text-[30px] leading-[34px] font-medium tracking-[-0.03em] text-ink"
+      >
         {enquiry.name}
-        {enquiry.company && <span className="text-ink-muted"> · {enquiry.company}</span>}
+        {enquiry.company && (
+          <span className="text-ink-muted"> · {enquiry.company}</span>
+        )}
       </Heading>
       <Button
         href={`mailto:${enquiry.email}`}
@@ -52,7 +60,10 @@ export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
         </Row>
       )}
       <Row locale="en" label="Email">
-        <Link href={`mailto:${enquiry.email}`} className="text-cobalt underline">
+        <Link
+          href={`mailto:${enquiry.email}`}
+          className="text-cobalt underline"
+        >
           {enquiry.email}
         </Link>
       </Row>

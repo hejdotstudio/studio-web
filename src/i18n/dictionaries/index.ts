@@ -15,7 +15,9 @@ export function withCzechSpacing<T>(value: T): T {
   }
   if (Array.isArray(value)) return value.map(withCzechSpacing) as T;
   if (value && typeof value === "object") {
-    return Object.fromEntries(Object.entries(value).map(([key, v]) => [key, withCzechSpacing(v)])) as T;
+    return Object.fromEntries(
+      Object.entries(value).map(([key, v]) => [key, withCzechSpacing(v)]),
+    ) as T;
   }
   return value;
 }

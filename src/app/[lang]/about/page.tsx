@@ -22,10 +22,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PageHeader
-        label={dict.about.label}
-        title={dict.about.title}
-      />
+      <PageHeader label={dict.about.label} title={dict.about.title} />
 
       <div className="container-page">
         <Placeholder
@@ -37,21 +34,36 @@ export default async function AboutPage() {
         />
       </div>
 
-      <Section label={dict.about.principles.label} title={dict.about.principles.title}>
+      <Section
+        label={dict.about.principles.label}
+        title={dict.about.principles.title}
+      >
         <ul className="grid gap-3 sm:grid-cols-2">
           {dict.principles.map((principle) => (
-            <li key={principle.title} className="reveal rounded-md bg-surface p-6 md:p-10">
+            <li
+              key={principle.title}
+              className="reveal rounded-md bg-surface p-6 md:p-10"
+            >
               <h3 className="text-h3">{principle.title}</h3>
-              <p className="mt-3 max-w-[40ch] text-ink-muted">{principle.description}</p>
+              <p className="mt-3 max-w-[40ch] text-ink-muted">
+                {principle.description}
+              </p>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section label={dict.about.process.label} title={dict.about.process.title}>
+      <Section
+        label={dict.about.process.label}
+        title={dict.about.process.title}
+      >
         <Accordion
           numbered
-          items={dict.process.map((step) => ({ title: step.title, meta: step.duration, content: step.description }))}
+          items={dict.process.map((step) => ({
+            title: step.title,
+            meta: step.duration,
+            content: step.description,
+          }))}
         />
       </Section>
 
@@ -70,7 +82,9 @@ export default async function AboutPage() {
                 {member.name ?? dict.about.teammate}
                 {member.sample && <SampleTag className="text-ink-muted" />}
               </p>
-              <p className="text-sm text-ink-muted">{dict.roles[member.role]}</p>
+              <p className="text-sm text-ink-muted">
+                {dict.roles[member.role]}
+              </p>
               {member.name && !member.sample && (
                 <a
                   href={`mailto:${teamEmail(member.name)}`}

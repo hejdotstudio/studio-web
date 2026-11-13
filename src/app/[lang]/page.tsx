@@ -33,7 +33,10 @@ export default async function Home() {
       >
         <div className="grid gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
           {selected.map((project, index) => (
-            <div key={project.slug} className={index === 2 ? "md:max-lg:hidden" : undefined}>
+            <div
+              key={project.slug}
+              className={index === 2 ? "md:max-lg:hidden" : undefined}
+            >
               <ProjectCard
                 project={project}
                 href={href(`/work/${project.slug}`)}
@@ -45,11 +48,19 @@ export default async function Home() {
         </div>
       </Section>
 
-      <Section id="services" label={dict.home.services.label} title={dict.home.services.title}>
+      <Section
+        id="services"
+        label={dict.home.services.label}
+        title={dict.home.services.title}
+      >
         <ServicesList services={dict.services} />
       </Section>
 
-      <ProcessSteps label={dict.home.process.label} title={dict.home.process.title} steps={dict.process} />
+      <ProcessSteps
+        label={dict.home.process.label}
+        title={dict.home.process.title}
+        steps={dict.process}
+      />
 
       <Section
         label={dict.home.products.label}
@@ -59,7 +70,11 @@ export default async function Home() {
         <ProductList />
       </Section>
 
-      <Testimonials label={dict.home.reviews.label} title={dict.home.reviews.title} testimonials={testimonials} />
+      <Testimonials
+        label={dict.home.reviews.label}
+        title={dict.home.reviews.title}
+        testimonials={testimonials}
+      />
 
       <CtaBand />
     </>

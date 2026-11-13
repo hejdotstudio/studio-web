@@ -2,7 +2,12 @@
 // object is the `Dictionary` type, so a missing or extra key in cs.ts / de.ts fails the build.
 // Plural strings use Intl.PluralRules categories (one, few, many, other); "#" is the count.
 
-export type Plural = { one: string; few?: string; many?: string; other: string };
+export type Plural = {
+  one: string;
+  few?: string;
+  many?: string;
+  other: string;
+};
 /** A case-study figure. `from` turns it into a before → after pair (6 → 1). */
 type Result = { from?: string; value: string; label: string };
 
@@ -33,12 +38,12 @@ export const en = {
     notifications: "Notifications",
     dismiss: "Dismiss",
     optional: "optional",
-    localTime: "Local time",
     privacy: "Privacy policy",
     terms: "Terms of use",
     cookies: {
       label: "About cookies",
-      message: "This site uses no cookies and doesn’t track you. Only your language choice is saved, on your device.",
+      message:
+        "This site uses no cookies and doesn’t track you. Only your language choice is saved, on your device.",
       ok: "Got it",
     },
     language: "Language",
@@ -51,8 +56,6 @@ export const en = {
     about: "About",
     contact: "Contact",
   },
-
-  location: "Ostrava, Czech Republic",
 
   suggestion: {
     message: "This page is also available in English.",
@@ -68,8 +71,14 @@ export const en = {
     clients: "Trusted by",
     work: { label: "Selected work", title: "Recent projects." },
     services: { label: "Services", title: "Four things we do well." },
-    process: { label: "How we work", title: "From hej to shipped in weeks, not quarters." },
-    products: { label: "Our products", title: "We build our own products, too." },
+    process: {
+      label: "How we work",
+      title: "From hej to shipped in weeks, not quarters.",
+    },
+    products: {
+      label: "Our products",
+      title: "We build our own products, too.",
+    },
     reviews: { label: "Kind words", title: "What it’s like to work with us." },
   },
 
@@ -92,10 +101,14 @@ export const en = {
     metaDescription: "Selected client projects and products by Hej Studio.",
     label: "Work",
     title: "Selected projects and products.",
-    intro: "A few things we’ve designed and built recently — for clients, and for ourselves.",
+    intro:
+      "A few things we’ve designed and built recently — for clients, and for ourselves.",
     filterLabel: "Filter projects",
     all: "All",
-    showing: { one: "Showing # project", other: "Showing # projects" } as Plural,
+    showing: {
+      one: "Showing # project",
+      other: "Showing # projects",
+    } as Plural,
   },
 
   caseStudy: {
@@ -121,18 +134,23 @@ export const en = {
   },
 
   about: {
-    metaDescription: "Hej Studio is a small, senior software studio. Meet the team and how we work.",
+    metaDescription:
+      "Hej Studio is a small, senior software studio. Meet the team and how we work.",
     label: "About",
     title: "A small studio with a soft spot for well-made software.",
     photo: "Studio — team photo",
-    principles: { label: "Principles", title: "What we believe, in four lines." },
+    principles: {
+      label: "Principles",
+      title: "What we believe, in four lines.",
+    },
     process: { label: "Process", title: "How a project runs." },
     team: { label: "Team", title: "The people you’ll work with." },
     teammate: "Teammate",
   },
 
   contact: {
-    metaDescription: "Tell us about your project. We reply within two working days.",
+    metaDescription:
+      "Tell us about your project. We reply within two working days.",
     label: "Start a project",
     title: "Tell us what you’re building.",
     intro: "A few details help us come prepared. Prefer email? Write to",
@@ -146,7 +164,8 @@ export const en = {
       company: "Company",
       details: "Project details",
     },
-    detailsPlaceholder: "What are you building, and what would make it a success?",
+    detailsPlaceholder:
+      "What are you building, and what would make it a success?",
     footnote: "We reply within two working days. No newsletters, ever.",
     privacyNote: "How we handle your details:",
     send: "Send enquiry",
@@ -162,9 +181,21 @@ export const en = {
       send: "We couldn’t send your message. Please try again, or email us at #.",
     },
     options: {
-      services: ["Product design", "Web app", "Mobile app", "AI & automation", "Ongoing partnership", "Not sure yet"],
+      services: [
+        "Product design",
+        "Web app",
+        "Mobile app",
+        "AI & automation",
+        "Ongoing partnership",
+        "Not sure yet",
+      ],
       budgets: ["< €30k", "€30k – €60k", "€60k – €120k", "€120k +"],
-      timelines: ["As soon as possible", "Within 3 months", "Later this year", "Just exploring"],
+      timelines: [
+        "As soon as possible",
+        "Within 3 months",
+        "Later this year",
+        "Just exploring",
+      ],
     },
   },
 
@@ -177,11 +208,13 @@ export const en = {
   // The confirmation email sent to whoever submits the contact form ("#" is their name).
   email: {
     subject: "We’ve got your message",
-    preview: "Thanks for getting in touch. We’ll reply within two working days.",
+    preview:
+      "Thanks for getting in touch. We’ll reply within two working days.",
     greeting: "Hej #!",
     intro:
       "Thanks for telling us about your project. Your message is with the team, and one of us will reply within two working days, often sooner.",
-    replyHint: "Forgot something? Just reply to this email and it reaches us directly.",
+    replyHint:
+      "Forgot something? Just reply to this email and it reaches us directly.",
     summary: "Your enquiry",
     signoff: "Talk soon,",
     team: "The Hej Studio team",
@@ -216,22 +249,36 @@ export const en = {
   services: [
     {
       title: "Product design",
-      description: "Research, flows and interfaces for products people use every day — not just on launch day.",
+      description:
+        "Research, flows and interfaces for products people use every day — not just on launch day.",
       items: ["Discovery", "UX & UI", "Prototyping", "Design systems"],
     },
     {
       title: "Web & mobile apps",
-      description: "Fast, accessible web apps and native-feeling mobile apps, built to be handed over and kept alive.",
-      items: ["Next.js & React", "React Native", "APIs & backends", "Infrastructure"],
+      description:
+        "Fast, accessible web apps and native-feeling mobile apps, built to be handed over and kept alive.",
+      items: [
+        "Next.js & React",
+        "React Native",
+        "APIs & backends",
+        "Infrastructure",
+      ],
     },
     {
       title: "AI & automation",
-      description: "Practical AI that removes busywork: extraction, assistants and agents with humans in the loop.",
-      items: ["LLM features", "Agents & workflows", "Evaluation", "Integrations"],
+      description:
+        "Practical AI that removes busywork: extraction, assistants and agents with humans in the loop.",
+      items: [
+        "LLM features",
+        "Agents & workflows",
+        "Evaluation",
+        "Integrations",
+      ],
     },
     {
       title: "Ongoing partnership",
-      description: "A small senior team that joins yours — shipping, mentoring and keeping the product moving.",
+      description:
+        "A small senior team that joins yours — shipping, mentoring and keeping the product moving.",
       items: ["Embedded team", "Product strategy", "Code reviews", "Support"],
     },
   ],
@@ -249,7 +296,11 @@ export const en = {
       duration: "1–2 weeks",
       description:
         "We dig into users, data and the existing system, then agree on scope, a plan and a fixed price for the first release.",
-      deliverables: ["Research & workshops", "Scope & roadmap", "Fixed-price proposal"],
+      deliverables: [
+        "Research & workshops",
+        "Scope & roadmap",
+        "Fixed-price proposal",
+      ],
     },
     {
       title: "Build",
@@ -261,27 +312,36 @@ export const en = {
     {
       title: "Ship & grow",
       duration: "Ongoing",
-      description: "We launch, measure and hand over clean code and docs — or stay on as your product team.",
-      deliverables: ["Launch & monitoring", "Docs & handover", "Optional retainer"],
+      description:
+        "We launch, measure and hand over clean code and docs — or stay on as your product team.",
+      deliverables: [
+        "Launch & monitoring",
+        "Docs & handover",
+        "Optional retainer",
+      ],
     },
   ],
 
   principles: [
     {
       title: "Small on purpose",
-      description: "Senior people only. The people you meet are the people who do the work.",
+      description:
+        "Senior people only. The people you meet are the people who do the work.",
     },
     {
       title: "Software, not slides",
-      description: "We show working builds every week. Decisions get made on real things.",
+      description:
+        "We show working builds every week. Decisions get made on real things.",
     },
     {
       title: "Built to hand over",
-      description: "Readable code, written-down decisions and no lock-in. You own everything.",
+      description:
+        "Readable code, written-down decisions and no lock-in. You own everything.",
     },
     {
       title: "We make our own, too",
-      description: "Running our own products keeps us honest about what it takes to ship and maintain.",
+      description:
+        "Running our own products keeps us honest about what it takes to ship and maintain.",
     },
   ],
 
@@ -311,7 +371,8 @@ export const en = {
   products: {
     "hej-forms": {
       tagline: "Forms that feel like a conversation.",
-      description: "Hosted forms with a 4 kB embed, smart defaults and answers that land straight in your tools.",
+      description:
+        "Hosted forms with a 4 kB embed, smart defaults and answers that land straight in your tools.",
     },
     standup: {
       tagline: "Async check-ins for small teams.",
@@ -320,7 +381,8 @@ export const en = {
     },
     ledgerline: {
       tagline: "Invoice extraction as an API.",
-      description: "The engine behind our accounting work, packaged for developers. Send a PDF, get clean JSON back.",
+      description:
+        "The engine behind our accounting work, packaged for developers. Send a PDF, get clean JSON back.",
     },
   },
 
@@ -365,7 +427,8 @@ export const en = {
         "Accountants spent most of their week copying numbers from PDFs into a ledger, then checking each other’s work.",
       approach:
         "We built an extraction pipeline with a human review step designed in from day one: every suggestion shows its source, confidence and a one-key accept.",
-      outcome: "Reviewers now approve instead of type. The team handles twice the volume without new hires.",
+      outcome:
+        "Reviewers now approve instead of type. The team handles twice the volume without new hires.",
       results: [
         { value: "2×", label: "Invoices per accountant" },
         { value: "96%", label: "Fields accepted as-is" },
@@ -374,13 +437,15 @@ export const en = {
     },
     "hej-forms": {
       title: "Hej Forms — forms that feel like a conversation",
-      summary: "Our own product, built from the patterns we kept rebuilding for clients.",
+      summary:
+        "Our own product, built from the patterns we kept rebuilding for clients.",
       services: ["Product", "Design", "Engineering"],
       challenge:
         "Almost every client project needed the same thing: a form that doesn’t feel like paperwork. We kept building it from scratch.",
       approach:
         "We extracted what worked into a hosted product with a tiny embed, sensible defaults and a builder that non-designers can’t make ugly.",
-      outcome: "Hej Forms is now in public beta and powers intake for several of our clients.",
+      outcome:
+        "Hej Forms is now in public beta and powers intake for several of our clients.",
       results: [
         { value: "Beta", label: "Status" },
         { value: "4 kB", label: "Embed size" },

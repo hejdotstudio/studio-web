@@ -37,7 +37,10 @@ export async function Hero() {
       </h1>
 
       <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-12 md:gap-x-10">
-        <p className="intro max-w-[44ch] text-lead text-ink-muted md:col-span-6" style={stagger(6)}>
+        <p
+          className="intro max-w-[44ch] text-lead text-ink-muted md:col-span-6"
+          style={stagger(6)}
+        >
           {dict.home.lead}
         </p>
         <div
@@ -52,7 +55,6 @@ export async function Hero() {
           </ButtonLink>
         </div>
       </div>
-
     </section>
   );
 }
@@ -64,7 +66,11 @@ export async function FeaturedProject() {
 
   return (
     <section className="container-page pt-10 md:pt-16">
-      <Link href={href(`/work/${featured.slug}`)} className="group block rounded-md" data-cursor={dict.ui.viewCase}>
+      <Link
+        href={href(`/work/${featured.slug}`)}
+        className="group block rounded-md"
+        data-cursor={dict.ui.viewCase}
+      >
         <div className="clip-reveal">
           <Placeholder
             caption={`${dict.home.featured} — ${featured.client}`}
@@ -80,7 +86,10 @@ export async function FeaturedProject() {
           <p className="text-lead font-medium">{featured.title}</p>
           <p className="label flex items-center gap-2 text-ink-muted">
             {featured.services.join(" · ")}
-            <ArrowRight aria-hidden className="size-3.5 transition-transform duration-300 ease-out-soft group-hover:translate-x-1" />
+            <ArrowRight
+              aria-hidden
+              className="size-3.5 transition-transform duration-300 ease-out-soft group-hover:translate-x-1"
+            />
           </p>
         </div>
       </Link>

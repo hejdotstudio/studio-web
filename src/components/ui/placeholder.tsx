@@ -41,26 +41,52 @@ export function Placeholder({
 }: PlaceholderProps) {
   const { ui } = useI18n();
   // Hovering any `.group` ancestor (cards, links) gives the image a soft zoom.
-  const zoom = "transition-transform duration-700 ease-out-soft motion-safe:group-hover:scale-[1.03]";
+  const zoom =
+    "transition-transform duration-700 ease-out-soft motion-safe:group-hover:scale-[1.03]";
 
   if (src) {
     return (
-      <div className={cn("relative overflow-hidden rounded-md bg-surface", ratios[ratio], className)}>
-        <Image src={src} alt={caption} fill sizes={sizes} className={cn("object-cover", zoom)} />
+      <div
+        className={cn(
+          "relative overflow-hidden rounded-md bg-surface",
+          ratios[ratio],
+          className,
+        )}
+      >
+        <Image
+          src={src}
+          alt={caption}
+          fill
+          sizes={sizes}
+          className={cn("object-cover", zoom)}
+        />
       </div>
     );
   }
 
   const tones = {
-    surface: { box: "bg-surface text-ink-muted", panel: "border-line bg-cream", fill: "bg-line" },
-    cobalt: { box: "bg-cobalt text-cobalt-muted", panel: "border-cobalt-line bg-cobalt-hover", fill: "bg-cobalt-line" },
+    surface: {
+      box: "bg-surface text-ink-muted",
+      panel: "border-line bg-cream",
+      fill: "bg-line",
+    },
+    cobalt: {
+      box: "bg-cobalt text-cobalt-muted",
+      panel: "border-cobalt-line bg-cobalt-hover",
+      fill: "bg-cobalt-line",
+    },
   }[variant];
 
   return (
     <div
       role="img"
       aria-label={`${caption} (${ui.placeholderImage})`}
-      className={cn("relative overflow-hidden rounded-md", ratios[ratio], tones.box, className)}
+      className={cn(
+        "relative overflow-hidden rounded-md",
+        ratios[ratio],
+        tones.box,
+        className,
+      )}
     >
       <div className={cn("absolute inset-0", zoom)}>
         <Art art={art} panel={tones.panel} fill={tones.fill} />
@@ -70,13 +96,26 @@ export function Placeholder({
   );
 }
 
-function Art({ art, panel, fill }: { art: PlaceholderProps["art"]; panel: string; fill: string }) {
-  const bar = (w: string, extra?: string) => <span className={cn("block h-1.5 rounded-full", fill, w, extra)} />;
+function Art({
+  art,
+  panel,
+  fill,
+}: {
+  art: PlaceholderProps["art"];
+  panel: string;
+  fill: string;
+}) {
+  const bar = (w: string, extra?: string) => (
+    <span className={cn("block h-1.5 rounded-full", fill, w, extra)} />
+  );
 
   switch (art) {
     case "phone":
       return (
-        <div aria-hidden className="absolute inset-0 flex items-end justify-center gap-[6%]">
+        <div
+          aria-hidden
+          className="absolute inset-0 flex items-end justify-center gap-[6%]"
+        >
           {[0, 1].map((i) => (
             <div
               key={i}
@@ -88,7 +127,9 @@ function Art({ art, panel, fill }: { art: PlaceholderProps["art"]; panel: string
               )}
             >
               {bar("w-1/2")}
-              <span className={cn("mt-2 block aspect-square rounded-md", fill)} />
+              <span
+                className={cn("mt-2 block aspect-square rounded-md", fill)}
+              />
               {bar("w-full")}
               {bar("w-3/4")}
             </div>
@@ -97,8 +138,16 @@ function Art({ art, panel, fill }: { art: PlaceholderProps["art"]; panel: string
       );
     case "document":
       return (
-        <div aria-hidden className="absolute inset-0 flex items-center justify-center gap-[4%] px-[10%]">
-          <div className={cn("flex h-[70%] w-[38%] flex-col gap-2 rounded-md border p-4", panel)}>
+        <div
+          aria-hidden
+          className="absolute inset-0 flex items-center justify-center gap-[4%] px-[10%]"
+        >
+          <div
+            className={cn(
+              "flex h-[70%] w-[38%] flex-col gap-2 rounded-md border p-4",
+              panel,
+            )}
+          >
             {bar("w-2/3")}
             {bar("w-full", "mt-3")}
             {bar("w-full")}
@@ -106,8 +155,16 @@ function Art({ art, panel, fill }: { art: PlaceholderProps["art"]; panel: string
             {bar("w-full", "mt-3")}
             {bar("w-1/2")}
           </div>
-          <ArrowRight aria-hidden className="nudge size-5 shrink-0 opacity-60" />
-          <div className={cn("flex h-[50%] w-[34%] flex-col justify-center gap-3 rounded-md border p-4", panel)}>
+          <ArrowRight
+            aria-hidden
+            className="nudge size-5 shrink-0 opacity-60"
+          />
+          <div
+            className={cn(
+              "flex h-[50%] w-[34%] flex-col justify-center gap-3 rounded-md border p-4",
+              panel,
+            )}
+          >
             {["w-3/4", "w-1/2", "w-2/3"].map((w) => (
               <div key={w} className="flex items-center gap-2">
                 <span className={cn("size-2 shrink-0 rounded-full", fill)} />
@@ -119,26 +176,49 @@ function Art({ art, panel, fill }: { art: PlaceholderProps["art"]; panel: string
       );
     case "split":
       return (
-        <div aria-hidden className="absolute inset-0 grid grid-cols-2 gap-[4%] p-[10%] pb-[14%]">
-          <div className={cn("flex flex-col gap-3 rounded-md border p-4", panel)}>
+        <div
+          aria-hidden
+          className="absolute inset-0 grid grid-cols-2 gap-[4%] p-[10%] pb-[14%]"
+        >
+          <div
+            className={cn("flex flex-col gap-3 rounded-md border p-4", panel)}
+          >
             {bar("w-1/3")}
             {[0, 1, 2].map((i) => (
-              <span key={i} className={cn("block h-5 rounded-sm border", panel)} />
+              <span
+                key={i}
+                className={cn("block h-5 rounded-sm border", panel)}
+              />
             ))}
             <span className={cn("mt-auto block h-5 w-1/2 rounded-sm", fill)} />
           </div>
-          <div className={cn("flex items-end gap-[8%] rounded-md border p-4", panel)}>
+          <div
+            className={cn(
+              "flex items-end gap-[8%] rounded-md border p-4",
+              panel,
+            )}
+          >
             {["h-[35%]", "h-[60%]", "h-[45%]", "h-[80%]"].map((h) => (
-              <span key={h} className={cn("grow-y block w-full rounded-sm", fill, h)} />
+              <span
+                key={h}
+                className={cn("grow-y block w-full rounded-sm", fill, h)}
+              />
             ))}
           </div>
         </div>
       );
     case "portrait":
       return (
-        <div aria-hidden className="absolute inset-0 flex flex-col items-center justify-end">
-          <span className={cn("block aspect-square w-[34%] rounded-full", fill)} />
-          <span className={cn("mt-[6%] block h-[30%] w-[70%] rounded-t-full", fill)} />
+        <div
+          aria-hidden
+          className="absolute inset-0 flex flex-col items-center justify-end"
+        >
+          <span
+            className={cn("block aspect-square w-[34%] rounded-full", fill)}
+          />
+          <span
+            className={cn("mt-[6%] block h-[30%] w-[70%] rounded-t-full", fill)}
+          />
         </div>
       );
     case "plain":
@@ -146,10 +226,19 @@ function Art({ art, panel, fill }: { art: PlaceholderProps["art"]; panel: string
     case "browser":
     default:
       return (
-        <div aria-hidden className={cn("absolute inset-x-[12%] top-[14%] bottom-0 rounded-t-md border border-b-0", panel)}>
+        <div
+          aria-hidden
+          className={cn(
+            "absolute inset-x-[12%] top-[14%] bottom-0 rounded-t-md border border-b-0",
+            panel,
+          )}
+        >
           <div className={cn("flex gap-1.5 border-b p-3", panel)}>
             {[0, 1, 2].map((i) => (
-              <span key={i} className="size-1.5 rounded-full bg-current opacity-40" />
+              <span
+                key={i}
+                className="size-1.5 rounded-full bg-current opacity-40"
+              />
             ))}
           </div>
           <div className="grid grid-cols-[22%_1fr] gap-3 p-3">
@@ -162,7 +251,12 @@ function Art({ art, panel, fill }: { art: PlaceholderProps["art"]; panel: string
               {[0, 1, 2].map((i) => (
                 <span key={i} className={cn("block h-10 rounded-sm", fill)} />
               ))}
-              <span className={cn("col-span-3 block h-16 rounded-sm opacity-60", fill)} />
+              <span
+                className={cn(
+                  "col-span-3 block h-16 rounded-sm opacity-60",
+                  fill,
+                )}
+              />
             </div>
           </div>
         </div>

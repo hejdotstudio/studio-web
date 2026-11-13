@@ -11,12 +11,20 @@ const samples = [
   ...projectMeta.filter((p) => p.sample).map((p) => `project "${p.client}"`),
   ...productMeta.filter((p) => p.sample).map((p) => `product "${p.name}"`),
   ...team.filter((m) => m.sample).map((m) => `team member "${m.role}"`),
-  ...clients.filter((c) => c.sample).map((c) => `client logo "${c.name}" (dev and staging only)`),
-  ...testimonials.filter((t) => t.sample).map((t) => `review from "${t.company}"`),
-  ...(company.sample ? ["company details for the privacy policy and terms (site.ts)"] : []),
+  ...clients
+    .filter((c) => c.sample)
+    .map((c) => `client logo "${c.name}" (dev and staging only)`),
+  ...testimonials
+    .filter((t) => t.sample)
+    .map((t) => `review from "${t.company}"`),
+  ...(company.sample
+    ? ["company details for the privacy policy and terms (site.ts)"]
+    : []),
 ];
 if (samples.length > 0) {
-  console.warn(`\n⚠ Sample content still on the site (src/content): ${samples.join(", ")}\n`);
+  console.warn(
+    `\n⚠ Sample content still on the site (src/content): ${samples.join(", ")}\n`,
+  );
 }
 
 const isDev = process.env.NODE_ENV === "development";
@@ -46,7 +54,10 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+  },
   ...(isStaging ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
 ];
 

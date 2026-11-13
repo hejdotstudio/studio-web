@@ -10,7 +10,10 @@ export function SampleTag({ className }: { className?: string }) {
   return (
     <span
       title={ui.sampleHint}
-      className={cn("label inline-flex items-center rounded-sm border border-dashed border-current px-1.5 py-0.5 opacity-70", className)}
+      className={cn(
+        "label inline-flex items-center rounded-sm border border-dashed border-current px-1.5 py-0.5 opacity-70",
+        className,
+      )}
     >
       {ui.sample}
     </span>

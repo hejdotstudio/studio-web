@@ -38,11 +38,16 @@ export default async function ContactPage() {
         </div>
 
         <section className="mt-24 grid gap-8 md:mt-36 md:grid-cols-12 md:gap-x-10">
-          <h2 className="label text-cobalt-muted md:col-span-4">{dict.contact.faqTitle}</h2>
+          <h2 className="label text-cobalt-muted md:col-span-4">
+            {dict.contact.faqTitle}
+          </h2>
           <div className="md:col-span-8">
             <Accordion
               tone="cobalt"
-              items={dict.faq.map((item) => ({ title: item.question, content: item.answer }))}
+              items={dict.faq.map((item) => ({
+                title: item.question,
+                content: item.answer,
+              }))}
             />
           </div>
         </section>

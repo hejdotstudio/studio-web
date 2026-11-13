@@ -1,0 +1,9 @@
+# Generated or managed by tools
+.next/
+pnpm-lock.yaml
+next-env.d.ts
+*.tsbuildinfo
+# Rewritten by `next dev` (see the note inside); formatting it would only cause churn.
+AGENTS.md
+# Static assets (logos, icons, manifest) are kept as exported.
+public/

@@ -6,10 +6,15 @@ import EnquiryConfirmation from "@/emails/enquiry-confirmation";
 import { choiceLabels, type Enquiry } from "@/emails/enquiry";
 import EnquiryNotification from "@/emails/enquiry-notification";
 
-const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+const resend = process.env.RESEND_API_KEY
+  ? new Resend(process.env.RESEND_API_KEY)
+  : null;
 
 async function renderEmail(email: React.ReactElement) {
-  return { html: await render(email), text: await render(email, { plainText: true }) };
+  return {
+    html: await render(email),
+    text: await render(email, { plainText: true }),
+  };
 }
 
 /**
@@ -17,10 +22,16 @@ async function renderEmail(email: React.ReactElement) {
  * language). Returns false only if the studio's copy didn't go out: the sender then sees an
  * error and can try again. A failed confirmation is logged but doesn't fail the enquiry.
  */
-export async function sendEnquiry(enquiry: Enquiry, id: string): Promise<boolean> {
+export async function sendEnquiry(
+  enquiry: Enquiry,
+  id: string,
+): Promise<boolean> {
   if (!resend) {
     // Local development without a key: show the enquiry in the terminal instead.
-    console.warn("[contact] RESEND_API_KEY is not set; enquiry not emailed:", enquiry);
+    console.warn(
+      "[contact] RESEND_API_KEY is not set; enquiry not emailed:",
+      enquiry,
+    );
     return process.env.NODE_ENV !== "production";
   }
 
@@ -37,7 +48,10 @@ export async function sendEnquiry(enquiry: Enquiry, id: string): Promise<boolean
     { idempotencyKey: `enquiry-notification/${id}` },
   );
   if (notification.error) {
-    console.error("[contact] Couldn't send the enquiry to sales:", notification.error);
+    console.error(
+      "[contact] Couldn't send the enquiry to sales:",
+      notification.error,
+    );
     return false;
   }
 
@@ -53,7 +67,10 @@ export async function sendEnquiry(enquiry: Enquiry, id: string): Promise<boolean
     { idempotencyKey: `enquiry-confirmation/${id}` },
   );
   if (confirmation.error) {
-    console.error("[contact] Couldn't send the confirmation:", confirmation.error);
+    console.error(
+      "[contact] Couldn't send the confirmation:",
+      confirmation.error,
+    );
   }
 
   return true;

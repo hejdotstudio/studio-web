@@ -18,7 +18,8 @@ const variants: Record<Tone, Record<Variant, string>> = {
   },
   cobalt: {
     primary: "bg-cream text-cobalt hover:bg-surface",
-    secondary: "border border-cream/80 text-cream hover:bg-cream hover:text-cobalt",
+    secondary:
+      "border border-cream/80 text-cream hover:bg-cream hover:text-cobalt",
     quiet: "text-cream underline-offset-4 hover:underline",
   },
 };
@@ -28,7 +29,11 @@ const sizes: Record<Size, string> = {
   md: "h-11 px-5 text-[0.9375rem]",
 };
 
-export function buttonClasses({ variant = "primary", size = "md", tone = "cream" }: StyleProps = {}) {
+export function buttonClasses({
+  variant = "primary",
+  size = "md",
+  tone = "cream",
+}: StyleProps = {}) {
   return cn(
     "group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap select-none",
     "transition-[color,background-color,border-color,scale] duration-150 ease-out-soft motion-safe:active:scale-[0.98]",
@@ -41,10 +46,19 @@ export function buttonClasses({ variant = "primary", size = "md", tone = "cream"
 
 type ButtonProps = ComponentProps<typeof BaseButton> & StyleProps;
 
-export function Button({ variant, size, tone, className, ...props }: ButtonProps) {
+export function Button({
+  variant,
+  size,
+  tone,
+  className,
+  ...props
+}: ButtonProps) {
   return (
     <BaseButton
-      className={cn(buttonClasses({ variant, size, tone }), className as string)}
+      className={cn(
+        buttonClasses({ variant, size, tone }),
+        className as string,
+      )}
       {...props}
     />
   );
@@ -58,7 +72,15 @@ type ButtonLinkProps = StyleProps & {
 };
 
 /** A Base UI Button rendered as a Next.js Link. External links get an ↗ icon automatically. */
-export function ButtonLink({ href, children, className, arrow, variant, size, tone }: ButtonLinkProps) {
+export function ButtonLink({
+  href,
+  children,
+  className,
+  arrow,
+  variant,
+  size,
+  tone,
+}: ButtonLinkProps) {
   const external = href.startsWith("http") || href.startsWith("mailto:");
   return (
     <BaseButton

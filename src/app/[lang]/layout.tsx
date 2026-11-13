@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Noto_Sans_JP, Noto_Sans_KR } from "next/font/google";
+import {
+  Geist,
+  Geist_Mono,
+  Noto_Sans_JP,
+  Noto_Sans_KR,
+} from "next/font/google";
 import { CookieNotice } from "@/components/layout/cookie-notice";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -74,13 +79,15 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const { locale, dict } = await getI18n();
   // The suggestion is shown in the visitor's preferred language, so it needs every language's copy.
-  const suggestions = Object.fromEntries(locales.map((l) => [l, dictionaries[l].suggestion])) as Record<
-    Locale,
-    Dictionary["suggestion"]
-  >;
+  const suggestions = Object.fromEntries(
+    locales.map((l) => [l, dictionaries[l].suggestion]),
+  ) as Record<Locale, Dictionary["suggestion"]>;
 
   return (
-    <html lang={locale} className={`${geistSans.variable} ${geistMono.variable} ${notoSansKr.variable} ${notoSansJp.variable} antialiased`}>
+    <html
+      lang={locale}
+      className={`${geistSans.variable} ${geistMono.variable} ${notoSansKr.variable} ${notoSansJp.variable} antialiased`}
+    >
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

@@ -4,7 +4,11 @@ import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { useState } from "react";
 import { ProjectCard } from "@/components/sections/project-card";
-import { categories, type Project, type ProjectCategory } from "@/content/projects";
+import {
+  categories,
+  type Project,
+  type ProjectCategory,
+} from "@/content/projects";
 import { useI18n } from "@/i18n/client";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { plural } from "@/i18n/format";
@@ -13,13 +17,17 @@ type Filter = "all" | ProjectCategory;
 
 type WorkIndexProps = {
   projects: (Project & { href: string })[];
-  copy: Dictionary["work"] & { categories: Dictionary["categories"]; viewCase: string };
+  copy: Dictionary["work"] & {
+    categories: Dictionary["categories"];
+    viewCase: string;
+  };
 };
 
 export function WorkIndex({ projects, copy }: WorkIndexProps) {
   const { locale } = useI18n();
   const [filter, setFilter] = useState<Filter>("all");
-  const visible = filter === "all" ? projects : projects.filter((p) => p.category === filter);
+  const visible =
+    filter === "all" ? projects : projects.filter((p) => p.category === filter);
 
   const filters: { value: Filter; label: string }[] = [
     { value: "all", label: copy.all },
@@ -31,7 +39,9 @@ export function WorkIndex({ projects, copy }: WorkIndexProps) {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <ToggleGroup
           value={[filter]}
-          onValueChange={(value) => setFilter((value[0] as Filter | undefined) ?? "all")}
+          onValueChange={(value) =>
+            setFilter((value[0] as Filter | undefined) ?? "all")
+          }
           aria-label={copy.filterLabel}
           className="flex flex-wrap gap-1.5"
         >
@@ -43,7 +53,9 @@ export function WorkIndex({ projects, copy }: WorkIndexProps) {
             >
               {item.label}
               <span className="ml-1.5 opacity-60">
-                {item.value === "all" ? projects.length : projects.filter((p) => p.category === item.value).length}
+                {item.value === "all"
+                  ? projects.length
+                  : projects.filter((p) => p.category === item.value).length}
               </span>
             </Toggle>
           ))}

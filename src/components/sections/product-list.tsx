@@ -9,11 +9,11 @@ export async function ProductList() {
   const products = getProducts(dict);
 
   return (
-    <ul className="border-t border-line">
+    <ul className="flex flex-col gap-3">
       {products.map((product) => {
         const content = (
           <>
-            <div className="flex items-baseline gap-4 md:col-span-4">
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 md:col-span-4">
               <h3 className="text-h3">{product.name}</h3>
               <StatusBadge status={product.status} label={dict.status[product.status]} />
               {product.sample && <SampleTag className="text-ink-muted" />}
@@ -34,16 +34,16 @@ export async function ProductList() {
             </span>
           </>
         );
-        const rowClasses = "reveal grid gap-4 py-8 md:grid-cols-9 md:gap-x-10 md:py-10";
+        const rowClasses = "reveal grid gap-4 rounded-md bg-surface p-6 md:grid-cols-9 md:gap-x-10 md:px-10 md:py-10";
 
         return (
-          <li key={product.name} className="border-b border-line">
+          <li key={product.name}>
             {product.href ? (
               <a
                 href={product.href}
                 target="_blank"
                 rel="noreferrer"
-                className={cn(rowClasses, "group rounded-sm transition-colors hover:text-cobalt")}
+                className={cn(rowClasses, "group transition-colors duration-300 hover:bg-surface-strong")}
               >
                 {content}
               </a>
@@ -61,7 +61,7 @@ export function StatusBadge({ status, label }: { status: ProductStatus; label: s
   return (
     <span
       className={cn(
-        "label inline-flex items-center gap-1.5 rounded-sm px-2 py-1",
+        "label inline-flex items-center gap-1.5 rounded-sm px-2 py-1 whitespace-nowrap",
         status === "live" && "bg-success/10 text-success",
         status === "beta" && "bg-cobalt/10 text-cobalt",
         status === "soon" && "border border-line text-ink-muted",

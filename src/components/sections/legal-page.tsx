@@ -22,7 +22,7 @@ export async function LegalPage({ doc }: { doc: "privacy" | "terms" }) {
       <PageHeader label={dict.legal.label} title={title} intro={fillLegal(intro)} />
 
       <div className="container-page pb-8 md:pb-16">
-        <p className="label flex flex-wrap items-center gap-3 border-t border-line pt-6 text-ink-muted">
+        <p className="label flex flex-wrap items-center gap-3 text-ink-muted">
           {fill(dict.legal.updated, updated)}
           {company.sample && <SampleTag />}
         </p>

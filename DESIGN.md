@@ -1,6 +1,6 @@
 # Hej Studio — Design system
 
-Minimal and editorial. The site uses a warm cream page, deep ink text, and cobalt used carefully: for actions, plus one full-bleed blue moment per page. Structure comes from typography, hairline rules and whitespace, not from cards, shadows or gradients.
+Minimal and editorial. The site uses a warm cream page, deep ink text, and cobalt used carefully: for actions, plus one full-bleed blue moment per page. Structure comes from typography and whitespace. Content is grouped by space, and where it needs a container, by soft `surface` panels (no borders); there are no divider rules between sections or rows, and no shadows or gradients.
 
 References (from Mobbin): Büro (numbered rows, forms laid out as rows), Locomotive (a full-bleed brand-blue contact page), Fiasco and Instrument (calm work grids with captions and tags), Analogue (compact nav), Koto (service rows with a short description).
 
@@ -11,8 +11,9 @@ All tokens live in `src/app/globals.css` (`@theme`). Pages use token names and n
 | Token | Value | Role |
 |---|---|---|
 | `cream` | `#fff4e6` | Page background. Text color on cobalt |
-| `surface` | `#f6e8d5` | Image placeholders, subtle fills, input backgrounds |
-| `line` | `#e6d7c4` | Hairline dividers and borders on cream |
+| `surface` | `#fbeedd` | Soft panels (product rows, reviews, results, principles), image placeholders, subtle fills. Close to cream on purpose: it groups without boxing in |
+| `surface-strong` | `#f6e8d5` | Hover on `surface` panels that are links |
+| `line` | `#e6d7c4` | Borders of popups, chips and inputs on cream. Not for dividing sections or rows |
 | `ink` | `#0d1430` | Headings and body text (16.7:1 on cream) |
 | `ink-muted` | `#565b70` | Secondary text and captions (6.2:1 on cream) |
 | `cobalt` | `#2a47e8` | Primary buttons, links, focus ring, the full-bleed brand section (6.1:1 with cream) |
@@ -49,14 +50,17 @@ Weights are 400 for body and 500 for headings, buttons and labels. Nothing bolde
 - Content container: `max-w-[1360px]`, with 20px gutters on mobile and 40px on desktop (`px-5 md:px-10`).
 - Vertical rhythm between sections: `py-24 md:py-36`.
 - 12-column grid on desktop.
-- **One section header everywhere** (`Section` in `ui/section.tsx`): label and title on the left, an optional "see all" link on the right. No supporting paragraph: the title carries the section, bottom-aligned on a hairline. Content starts on the same left edge below it. Don't indent or offset content on its own.
+- **One section header everywhere** (`Section` in `ui/section.tsx`): label and title on the left, an optional "see all" link on the right. No supporting paragraph: the title carries the section. No rule above it: sections are set apart by their padding. Content starts on the same left edge below it. Don't indent or offset content on its own.
 - **Arrows and icons** come from the icon library (`ui/icons.tsx`), never typed as text glyphs (→, ↗).
-- Home page order: hero → featured project → statement → marquee → selected work → services → how we work → products → CTA band.
+- Home page order: hero → featured project → statement → client logos → selected work → services → how we work → products → reviews → CTA band.
+- **Footer**: motto with the two email addresses, then Studio / Services / Elsewhere link columns, the big wordmark, and one bottom row: © on the left; Privacy, Terms and the language menu on the right. The legally required business details sit in small print below it.
+- **Client logos** (`src/content/clients.ts`): one row with its "Trusted by" label beside it (above it on phones), no rule. Logos are single-colour SVGs in `/public/clients` with a tight viewBox, made of outlined `<path>`s only. They are inlined as React elements in `currentColor` at one height (wordmarks 28px, symbols 24px with the name beside them), muted ink until hovered, so CSS controls every path and no brand shouts. Only with the client's permission. The sample logos are real brands that aren't clients, so they render in development and on staging only, never in a production build.
+- **Reviews** (`src/content/testimonials.ts`): three quotes on soft `surface` cards, attribution at the bottom. Quotes stay in the language they were written in (`lang`), with that language's quotation marks, and are never translated or edited.
 
 ## Shape and depth
 
 - Radius: `rounded-sm` 4px for tags and inputs, `rounded-md` 6px for buttons and images, `rounded-full` for status dots only.
-- No shadows. Depth comes from hairline `line` borders and the shift between `surface` and `cream`. Popups (menus, toasts) are the one exception: 1px `line` border plus `shadow-pop`.
+- No shadows. Depth comes from the shift between `surface` and `cream` (cards for reviews, results and principles; product rows as panels that deepen to `surface-strong` on hover). Popups (menus, toasts) are the one exception: 1px `line` border plus `shadow-pop`.
 
 ## Components (built on Base UI, in `src/components/ui`)
 
@@ -64,10 +68,9 @@ Weights are 400 for body and 500 for headings, buttons and labels. Nothing bolde
 - **Link**: ink, with an underline that grows from the left on hover (motion-safe only).
 - **Input/Textarea**: a borderless field with a bottom `line` rule. The label sits above it in `text-label`. On focus the rule turns cobalt; on error it turns `error` and the message appears below.
 - **Chip** (Checkbox / Toggle): a 1px border pill-rectangle (`rounded-sm`). When selected it fills cobalt (or cream on cobalt).
-- **Rows**: services, process and FAQ are numbered rows split by `line` rules. They are not cards.
+- **Lists**: services are an open two-by-two grid with large cobalt numbers, like the process steps; process steps are columns carried by large cobalt numbers; products are padded `surface` panels that deepen to `surface-strong` on hover. The FAQ accordion keeps its rules, because they mark what expands. No other divider rules.
 - **Work card**: a `surface` image block (4:3 or 16:10), then the title (h3), a one-line description in muted text and mono tags.
 - **Nav**: a sticky header on a cream background that blurs when it overlaps content. Logo on the left, links in the center or right, and a sm primary "Start a project" button. On mobile, a full-screen Dialog with large links.
-- **Footer**: a big wordmark, three columns of links, and a mono meta row (© year, city, email).
 
 ## Logo
 
@@ -93,7 +96,7 @@ Small and soft, so the site feels alive without getting in the way. Every effect
 - **"hej!"** (`HejWord`): a cobalt chat bubble with cream text and a tail at its bottom-left, like a sent message. In the hero it springs in from the tail after the headline rises, shows typing dots for a beat, then "hej!" appears. In the footer it pops in as it scrolls into view. Hovering tilts it slightly. It sits outside the clipping word mask, and its vertical padding is cancelled by negative margins, so it never changes the line height. With reduced motion it shows as a static bubble.
 - **Hover**: images inside any `.group` zoom to 1.03 over 700ms. Arrows slide 4px. Buttons press to 0.98. Text links draw their underline from the left.
 - **Cursor label**: anything with `data-cursor="Label"` (project cards) shows a small cobalt pill that trails the pointer. Mouse and trackpad only.
-- **Scroll storytelling**: `.clip-reveal` opens the featured image from a rounded inset. `.fill-word` fills the statement word by word: every word shares the paragraph's `--statement` timeline and gets its own slice of it. The process steps are plain columns under a hairline, numbered in large cobalt figures; a cobalt line fills the hairlines one after another on desktop (`--timeline`), and each one as it scrolls into view when stacked. No dots, nodes or icons. The closing card pops up like a popup (`PopIn`): the first time it's a third on screen, it springs up once (rising 72px, scaling from 0.92 with a slight overshoot, fading in over 900ms), then its headline, text, buttons and info row follow 90ms apart. It's time-based, not scroll-linked, and plays only once. It stays visible without JavaScript or with reduced motion. `.marquee-track` is the capability ticker, which pauses on hover.
+- **Scroll storytelling**: `.clip-reveal` opens the featured image from a rounded inset. `.fill-word` fills the statement word by word: every word shares the paragraph's `--statement` timeline and gets its own slice of it. The statement has no label or rule: it starts at the page's left edge like the hero, its first sentence (the claim) in ink and on its own line from tablet up, the rest in muted ink. The process steps are plain columns numbered in large cobalt figures; a cobalt line draws above each one in turn on desktop (`--timeline`), and each one as it scrolls into view when stacked. There's no grey track under it. No dots, nodes or icons. The closing card pops up like a popup (`PopIn`): the first time it's a third on screen, it springs up once (rising 72px, scaling from 0.92 with a slight overshoot, fading in over 900ms), then its headline, text, buttons and info row follow 90ms apart. It's time-based, not scroll-linked, and plays only once. It stays visible without JavaScript or with reduced motion.
 - **Page transitions** (`page-transition.tsx`): internal link clicks are caught before Next's `<Link>`. A cobalt curtain slides up (550ms) while the symbol's cream outline draws itself. Water then rises inside the symbol (two waves drifting at different speeds) and it glows brighter as it fills; when full it drains and fills again, looping until the next page is ready. The curtain slides away (650ms) once the page is ready and the first fill is done, and the new page's intro plays. It uses the Web Animations API, so it behaves the same in every browser. Back/forward, modified clicks, external links and reduced motion all skip it.
 - **Easing**: `--ease-out-soft` = `cubic-bezier(0.2, 0.7, 0.2, 1)`. Durations: 150ms for hover, 280–450ms for transitions, 600–1000ms for reveals.
 

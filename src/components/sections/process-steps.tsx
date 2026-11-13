@@ -3,9 +3,10 @@ import { Section } from "@/components/ui/section";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 /**
- * Four steps as quiet editorial columns, each topped by a hairline. As the section scrolls
- * into view a cobalt line fills the hairlines one after another, left to right (`--timeline`
- * in globals.css). Below lg the steps stack and each line fills as it comes into view.
+ * Four steps as quiet editorial columns, carried by their large cobalt numbers. As the
+ * section scrolls into view a cobalt line draws above each step in turn, left to right
+ * (`--timeline` in globals.css). Below lg the steps stack and each line draws as it comes
+ * into view.
  */
 type ProcessStepsProps = { label: string; title: string; steps: Dictionary["process"] };
 
@@ -21,7 +22,7 @@ export function ProcessSteps({ label, title, steps }: ProcessStepsProps) {
             className="relative flex flex-col pt-5"
             style={{ "--from": `${8 + i * 6}%`, "--to": `${14 + i * 6}%` } as CSSProperties}
           >
-            <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-line">
+            <div aria-hidden className="absolute inset-x-0 top-0 h-px">
               <div className="step-line absolute inset-x-0 -top-px h-0.5 origin-left bg-cobalt" />
             </div>
 

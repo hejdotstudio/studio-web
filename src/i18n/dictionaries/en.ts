@@ -62,16 +62,15 @@ export const en = {
 
   home: {
     lead: "Hej Studio is a small, senior team designing and building web, mobile and AI products for ambitious companies — and a few of our own.",
-    scroll: "Scroll to explore",
     featured: "Featured",
-    statementLabel: "The studio",
     statement:
-      "We build software people keep open. A small, senior team that takes products from first sketch to running in production — for ambitious companies, and for ourselves.",
-    marqueeLabel: "What we do",
+      "We build software people keep open. A small, senior team that takes products from first sketch to running in production\u00a0— for ambitious companies, and for ourselves.",
+    clients: "Trusted by",
     work: { label: "Selected work", title: "Recent projects." },
     services: { label: "Services", title: "Four things we do well." },
     process: { label: "How we work", title: "From hej to shipped in weeks, not quarters." },
     products: { label: "Our products", title: "We build our own products, too." },
+    reviews: { label: "Kind words", title: "What it’s like to work with us." },
   },
 
   cta: {

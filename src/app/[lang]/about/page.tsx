@@ -38,9 +38,9 @@ export default async function AboutPage() {
       </div>
 
       <Section label={dict.about.principles.label} title={dict.about.principles.title}>
-        <ul className="grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2">
+        <ul className="grid gap-3 sm:grid-cols-2">
           {dict.principles.map((principle) => (
-            <li key={principle.title} className="reveal bg-cream p-6 md:p-10">
+            <li key={principle.title} className="reveal rounded-md bg-surface p-6 md:p-10">
               <h3 className="text-h3">{principle.title}</h3>
               <p className="mt-3 max-w-[40ch] text-ink-muted">{principle.description}</p>
             </li>

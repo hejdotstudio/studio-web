@@ -22,14 +22,20 @@ export function wordGap(locale: Locale) {
 
 /**
  * Splits text into words for word-by-word animation. Spaced languages split on spaces.
- * Japanese uses the word segmenter, then hangs particles (hiragana-only segments) and
- * punctuation on the word before, giving phrase-sized chunks: 素晴らしい / ウェブデザインの / 始まりは.
+ * Japanese uses the word segmenter, then hangs particles (hiragana-only segments), suffixes
+ * like 的 and punctuation on the word before, giving phrase-sized chunks:
+ * 素晴らしい / ウェブデザインの / 始まりは. A comma or full stop ends a phrase, so a word
+ * after it (ずっと, そして) starts the next one.
  */
 export function splitWords(text: string, locale: Locale) {
   if (!unspaced.includes(locale)) return text.split(" ");
   const chunks: string[] = [];
   for (const { segment } of new Intl.Segmenter(localeTags[locale], { granularity: "word" }).segment(text)) {
-    const attaches = /^[\p{Script=Hiragana}\p{P}\s]+$/u.test(segment) && chunks.length > 0;
+    const last = chunks.at(-1);
+    const attaches =
+      last !== undefined &&
+      (/^[\p{P}\s]+$/u.test(segment) ||
+        (!/[\p{P}]$/u.test(last) && /^(?:[\p{Script=Hiragana}]+|[的性化])$/u.test(segment)));
     if (attaches) chunks[chunks.length - 1] += segment;
     else chunks.push(segment);
   }

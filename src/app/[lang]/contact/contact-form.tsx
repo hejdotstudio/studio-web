@@ -13,14 +13,21 @@ import { submitContact, type ContactState } from "./actions";
 
 export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
   const { locale, ui, href } = useI18n();
-  const [state, formAction, pending] = useActionState<ContactState, FormData>(submitContact, { status: "idle" });
+  const [state, formAction, pending] = useActionState<ContactState, FormData>(
+    submitContact,
+    { status: "idle" },
+  );
   const toast = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 
   const handledSubmission = useRef<number | undefined>(undefined);
 
   useEffect(() => {
-    if (state.status !== "success" || handledSubmission.current === state.submittedAt) return;
+    if (
+      state.status !== "success" ||
+      handledSubmission.current === state.submittedAt
+    )
+      return;
     handledSubmission.current = state.submittedAt;
     toast.add({ title: copy.toastTitle, description: copy.toastBody });
     formRef.current?.reset();
@@ -44,7 +51,14 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
       {/* Tells the Server Action which language to answer in. */}
       <input type="hidden" name="lang" value={locale} />
       {/* Spam trap: hidden from people and assistive tech, tempting to bots. */}
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden
+        className="hidden"
+      />
       <ChipsField
         index="01"
         name="services"
@@ -53,8 +67,18 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
         required
         requiredMessage={copy.errors.services}
       />
-      <RadioChipsField index="02" name="budget" label={copy.fields.budget} options={copy.options.budgets} />
-      <RadioChipsField index="03" name="timeline" label={copy.fields.timeline} options={copy.options.timelines} />
+      <RadioChipsField
+        index="02"
+        name="budget"
+        label={copy.fields.budget}
+        options={copy.options.budgets}
+      />
+      <RadioChipsField
+        index="03"
+        name="timeline"
+        label={copy.fields.timeline}
+        options={copy.options.timelines}
+      />
       <TextField
         index="04"
         name="name"
@@ -72,7 +96,12 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
         required
         errorMessage={state.errors?.email ?? copy.errors.email}
       />
-      <TextField index="06" name="company" label={copy.fields.company} autoComplete="organization" />
+      <TextField
+        index="06"
+        name="company"
+        label={copy.fields.company}
+        autoComplete="organization"
+      />
       <TextField
         index="07"
         name="details"
@@ -86,7 +115,10 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
       <div className="flex flex-col gap-4 border-t border-cobalt-line py-8 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col gap-3">
           {state.message && (
-            <p role="alert" className="text-sm font-medium text-error-on-cobalt">
+            <p
+              role="alert"
+              className="text-sm font-medium text-error-on-cobalt"
+            >
               {state.message}
             </p>
           )}
@@ -94,16 +126,28 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
             {copy.footnote}
             <br />
             {copy.privacyNote}{" "}
-            <Link href={href("/privacy")} className="text-cream underline decoration-cream/40 underline-offset-4 hover:decoration-cream">
+            <Link
+              href={href("/privacy")}
+              className="text-cream underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
+            >
               {ui.privacy}
             </Link>
             .
           </p>
         </div>
-        <Button type="submit" tone="cobalt" disabled={pending} focusableWhenDisabled>
+        <Button
+          type="submit"
+          tone="cobalt"
+          variant="secondary"
+          disabled={pending}
+          focusableWhenDisabled
+        >
           {pending ? copy.sending : copy.send}
           {!pending && (
-            <ArrowRight aria-hidden className="size-4 transition-transform duration-300 ease-out-soft motion-safe:group-hover/button:translate-x-1" />
+            <ArrowRight
+              aria-hidden
+              className="size-4 transition-transform duration-300 ease-out-soft motion-safe:group-hover/button:translate-x-1"
+            />
           )}
         </Button>
       </div>

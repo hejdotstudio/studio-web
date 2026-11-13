@@ -36,7 +36,7 @@ export async function Hero() {
         <HejWord draw="load">{bubble}</HejWord>
       </h1>
 
-      <div className="mt-14 grid gap-10 border-t border-line pt-6 md:mt-20 md:grid-cols-12 md:gap-x-10">
+      <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-12 md:gap-x-10">
         <p className="intro max-w-[44ch] text-lead text-ink-muted md:col-span-6" style={stagger(6)}>
           {dict.home.lead}
         </p>
@@ -53,10 +53,6 @@ export async function Hero() {
         </div>
       </div>
 
-      <p className="intro label mt-16 hidden items-center gap-3 text-ink-muted md:flex" style={stagger(8)}>
-        <ScrollMouse />
-        {dict.home.scroll}
-      </p>
     </section>
   );
 }
@@ -89,14 +85,5 @@ export async function FeaturedProject() {
         </div>
       </Link>
     </section>
-  );
-}
-
-/** A mouse outline whose wheel rolls down, hinting to scroll. */
-function ScrollMouse() {
-  return (
-    <span aria-hidden className="relative flex h-7 w-[1.125rem] justify-center rounded-full border-[1.5px] border-current">
-      <span className="scroll-wheel mt-1.5 h-1.5 w-[3px] rounded-full bg-current" />
-    </span>
   );
 }

@@ -60,16 +60,15 @@ export const cs: Dictionary = {
 
   home: {
     lead: "Hej Studio je malý tým zkušených lidí, který navrhuje a vyvíjí webové, mobilní a AI produkty pro ambiciózní firmy — a pár vlastních.",
-    scroll: "Posuňte dolů",
     featured: "Vybraný projekt",
-    statementLabel: "Studio",
     statement:
-      "Děláme software, který lidé nechávají otevřený. Malý tým zkušených lidí, který produkty dovede od prvního náčrtu až po provoz — pro ambiciózní firmy i pro sebe.",
-    marqueeLabel: "Co děláme",
+      "Děláme software, který lidé nechávají otevřený. Malý tým zkušených lidí, který produkty dovede od prvního náčrtu až po provoz\u00a0— pro ambiciózní firmy i pro sebe.",
+    clients: "Důvěřují nám",
     work: { label: "Vybrané projekty", title: "Poslední projekty." },
     services: { label: "Služby", title: "Čtyři věci, které umíme dobře." },
     process: { label: "Jak pracujeme", title: "Od hej k hotovému produktu za týdny, ne čtvrtletí." },
     products: { label: "Naše produkty", title: "Vyvíjíme i vlastní produkty." },
+    reviews: { label: "Reference", title: "Jaké je to s námi pracovat." },
   },
 
   cta: {

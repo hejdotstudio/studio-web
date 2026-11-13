@@ -1,14 +1,18 @@
 import type { NextConfig } from "next";
+import { clients } from "./src/content/clients";
 import { productMeta } from "./src/content/products";
 import { projectMeta } from "./src/content/projects";
 import { company } from "./src/content/site";
 import { team } from "./src/content/studio";
+import { testimonials } from "./src/content/testimonials";
 
 // Placeholder content is tagged "Sample" on the site; flag it on every build too.
 const samples = [
   ...projectMeta.filter((p) => p.sample).map((p) => `project "${p.client}"`),
   ...productMeta.filter((p) => p.sample).map((p) => `product "${p.name}"`),
   ...team.filter((m) => m.sample).map((m) => `team member "${m.role}"`),
+  ...clients.filter((c) => c.sample).map((c) => `client logo "${c.name}" (dev and staging only)`),
+  ...testimonials.filter((t) => t.sample).map((t) => `review from "${t.company}"`),
   ...(company.sample ? ["company details for the privacy policy and terms (site.ts)"] : []),
 ];
 if (samples.length > 0) {

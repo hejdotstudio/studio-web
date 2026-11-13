@@ -28,7 +28,7 @@ export function WorkIndex({ projects, copy }: WorkIndexProps) {
 
   return (
     <div className="container-page">
-      <div className="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <ToggleGroup
           value={[filter]}
           onValueChange={(value) => setFilter((value[0] as Filter | undefined) ?? "all")}

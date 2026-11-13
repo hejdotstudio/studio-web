@@ -35,7 +35,7 @@ export default async function ProductsPage() {
         {products.map((product, index) => (
           <section
             key={product.name}
-            className="reveal grid gap-10 border-t border-line pt-6 md:grid-cols-12 md:gap-x-10"
+            className="reveal grid gap-10 md:grid-cols-12 md:gap-x-10"
           >
             <div className="flex flex-col md:col-span-5">
               <div className="label flex items-center gap-4 text-ink-muted">

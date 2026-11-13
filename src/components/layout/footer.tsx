@@ -4,18 +4,17 @@ import Link from "next/link";
 import { nav, site } from "@/content/site";
 import { HejWord } from "@/components/ui/hej-word";
 import { ArrowUpRight } from "@/components/ui/icons";
-import { LocalTime } from "@/components/ui/local-time";
 import { fillLegal } from "@/content/legal";
 import { getI18n } from "@/i18n/server";
-import { LanguageLinks } from "./language-switcher";
+import { LanguageMenu } from "./language-switcher";
 import { Wordmark } from "./logo";
 
 export async function Footer() {
-  const { dict, href, locale } = await getI18n();
+  const { dict, href } = await getI18n();
 
   return (
     <footer className="container-page pt-24 pb-8 md:pt-32">
-      <div className="grid grid-cols-2 gap-x-6 gap-y-12 border-t border-line pt-10 sm:grid-cols-3 lg:grid-cols-12 lg:gap-x-10">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-12 lg:gap-x-10">
         <div className="col-span-2 sm:col-span-3 lg:col-span-5">
           <Motto text={dict.meta.motto} />
           <dl className="mt-6 flex flex-col gap-3">
@@ -62,21 +61,19 @@ export async function Footer() {
 
       <Wordmark className="rise-in-view mt-24 w-full md:mt-32" />
 
-      <div className="label mt-8 flex flex-col gap-3 text-ink-muted md:flex-row md:items-center md:justify-between">
-        <span className="flex flex-wrap gap-x-5 gap-y-2">
-          <span>
-            © <CopyrightYear /> {site.name}
-          </span>
+      {/* Two ends: who we are on the left; the legal pages and the language on the right. */}
+      <div className="label mt-8 flex flex-col gap-4 text-ink-muted md:flex-row md:items-center md:justify-between">
+        <span>
+          © <CopyrightYear /> {site.name}
+        </span>
+        <span className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <Link href={href("/privacy")} className="transition-colors hover:text-ink">
             {dict.ui.privacy}
           </Link>
           <Link href={href("/terms")} className="transition-colors hover:text-ink">
             {dict.ui.terms}
           </Link>
-        </span>
-        <LanguageLinks />
-        <span>
-          {dict.location} · <LocalTime timeZone={site.timeZone} locale={locale} />
+          <LanguageMenu />
         </span>
       </div>
       {/* Business details required on a Czech trader's website (§ 435 of the Civil Code). */}

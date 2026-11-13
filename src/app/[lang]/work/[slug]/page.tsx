@@ -57,7 +57,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
           {project.sample && <SampleTag className="text-ink-muted" />}
         </div>
         <h1 className="mt-8 max-w-[20ch] text-h1">{project.title}</h1>
-        <dl className="mt-12 grid gap-6 border-t border-line pt-6 sm:grid-cols-3 md:mt-16">
+        <dl className="mt-12 grid gap-6 sm:grid-cols-3 md:mt-16">
           {meta.map((item) => (
             <div key={item.label}>
               <dt className="label text-ink-muted">{item.label}</dt>
@@ -74,7 +74,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
       <div className="container-page py-24 md:py-36">
         <div className="flex flex-col gap-16 md:gap-24">
           {story.map((block) => (
-            <section key={block.label} className="reveal grid gap-6 border-t border-line pt-6 md:grid-cols-12 md:gap-x-10">
+            <section key={block.label} className="reveal grid gap-6 md:grid-cols-12 md:gap-x-10">
               <h2 className="label text-ink-muted md:col-span-3">{block.label}</h2>
               <p className="max-w-[40ch] text-[1.375rem] leading-snug tracking-[-0.01em] md:col-span-9 md:text-[1.75rem]">
                 {block.body}
@@ -88,9 +88,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
           <Placeholder caption={dict.caseStudy.detail} ratio="4/3" art={project.art === "document" ? "document" : "browser"} variant="cobalt" />
         </div>
 
-        <dl className="mt-24 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-3 md:mt-36">
+        <dl className="mt-24 grid gap-3 sm:grid-cols-3 md:mt-36">
           {project.results.map((result) => (
-            <div key={result.label} className="flex flex-col-reverse bg-cream p-6 md:p-8">
+            <div key={result.label} className="flex flex-col-reverse rounded-md bg-surface p-6 md:p-8">
               <dt className="label mt-3 text-ink-muted">{result.label}</dt>
               <dd className="flex items-center gap-[0.25em] text-h2 text-cobalt">
                 {result.from && (
@@ -108,7 +108,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
 
         <Link
           href={href(`/work/${next.slug}`)}
-          className="group mt-24 flex flex-col gap-3 border-t border-line pt-6 md:mt-36"
+          className="group mt-24 flex flex-col gap-3 md:mt-36"
         >
           <span className="label text-ink-muted">{dict.caseStudy.nextProject}</span>
           <span className="flex items-baseline justify-between gap-6 text-h2">

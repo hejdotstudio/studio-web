@@ -15,12 +15,13 @@ type SectionProps = {
 
 /**
  * Every section shares one header: label + title on the left, an optional link on the
- * right, bottom-aligned on a hairline. Content always starts on the same left edge.
+ * right, bottom-aligned. Sections are set apart by space, not rules. Content always starts
+ * on the same left edge.
  */
 export function Section({ label, title, action, children, className, id }: SectionProps) {
   return (
     <section id={id} className={cn("container-page py-20 md:py-32", className)}>
-      <div className="flex flex-col gap-6 border-t border-line pt-6 md:flex-row md:items-end md:justify-between md:gap-16">
+      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-16">
         <div>
           <p className="label text-ink-muted">{label}</p>
           {title && <h2 className="reveal mt-5 max-w-[18ch] text-h2">{title}</h2>}

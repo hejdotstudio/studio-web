@@ -13,9 +13,19 @@ import { Logo } from "./logo";
 
 type NavItem = { href: string; label: string };
 
-type MobileNavProps = { home: NavItem; links: NavItem[]; contactHref: string; logoLabel: string };
+type MobileNavProps = {
+  home: NavItem;
+  links: NavItem[];
+  contactHref: string;
+  logoLabel: string;
+};
 
-export function MobileNav({ home, links, contactHref, logoLabel }: MobileNavProps) {
+export function MobileNav({
+  home,
+  links,
+  contactHref,
+  logoLabel,
+}: MobileNavProps) {
   const [open, setOpen] = useState(false);
   const lenis = useLenis();
   const { ui } = useI18n();
@@ -35,7 +45,9 @@ export function MobileNav({ home, links, contactHref, logoLabel }: MobileNavProp
     const frame = requestAnimationFrame(() => {
       const popup = popupRef.current;
       if (!popup) return;
-      outside = [...document.body.children].filter((el) => !el.contains(popup) && el.tagName !== "SCRIPT");
+      outside = [...document.body.children].filter(
+        (el) => !el.contains(popup) && el.tagName !== "SCRIPT",
+      );
       outside.forEach((el) => el.setAttribute("inert", ""));
     });
     return () => {
@@ -51,7 +63,11 @@ export function MobileNav({ home, links, contactHref, logoLabel }: MobileNavProp
         <Menu aria-hidden className="size-5" />
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Popup ref={popupRef} data-lenis-prevent className="on-cobalt fixed inset-0 z-50 flex flex-col bg-cobalt text-cream transition-opacity duration-300 ease-out-soft data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none">
+        <Dialog.Popup
+          ref={popupRef}
+          data-lenis-prevent
+          className="on-cobalt fixed inset-0 z-50 flex flex-col bg-cobalt text-cream transition-opacity duration-300 ease-out-soft data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none"
+        >
           <div className="container-page flex h-16 items-center justify-between">
             <Dialog.Title className="sr-only">{ui.menu}</Dialog.Title>
             <Logo tone="cream" href={home.href} label={logoLabel} />
@@ -60,22 +76,37 @@ export function MobileNav({ home, links, contactHref, logoLabel }: MobileNavProp
               <Close aria-hidden className="size-5" />
             </Dialog.Close>
           </div>
-          <nav aria-label={ui.mainNav} className="container-page flex flex-1 flex-col justify-between pt-8 pb-10">
+          <nav
+            aria-label={ui.mainNav}
+            className="container-page flex flex-1 flex-col justify-between pt-8 pb-10"
+          >
             <ul className="flex flex-col">
               {[home, ...links].map((item) => (
                 <li key={item.href}>
-                  <MobileLink href={item.href} onNavigate={() => setOpen(false)}>
+                  <MobileLink
+                    href={item.href}
+                    onNavigate={() => setOpen(false)}
+                  >
                     {item.label}
                   </MobileLink>
                 </li>
               ))}
             </ul>
             <div className="flex flex-col gap-6">
-              <ButtonLink href={contactHref} tone="cobalt" arrow className="w-full">
+              <ButtonLink
+                href={contactHref}
+                variant="secondary"
+                tone="cobalt"
+                arrow
+                className="w-full"
+              >
                 {ui.startProject}
               </ButtonLink>
               <div className="label flex flex-wrap items-center justify-between gap-4">
-                <a href={`mailto:${site.email.sales}`} className="text-cobalt-muted">
+                <a
+                  href={`mailto:${site.email.sales}`}
+                  className="text-cobalt-muted"
+                >
                   {site.email.sales}
                 </a>
                 <LanguageLinks tone="cobalt" />
@@ -88,7 +119,15 @@ export function MobileNav({ home, links, contactHref, logoLabel }: MobileNavProp
   );
 }
 
-function MobileLink({ href, children, onNavigate }: { href: string; children: string; onNavigate: () => void }) {
+function MobileLink({
+  href,
+  children,
+  onNavigate,
+}: {
+  href: string;
+  children: string;
+  onNavigate: () => void;
+}) {
   return (
     <Link
       href={href}

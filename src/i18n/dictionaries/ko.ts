@@ -61,16 +61,15 @@ export const ko: Dictionary = {
 
   home: {
     lead: "Hej Studio는 경험 많은 사람들로 이루어진 작은 팀이에요. 야심 찬 기업을 위해 웹, 모바일, AI 제품을 디자인하고 개발하며, 우리만의 제품도 만들어요.",
-    scroll: "스크롤해서 둘러보기",
     featured: "주요 프로젝트",
-    statementLabel: "스튜디오",
     statement:
       "우리는 사람들이 계속 켜 두는 소프트웨어를 만들어요. 경험 많은 작은 팀이 첫 스케치부터 실제 운영까지 제품을 완성해요. 야심 찬 기업을 위해, 그리고 우리 자신을 위해.",
-    marqueeLabel: "우리가 하는 일",
+    clients: "함께한 고객사",
     work: { label: "선별한 작업", title: "최근 프로젝트." },
     services: { label: "서비스", title: "우리가 잘하는 네 가지." },
     process: { label: "일하는 방식", title: "hej부터 출시까지, 분기가 아닌 몇 주 만에." },
     products: { label: "우리의 제품", title: "우리만의 제품도 만들어요." },
+    reviews: { label: "고객 후기", title: "저희와 함께 일한 이야기." },
   },
 
   cta: {

@@ -1,13 +1,16 @@
+import { ClientLogos } from "@/components/sections/client-logos";
 import { CtaBand } from "@/components/sections/cta-band";
 import { FeaturedProject, Hero } from "@/components/sections/hero";
-import { Marquee } from "@/components/sections/marquee";
 import { ProcessSteps } from "@/components/sections/process-steps";
 import { ProductList } from "@/components/sections/product-list";
 import { ProjectCard } from "@/components/sections/project-card";
 import { ServicesList } from "@/components/sections/services-list";
 import { Statement } from "@/components/sections/statement";
+import { Testimonials } from "@/components/sections/testimonials";
 import { Section } from "@/components/ui/section";
+import { shownClients } from "@/content/clients";
 import { getProjects } from "@/content/projects";
+import { testimonials } from "@/content/testimonials";
 import { getI18n } from "@/i18n/server";
 
 export default async function Home() {
@@ -19,9 +22,9 @@ export default async function Home() {
       <Hero />
       <FeaturedProject />
 
-      <Statement label={dict.home.statementLabel} text={dict.home.statement} locale={locale} />
+      <Statement text={dict.home.statement} locale={locale} />
 
-      <Marquee label={dict.home.marqueeLabel} items={dict.services.flatMap((service) => service.items.slice(0, 2))} />
+      <ClientLogos label={dict.home.clients} clients={shownClients} />
 
       <Section
         label={dict.home.work.label}
@@ -55,6 +58,8 @@ export default async function Home() {
       >
         <ProductList />
       </Section>
+
+      <Testimonials label={dict.home.reviews.label} title={dict.home.reviews.title} testimonials={testimonials} />
 
       <CtaBand />
     </>

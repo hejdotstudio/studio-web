@@ -59,16 +59,15 @@ export const de: Dictionary = {
 
   home: {
     lead: "Hej Studio ist ein kleines, erfahrenes Team, das Web-, Mobile- und KI-Produkte für ambitionierte Unternehmen gestaltet und entwickelt – und ein paar eigene.",
-    scroll: "Scrollen und entdecken",
     featured: "Im Fokus",
-    statementLabel: "Das Studio",
     statement:
-      "Wir bauen Software, die Menschen geöffnet lassen. Ein kleines, erfahrenes Team, das Produkte von der ersten Skizze bis in den laufenden Betrieb bringt – für ambitionierte Unternehmen und für uns selbst.",
-    marqueeLabel: "Was wir tun",
+      "Wir bauen Software, die Menschen geöffnet lassen. Ein kleines, erfahrenes Team, das Produkte von der ersten Skizze bis in den laufenden Betrieb bringt\u00a0– für ambitionierte Unternehmen und für uns selbst.",
+    clients: "Sie vertrauen uns",
     work: { label: "Ausgewählte Arbeiten", title: "Aktuelle Projekte." },
     services: { label: "Leistungen", title: "Vier Dinge, die wir gut können." },
     process: { label: "So arbeiten wir", title: "Von hej bis live in Wochen, nicht Quartalen." },
     products: { label: "Unsere Produkte", title: "Wir bauen auch eigene Produkte." },
+    reviews: { label: "Stimmen", title: "Wie es ist, mit uns zu arbeiten." },
   },
 
   cta: {

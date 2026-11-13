@@ -1,26 +1,467 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Tokens mirror DESIGN.md — use names, never raw values. */
+@theme {
+  --color-cream: #fff4e6;
+  --color-surface: #f6e8d5;
+  --color-line: #e6d7c4;
+  --color-ink: #0d1430;
+  --color-ink-muted: #565b70;
+  --color-cobalt: #2a47e8;
+  --color-cobalt-hover: #1f38c4;
+  --color-cobalt-line: #4b63ee;
+  --color-cobalt-muted: #d6dcfc;
+  --color-error: #b42318;
+  --color-error-on-cobalt: #ffd4c7;
+  --color-success: #1d7044;
+
+  --font-sans: var(--font-geist-sans), var(--font-noto-kr), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), var(--font-noto-kr), ui-monospace, monospace;
+
+  --text-display: clamp(3rem, 7.5vw, 7rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.045em;
+  --text-h1: clamp(2.5rem, 5vw, 4.5rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.035em;
+  --text-h2: clamp(2rem, 3.5vw, 3rem);
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.015em;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.5;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.06em;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  --shadow-pop: 0 12px 32px -12px rgb(13 20 48 / 0.18);
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Scroll reveal: CSS-only, progressive enhancement, off for reduced motion. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Motion — small, soft touches. Everything below is off for reduced motion.
+   ------------------------------------------------------------------------ */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}
+
+@keyframes rise-mask {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+/* "hej!" chat bubble: springs in from its tail, types, then shows the word. */
+@keyframes bubble-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) translateY(0.15em);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    transform: none;
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-0.06em);
+    opacity: 1;
+  }
+}
+
+@keyframes typing-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Typing dots are hidden unless the entrance animation runs (reduced motion: text only). */
+.hej-typing {
+  opacity: 0;
+}
+
+@keyframes text-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.12em);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0.15);
+  }
+}
+
+@keyframes clip-reveal {
+  from {
+    clip-path: inset(10% 8% 10% 8% round 12px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 6px);
+  }
+}
+
+@keyframes fill-word {
+  from {
+    opacity: 0.18;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-wheel {
+  0% {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  20% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes header-settle {
+  to {
+    border-color: var(--color-line);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Load-in: set --i on each element for a 70ms stagger. */
+  .intro {
+    animation: rise 900ms var(--ease-out-soft) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+  }
+
+  /* The language suggestion card arrives once the page has settled. */
+  .suggestion {
+    animation: rise 600ms var(--ease-out-soft) 1.2s both;
+  }
+
+  /* Masked word rise for display headlines. Wrap each word: .word > .word-inner */
+  .word {
+    display: inline-block;
+    overflow: clip;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+    vertical-align: top;
+  }
+  .word-inner {
+    display: inline-block;
+    animation: rise-mask 1000ms var(--ease-out-soft) both;
+    animation-delay: calc(var(--i, 0) * 60ms + 80ms);
+  }
+
+  .float {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  .nudge {
+    animation: nudge 2.4s ease-in-out infinite;
+  }
+  .scroll-wheel {
+    animation: scroll-wheel 1.8s var(--ease-out-soft) infinite;
+  }
+  .marquee-track {
+    animation: marquee 48s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  .hej-bubble-load {
+    animation: bubble-pop 650ms cubic-bezier(0.3, 1.4, 0.5, 1) 550ms both;
+  }
+  .hej-bubble-load .hej-dot {
+    animation: typing-dot 900ms ease-in-out infinite;
+  }
+  .hej-bubble-load .hej-typing {
+    animation: typing-out 200ms ease-out 1650ms both;
+  }
+  .hej-bubble-load .hej-text {
+    animation: text-in 400ms var(--ease-out-soft) 1700ms both;
+  }
+  .hej-bubble {
+    transition: rotate 300ms var(--ease-out-soft);
+  }
+  .hej-bubble:hover {
+    rotate: -3deg;
+  }
+}
+
+/* PopIn (pop-in.tsx): a one-time spring popup when the element comes into view.
+   Hidden beforehand only when JS runs and motion is allowed. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .pop-in {
+    transition:
+      opacity 450ms ease-out,
+      transform 900ms cubic-bezier(0.34, 1.35, 0.45, 1);
+  }
+  .pop-in:not([data-shown]) {
+    opacity: 0;
+    transform: translateY(72px) scale(0.92);
+  }
+  .pop-in [data-pop] {
+    transition:
+      opacity 500ms ease-out,
+      transform 700ms var(--ease-out-soft);
+    transition-delay: calc(250ms + var(--pop-i, 0) * 90ms);
+  }
+  .pop-in:not([data-shown]) [data-pop] {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Scroll-driven touches: progressive enhancement where supported. */
+@supports (animation-timeline: view()) {
+  .header-settle {
+    animation: header-settle linear both;
+    animation-timeline: scroll();
+    animation-range: 0 96px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .clip-reveal {
+      animation: clip-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+    .statement {
+      view-timeline: --statement block;
+    }
+    .fill-word {
+      animation: fill-word linear both;
+      animation-timeline: --statement;
+      animation-range: cover var(--from) cover var(--to);
+    }
+
+    /* Process steps: the cobalt line fills each step's hairline in turn. */
+    .timeline {
+      view-timeline: --timeline block;
+    }
+    /* Stacked (below lg): each line fills as it scrolls into view. */
+    .step-line {
+      animation: progress linear both;
+      animation-timeline: view();
+      animation-range: cover 5% cover 25%;
+    }
+    /* Side by side (lg+): one line runs across the four columns, left to right. */
+    @media (width >= 64rem) {
+      .step-line {
+        animation-timeline: --timeline;
+        animation-range: cover var(--from) cover var(--to);
+      }
+    }
+    .grow-y {
+      transform-origin: bottom;
+      animation: grow-y linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 50%;
+    }
+    .hej-bubble-view {
+      animation: bubble-pop linear both;
+      animation-timeline: view();
+      animation-range: entry 70% cover 35%;
+    }
+    .rise-in-view {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+/* Page transitions (page-transition.tsx): hold page intros while the curtain covers
+   the page, so the new headline rises as the curtain lifts. */
+html[data-transitioning] .intro,
+html[data-transitioning] .word-inner,
+html[data-transitioning] .hej-bubble-load,
+html[data-transitioning] .hej-bubble-load * {
+  animation-play-state: paused;
+}
+
+@media print {
+  .reveal,
+  .rise-in-view,
+  .grow-y,
+  .clip-reveal,
+  .fill-word,
+  .step-line,
+  .hej-bubble-view {
+    animation: none !important;
+  }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1360px;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background: var(--color-cobalt);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 2px;
+  }
+
+  .on-cobalt :focus-visible {
+    outline-color: var(--color-cream);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Per-language typography. Outside @layer so it overrides utilities like .label and .text-h1. */
+/* German compounds ("Nutzungsbedingungen") can be wider than a phone at heading size. */
+:lang(de) :is(h1, h2, h3) {
+  hyphens: auto;
+}
+
+/* Korean breaks lines between words, not inside them, and Hangul needs more air than
+   the tight tracking set for Latin display type. */
+:lang(ko) {
+  word-break: keep-all;
+}
+:lang(ko) :is(h1, h2, h3, .text-display, .text-h1, .text-h2) {
+  letter-spacing: -0.01em;
+}
+/* Japanese: Noto Sans JP before the Korean face, so kanji use Japanese glyph shapes.
+   Headings break between phrases (auto-phrase, where supported) rather than mid-word. */
+:lang(ja) {
+  --font-sans: var(--font-geist-sans), var(--font-noto-jp), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), var(--font-noto-jp), ui-monospace, monospace;
+  line-break: strict;
+}
+:lang(ja) :is(h1, h2, h3, .text-display, .text-h1, .text-h2) {
+  word-break: auto-phrase;
+  letter-spacing: 0;
+}
+/* The hero animates phrase by phrase and a phrase can't wrap inside itself, so the display
+   size is capped to fit the longest one ("ウェブデザインの", 8 characters) on a phone. */
+:lang(ja) .text-display {
+  font-size: min(var(--text-display), 10.5vw);
+}
+
+/* Monospace spaces leave wide gaps between CJK words, so labels use the sans face. */
+:lang(ko) .label,
+:lang(ja) .label {
+  font-family: var(--font-sans);
+  letter-spacing: 0.02em;
 }

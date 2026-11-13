@@ -1,0 +1,45 @@
+import Image from "next/image";
+import Link from "next/link";
+import { brand } from "@/content/brand";
+import { cn } from "@/lib/cn";
+
+type Tone = "cobalt" | "cream";
+
+type ImageProps = { tone?: Tone; className?: string; eager?: boolean };
+
+export function Wordmark({ tone = "cobalt", className, eager }: ImageProps) {
+  return (
+    <Image
+      src={brand.wordmark[tone]}
+      alt=""
+      width={brand.wordmark.width}
+      height={brand.wordmark.height}
+      unoptimized
+      loading={eager ? "eager" : "lazy"}
+      className={cn("h-auto select-none", className)}
+    />
+  );
+}
+
+export function Symbol({ tone = "cobalt", className }: ImageProps) {
+  return (
+    <Image
+      src={brand.symbol[tone]}
+      alt=""
+      width={brand.symbol.width}
+      height={brand.symbol.height}
+      unoptimized
+      className={cn("h-auto select-none", className)}
+    />
+  );
+}
+
+type LogoProps = { tone?: Tone; className?: string; href: string; label: string };
+
+export function Logo({ tone = "cobalt", className, href, label }: LogoProps) {
+  return (
+    <Link href={href} aria-label={label} className={cn("inline-flex shrink-0 rounded-sm py-1", className)}>
+      <Wordmark tone={tone} eager className="w-[104px] md:w-[116px]" />
+    </Link>
+  );
+}

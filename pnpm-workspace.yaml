@@ -1,3 +1,5 @@
 allowBuilds:
+  # Only needed by react-email's preview CLI, which the site doesn't use at build or run time.
+  esbuild: false
   sharp: false
   unrs-resolver: false

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/button";
+import { MotionToggle } from "@/components/ui/motion-toggle";
 import { PixelBackdrop } from "@/components/ui/pixel-backdrop";
 import { PopIn } from "@/components/ui/pop-in";
 import { site } from "@/content/site";
@@ -51,6 +52,8 @@ export async function CtaBand() {
             </div>
           </div>
         </div>
+        {/* Bottom-right, like the hero's; last, so it follows the buttons in tab order. */}
+        <MotionToggle className="absolute right-4 bottom-4 md:right-6 md:bottom-6" />
       </PopIn>
     </section>
   );

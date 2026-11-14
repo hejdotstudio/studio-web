@@ -20,6 +20,8 @@ export const nl: Dictionary = {
     close: "Sluiten",
     home: "Home",
     startProject: "Start een project",
+    pauseMotion: "Animatie pauzeren",
+    playMotion: "Animatie afspelen",
     seeOurWork: "Bekijk ons werk",
     allWork: "Al het werk",
     allProducts: "Alle producten",

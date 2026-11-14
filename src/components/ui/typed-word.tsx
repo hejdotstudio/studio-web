@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useMotionPaused } from "@/lib/motion-pause";
 
 const TYPE_MS = 90;
 const DELETE_MS = 45;
@@ -33,6 +34,8 @@ export function TypedWord({
   const [phase, setPhase] = useState<Phase>("holding");
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
+  // Paused with the hero's pause button: the whole word shows and stays, like reduced motion.
+  const stopped = useMotionPaused();
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -43,10 +46,11 @@ export function TypedWord({
   }, []);
 
   const word = words[index];
+  const shown = stopped ? word.length : length;
 
   useEffect(() => {
     // Hover holds the word that's showing, but lets one that's being typed finish.
-    if (reduced || (paused && phase !== "typing")) return;
+    if (reduced || stopped || (paused && phase !== "typing")) return;
     const step =
       phase === "typing"
         ? () =>
@@ -62,12 +66,21 @@ export function TypedWord({
       phase === "typing" ? TYPE_MS : phase === "holding" ? HOLD_MS : DELETE_MS;
     const timer = window.setTimeout(step, delay);
     return () => window.clearTimeout(timer);
-  }, [index, length, phase, paused, reduced, word.length, words.length]);
+  }, [
+    index,
+    length,
+    phase,
+    paused,
+    reduced,
+    stopped,
+    word.length,
+    words.length,
+  ]);
 
   const next = () => {
     const following = (index + 1) % words.length;
     setIndex(following);
-    if (reduced) {
+    if (reduced || stopped) {
       setLength(words[following].length);
       setPhase("holding");
     } else {
@@ -92,9 +105,9 @@ export function TypedWord({
         </span>
       ))}
       <span className="col-start-1 row-start-1">
-        {word.slice(0, length)}
+        {word.slice(0, shown)}
         {/* The punctuation arrives as if typed, once the word is complete. */}
-        {length === word.length && suffix}
+        {shown === word.length && suffix}
         <Cursor />
       </span>
     </span>

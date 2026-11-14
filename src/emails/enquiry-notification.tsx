@@ -1,7 +1,7 @@
-import { Button, Heading, Link, Text } from "react-email";
+import { Heading, Link, Section, Text } from "react-email";
 import { site } from "@/content/site";
 import { choiceLabels, sampleEnquiry, type Enquiry } from "./enquiry";
-import { Card, EmailLayout, Label, Row } from "./layout";
+import { Card, EmailLayout, Label, PixelButton, Row } from "./layout";
 
 /** To the studio (sales@): a new enquiry, always in English. Replying goes to the sender. */
 export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
@@ -36,12 +36,11 @@ export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
           <span className="text-ink-muted"> · {enquiry.company}</span>
         )}
       </Heading>
-      <Button
-        href={`mailto:${enquiry.email}`}
-        className="mt-[24px] mb-[32px] box-border rounded-[6px] bg-cobalt px-[20px] py-[13px] text-[15px] leading-[18px] font-medium text-paper no-underline"
-      >
-        Reply to {enquiry.name.split(" ")[0]}
-      </Button>
+      <Section className="mt-[24px] mb-[32px]">
+        <PixelButton href={`mailto:${enquiry.email}`}>
+          Reply to {enquiry.name.split(" ")[0]}
+        </PixelButton>
+      </Section>
 
       <Card>
         <Row label="Project details">{enquiry.details}</Row>

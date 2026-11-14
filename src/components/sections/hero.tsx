@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { ArrowRight } from "@/components/ui/icons";
+import { MotionToggle } from "@/components/ui/motion-toggle";
 import { PixelBackdrop } from "@/components/ui/pixel-backdrop";
 import { Placeholder } from "@/components/ui/placeholder";
 import { TypedWord } from "@/components/ui/typed-word";
@@ -36,7 +37,8 @@ export async function Hero() {
     <section className="hero-panel on-cobalt relative -mt-(--header-h) flex min-h-svh flex-col bg-cobalt pt-(--header-h) text-paper">
       <PixelBackdrop />
       <div className="container-page relative flex flex-1 flex-col">
-        <div className="flex flex-1 flex-col gap-12 px-6 pt-10 pb-8 md:px-14 md:pt-14 md:pb-12">
+        {/* Extra room at the foot on phones, where the pause button sits under the content. */}
+        <div className="flex flex-1 flex-col gap-12 px-6 pt-10 pb-16 md:px-14 md:pt-14 md:pb-12">
           {/* The motto takes the middle of the screen. */}
           <div className="@container flex flex-1 flex-col justify-center">
             <h1 className="text-display" style={{ fontSize }}>
@@ -106,6 +108,10 @@ export async function Hero() {
           </div>
         </div>
       </div>
+      {/* Pauses the pixels and the typing word, here and in the CTA card. It keeps to the
+          panel's bottom-right corner, following its edge in as the panel shrinks (--cx,
+          globals.css). Last in the hero, so it comes after the buttons in tab order. */}
+      <MotionToggle className="absolute right-[calc(var(--cx)+1rem)] bottom-4" />
     </section>
   );
 }

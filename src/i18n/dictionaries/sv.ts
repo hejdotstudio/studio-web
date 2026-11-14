@@ -20,6 +20,8 @@ export const sv: Dictionary = {
     close: "Stäng",
     home: "Hem",
     startProject: "Starta ett projekt",
+    pauseMotion: "Pausa animationen",
+    playMotion: "Spela animationen",
     seeOurWork: "Se vårt arbete",
     allWork: "Allt arbete",
     allProducts: "Alla produkter",

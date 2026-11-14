@@ -28,6 +28,8 @@ export const en = {
     close: "Close",
     home: "Home",
     startProject: "Start a project",
+    pauseMotion: "Pause animation",
+    playMotion: "Play animation",
     seeOurWork: "See our work",
     allWork: "All work",
     allProducts: "All products",

@@ -67,6 +67,26 @@ export const ArrowUpRight = pixelIcon("ArrowUpRight", [
   "#......",
 ]);
 
+export const Play = pixelIcon("Play", [
+  ".#.....",
+  ".##....",
+  ".###...",
+  ".####..",
+  ".###...",
+  ".##....",
+  ".#.....",
+]);
+
+export const Pause = pixelIcon("Pause", [
+  ".......",
+  ".##.##.",
+  ".##.##.",
+  ".##.##.",
+  ".##.##.",
+  ".##.##.",
+  ".......",
+]);
+
 /** A game-menu pointer: marks the highlighted row in menus. */
 export const Pointer = pixelIcon("Pointer", [
   ".......",

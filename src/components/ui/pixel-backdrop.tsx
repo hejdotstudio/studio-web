@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/cn";
+import { useMotionPaused } from "@/lib/motion-pause";
 
 const CELL = 14;
 // Hard steps, like the rest of the pixel motion: the field redraws ~8 times a second.
@@ -17,10 +18,10 @@ function hash(x: number, y: number) {
 
 /**
  * Paper pixels drifting over a cobalt surface: slow clouds of pixels in a few opacity steps,
- * dithered so their edges break into single pixels. Pixels
- * light up under the pointer and fade out behind it. Kept faint, so paper text stays
- * readable on top. Fills its (positioned) parent; pure decoration. Reduced motion: a single
- * still frame, no pointer trail. It stops drawing while off screen.
+ * dithered so their edges break into single pixels. Pixels light up under the pointer and
+ * fade out behind it. Kept faint, so paper text stays readable on top. Fills its (positioned)
+ * parent; pure decoration. It holds still while paused (MotionToggle) and stops drawing while
+ * off screen. Reduced motion: a single still frame, no pointer trail.
  */
 export function PixelBackdrop({
   intensity = 1,
@@ -31,6 +32,12 @@ export function PixelBackdrop({
   className?: string;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // Read by the running animation without restarting it.
+  const paused = useMotionPaused();
+  const pausedRef = useRef(paused);
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -98,6 +105,7 @@ export function PixelBackdrop({
 
     // Pointer trail: cells near the pointer warm up, then cool off frame by frame.
     const onMove = (event: PointerEvent) => {
+      if (pausedRef.current) return;
       const rect = host.getBoundingClientRect();
       const cx = Math.floor((event.clientX - rect.left) / CELL);
       const cy = Math.floor((event.clientY - rect.top) / CELL);
@@ -123,10 +131,15 @@ export function PixelBackdrop({
 
     const timer = window.setInterval(() => {
       if (!visible || document.hidden) return;
-      time += FRAME_MS / 1000;
+      // Paused: the clouds hold still, but a pointer trail still fades out.
+      let warm = false;
       for (let i = 0; i < heat.length; i++) {
+        if (heat[i] === 0) continue;
         heat[i] = heat[i] < 0.05 ? 0 : heat[i] * 0.72;
+        warm = true;
       }
+      if (pausedRef.current && !warm) return;
+      if (!pausedRef.current) time += FRAME_MS / 1000;
       draw();
     }, FRAME_MS);
 

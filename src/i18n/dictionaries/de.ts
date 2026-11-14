@@ -20,6 +20,8 @@ export const de: Dictionary = {
     close: "Schließen",
     home: "Start",
     startProject: "Projekt starten",
+    pauseMotion: "Animation pausieren",
+    playMotion: "Animation abspielen",
     seeOurWork: "Unsere Arbeit",
     allWork: "Alle Projekte",
     allProducts: "Alle Produkte",
@@ -37,7 +39,7 @@ export const de: Dictionary = {
     cookies: {
       label: "Hinweis zu Cookies",
       message:
-        "Diese Website verwendet keine Cookies und kein Tracking. Gespeichert wird nur Ihre Sprachwahl – auf Ihrem Gerät.",
+        "Diese Website verwendet keine Cookies und kein Tracking. Gespeichert wird nur deine Sprachwahl – auf deinem Gerät.",
       ok: "Verstanden",
     },
     language: "Sprache",
@@ -171,7 +173,7 @@ export const de: Dictionary = {
       email: "Bitte gib eine gültige E-Mail-Adresse ein.",
       detailsShort: "Ein, zwei Sätze helfen uns bei der Vorbereitung.",
       detailsLong: "Bitte bleib unter 5.000 Zeichen.",
-      send: "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an #.",
+      send: "Deine Nachricht konnte nicht gesendet werden. Bitte versuch es noch einmal oder schreib an #.",
     },
     options: {
       services: [
@@ -204,18 +206,18 @@ export const de: Dictionary = {
   },
 
   email: {
-    subject: "Ihre Nachricht ist angekommen",
+    subject: "Deine Nachricht ist angekommen",
     preview:
-      "Danke für Ihre Anfrage. Wir antworten innerhalb von zwei Werktagen.",
+      "Danke für deine Anfrage. Wir antworten innerhalb von zwei Werktagen.",
     greeting: "Hej #!",
     intro:
-      "Danke, dass Sie uns von Ihrem Projekt erzählen. Ihre Nachricht ist beim Team, und jemand von uns meldet sich innerhalb von zwei Werktagen, oft schon früher.",
+      "Danke, dass du uns von deinem Projekt erzählst. Deine Nachricht ist beim Team, und jemand von uns meldet sich innerhalb von zwei Werktagen, oft schon früher.",
     replyHint:
-      "Etwas vergessen? Antworten Sie einfach auf diese E-Mail – sie landet direkt bei uns.",
-    summary: "Ihre Anfrage",
+      "Etwas vergessen? Antworte einfach auf diese E-Mail – sie landet direkt bei uns.",
+    summary: "Deine Anfrage",
     signoff: "Bis bald,",
     team: "Das Team von Hej Studio",
-    why: "Sie erhalten diese E-Mail, weil Sie über hej.studio eine Anfrage gesendet haben. Wir nehmen Sie in keinen Verteiler auf.",
+    why: "Du bekommst diese E-Mail, weil du über hej.studio eine Anfrage gesendet hast. Wir nehmen dich in keinen Verteiler auf.",
   },
 
   notFound: {

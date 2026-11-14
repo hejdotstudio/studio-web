@@ -1,4 +1,5 @@
-// Builds Hej Pixel (src/app/fonts/hej-pixel.otf) from the pixel grids in glyphs.mjs.
+// Builds Hej Pixel (src/app/fonts/hej-pixel.otf) from the pixel grids in glyphs.mjs, plus a
+// public copy (public/email/hej-pixel.otf) that the emails load by URL.
 // Run with `pnpm font:build` after changing a glyph.
 
 import { writeFileSync } from "node:fs";
@@ -14,9 +15,10 @@ import {
 
 const PIXEL = 100; // font units per pixel; 1000 units per em, so 1px at a 10px font size
 const BASELINE_ROW = 6; // row 6 sits on the baseline
-const out = fileURLToPath(
-  new URL("../../src/app/fonts/hej-pixel.otf", import.meta.url),
-);
+const outputs = [
+  "../../src/app/fonts/hej-pixel.otf",
+  "../../public/email/hej-pixel.otf",
+].map((path) => fileURLToPath(new URL(path, import.meta.url)));
 
 /** A glyph as a set of "x,y" pixels (y as a grid row) plus its width in pixels. */
 function toPixels({ rows, y = 0 }) {
@@ -142,5 +144,5 @@ globalThis.Date = class extends RealDate {
 const data = font.toArrayBuffer();
 globalThis.Date = RealDate;
 
-writeFileSync(out, Buffer.from(data));
-console.log(`Hej Pixel: ${fontGlyphs.length} glyphs → ${out}`);
+for (const out of outputs) writeFileSync(out, Buffer.from(data));
+console.log(`Hej Pixel: ${fontGlyphs.length} glyphs → ${outputs.join(", ")}`);

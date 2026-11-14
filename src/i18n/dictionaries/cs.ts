@@ -21,6 +21,8 @@ export const cs: Dictionary = {
     close: "Zavřít",
     home: "Úvod",
     startProject: "Začít projekt",
+    pauseMotion: "Pozastavit animaci",
+    playMotion: "Spustit animaci",
     seeOurWork: "Naše práce",
     allWork: "Všechny projekty",
     allProducts: "Všechny produkty",

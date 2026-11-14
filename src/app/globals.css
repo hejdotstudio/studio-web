@@ -305,6 +305,9 @@
     animation: typed-cursor 1s steps(1, end) infinite;
   }
 }
+html[data-motion-paused] .typed-cursor {
+  animation: none;
+}
 
 /* PopIn (pop-in.tsx): a one-time spring popup when the element comes into view.
    Hidden beforehand only when JS runs and motion is allowed. */

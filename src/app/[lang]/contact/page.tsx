@@ -37,19 +37,19 @@ export default async function ContactPage() {
           <ContactForm copy={dict.contact} />
         </div>
 
-        <section className="mt-24 grid gap-8 md:mt-36 md:grid-cols-12 md:gap-x-10">
-          <h2 className="label text-cobalt-muted md:col-span-4">
+        <section className="mt-24 md:mt-36">
+          <p className="label text-cobalt-muted">{dict.contact.faqLabel}</p>
+          <h2 className="reveal mt-5 max-w-[18ch] text-h2">
             {dict.contact.faqTitle}
           </h2>
-          <div className="md:col-span-8">
-            <Accordion
-              tone="cobalt"
-              items={dict.faq.map((item) => ({
-                title: item.question,
-                content: item.answer,
-              }))}
-            />
-          </div>
+          <Accordion
+            tone="cobalt"
+            className="mt-12 md:mt-16"
+            items={dict.faq.map((item) => ({
+              title: item.question,
+              content: item.answer,
+            }))}
+          />
         </section>
       </div>
     </div>

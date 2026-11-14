@@ -1,7 +1,7 @@
 import { Button, Heading, Link, Text } from "react-email";
 import { site } from "@/content/site";
 import { choiceLabels, sampleEnquiry, type Enquiry } from "./enquiry";
-import { EmailLayout, Label, Row } from "./layout";
+import { Card, EmailLayout, Label, Row } from "./layout";
 
 /** To the studio (sales@): a new enquiry, always in English. Replying goes to the sender. */
 export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
@@ -29,7 +29,7 @@ export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
       <Label locale="en">New enquiry</Label>
       <Heading
         as="h1"
-        className="m-0 mt-[8px] text-[30px] leading-[34px] font-medium tracking-[-0.03em] text-ink"
+        className="m-0 mt-[12px] text-[34px] leading-[38px] font-medium tracking-[-0.03em] text-ink"
       >
         {enquiry.name}
         {enquiry.company && (
@@ -38,43 +38,45 @@ export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
       </Heading>
       <Button
         href={`mailto:${enquiry.email}`}
-        className="mt-[24px] mb-[32px] box-border rounded-[6px] bg-cobalt px-[20px] py-[12px] text-[15px] font-medium text-cream no-underline"
+        className="mt-[24px] mb-[32px] box-border rounded-[6px] bg-cobalt px-[20px] py-[13px] text-[15px] leading-[18px] font-medium text-cream no-underline"
       >
         Reply to {enquiry.name.split(" ")[0]}
       </Button>
 
-      <Row locale="en" label="Project details">
-        {enquiry.details}
-      </Row>
-      <Row locale="en" label="What they need">
-        {choices.services}
-      </Row>
-      {choices.budget && (
-        <Row locale="en" label="Budget">
-          {choices.budget}
+      <Card>
+        <Row locale="en" label="Project details">
+          {enquiry.details}
         </Row>
-      )}
-      {choices.timeline && (
-        <Row locale="en" label="Timeline">
-          {choices.timeline}
+        <Row locale="en" label="What they need">
+          {choices.services}
         </Row>
-      )}
-      <Row locale="en" label="Email">
-        <Link
-          href={`mailto:${enquiry.email}`}
-          className="text-cobalt underline"
-        >
-          {enquiry.email}
-        </Link>
-      </Row>
-      {enquiry.company && (
-        <Row locale="en" label="Company">
-          {enquiry.company}
+        {choices.budget && (
+          <Row locale="en" label="Budget">
+            {choices.budget}
+          </Row>
+        )}
+        {choices.timeline && (
+          <Row locale="en" label="Timeline">
+            {choices.timeline}
+          </Row>
+        )}
+        <Row locale="en" label="Email">
+          <Link
+            href={`mailto:${enquiry.email}`}
+            className="text-cobalt underline"
+          >
+            {enquiry.email}
+          </Link>
         </Row>
-      )}
-      <Row locale="en" label="Language">
-        {language}
-      </Row>
+        {enquiry.company && (
+          <Row locale="en" label="Company">
+            {enquiry.company}
+          </Row>
+        )}
+        <Row locale="en" label="Language">
+          {language}
+        </Row>
+      </Card>
     </EmailLayout>
   );
 }

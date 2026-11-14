@@ -60,7 +60,7 @@ Weights are 400 for body and 500 for headings, buttons and labels. Nothing bolde
 ## Shape and depth
 
 - Radius: `rounded-sm` 4px for tags and inputs, `rounded-md` 6px for buttons and images, `rounded-full` for status dots only.
-- No shadows. Depth comes from the shift between `surface` and `cream` (cards for reviews, results and principles; product rows as panels that deepen to `surface-strong` on hover). Popups (menus, toasts) are the one exception: 1px `line` border plus `shadow-pop`.
+- No shadows. Depth comes from the shift between `surface` and `cream` (cards for reviews, results and principles; product rows as panels that deepen to `surface-strong` on hover). Popups (menus, toasts) are the one exception: 1px `line` border plus `shadow-pop`. Toasts lead with a round icon picked by `type`: a cobalt check for `success`, a red warning for `error`, a cobalt info mark on `surface-strong` otherwise.
 
 ## Components (built on Base UI, in `src/components/ui`)
 
@@ -113,7 +113,7 @@ English (default, unprefixed: `/work`), Czech (`/cs/work`), German (`/de/work`),
 - **Plurals** use `plural(locale, forms, count)` with `one / few / many / other` forms (Czech needs `few`).
 - **Switching**: a globe menu in the header, inline links in the footer and mobile menu. Visitors are never redirected by browser language; a small card in their language suggests the other version once, and stays away after they choose or dismiss it.
 - **Legal pages** (`/privacy`, `/terms`): text in `src/content/legal/{en,cs,de,ko,ja}.ts`, company details in `company` in `site.ts`. Bump `company.legalUpdated` with every change. If the site starts using cookies, analytics or new services, update the privacy policy first.
-- **Emails** (`src/emails/`, React Email, sent with Resend from `src/lib/email.tsx`): the same cream page, ink text, cobalt for the wordmark and buttons, mono uppercase labels and hairline rows, with no cards. Brand colors are repeated in `src/emails/layout.tsx`, because email clients can't read CSS variables, so change them in both places. The studio's copy is always in English; the sender's confirmation uses their language (`email` in the dictionaries). Mail goes out from `mail.hej.studio`, so Google Workspace keeps the root domain; open and click tracking are off.
+- **Emails** (`src/emails/`, React Email, sent with Resend from `src/lib/email.tsx`): the same cream page, the wordmark (a PNG in `public/email/`, since many clients don't show SVG), ink text, mono uppercase labels, the summary in a `surface` card and, in the confirmation, a closing cobalt card like the site's call to action. No dividers, as on the site. Brand colors are repeated in `src/emails/layout.tsx`, because email clients can't read CSS variables, so change them in both places. The studio's copy is always in English; the sender's confirmation uses their language (`email` in the dictionaries). Mail goes out from `mail.hej.studio`, so Google Workspace keeps the root domain; open and click tracking are off.
 - **Cookie notice** (`cookie-notice.tsx`): the site sets no cookies, so the notice only informs ("Got it" + a link to `/privacy#cookies`) and asks for no consent. It waits until the language suggestion is gone, so the two cards never stack. Anything that needs consent (non-cookieless analytics, video or map embeds, pixels) turns it into a real consent banner with Accept and Reject of equal weight, and nothing may load before Accept.
 - **SEO**: every page has a canonical URL and `hreflang` alternates, and the sitemap lists all three languages.
 

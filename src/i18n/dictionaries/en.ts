@@ -154,6 +154,7 @@ export const en = {
     label: "Start a project",
     title: "Tell us what you’re building.",
     intro: "A few details help us come prepared. Prefer email? Write to",
+    faqLabel: "FAQ",
     faqTitle: "Questions, answered",
     fields: {
       services: "What do you need?",
@@ -166,7 +167,6 @@ export const en = {
     },
     detailsPlaceholder:
       "What are you building, and what would make it a success?",
-    footnote: "We reply within two working days. No newsletters, ever.",
     privacyNote: "How we handle your details:",
     send: "Send enquiry",
     sending: "Sending…",
@@ -189,7 +189,7 @@ export const en = {
         "Ongoing partnership",
         "Not sure yet",
       ],
-      budgets: ["< €30k", "€30k – €60k", "€60k – €120k", "€120k +"],
+      budgets: ["< €10k", "€10k – €30k", "€30k – €60k", "€60k +"],
       timelines: [
         "As soon as possible",
         "Within 3 months",
@@ -349,7 +349,7 @@ export const en = {
     {
       question: "What does a typical project cost?",
       answer:
-        "Most first releases land between €30k and €120k depending on scope. After a short shaping phase we agree on a fixed price, so there are no surprises.",
+        "Smaller projects, like a website, a prototype or an automation, start from about €8k. Most first product releases land between €25k and €80k. After a short shaping phase we agree on a fixed price, so there are no surprises.",
     },
     {
       question: "How quickly can you start?",

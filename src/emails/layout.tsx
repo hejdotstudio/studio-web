@@ -3,8 +3,8 @@ import {
   Body,
   Container,
   Head,
-  Hr,
   Html,
+  Img,
   Link,
   Preview,
   Section,
@@ -19,10 +19,11 @@ import type { Locale } from "@/i18n/config";
 // so the values are repeated here. Keep the two in step.
 const colors = {
   cream: "#fff4e6",
-  line: "#e6d7c4",
+  surface: "#fbeedd",
   ink: "#0d1430",
   "ink-muted": "#565b70",
   cobalt: "#2a47e8",
+  "cobalt-muted": "#d6dcfc",
 };
 
 // Geist shows where it's installed; everyone else gets their system sans. Japanese lists its
@@ -88,7 +89,7 @@ export function Label({
   );
 }
 
-/** One row of a summary: a label above its value, separated by a hairline, like the site's forms. */
+/** One row of a summary card: a label above its value. Rows are set apart by space, not rules. */
 export function Row({
   locale,
   label,
@@ -99,7 +100,7 @@ export function Row({
   children: ReactNode;
 }) {
   return (
-    <Section className="border-0 border-t border-solid border-line py-[14px]">
+    <Section className="py-[12px]">
       <Label locale={locale}>{label}</Label>
       <Text className="m-0 mt-[4px] text-[15px] leading-[22px] whitespace-pre-wrap text-ink">
         {children}
@@ -108,9 +109,27 @@ export function Row({
   );
 }
 
+/** A tinted card holding summary rows, like the product and review cards on the site. */
+export function Card({ children }: { children: ReactNode }) {
+  return (
+    <Section className="rounded-[6px] bg-surface px-[24px] py-[12px]">
+      {children}
+    </Section>
+  );
+}
+
+/** The closing card in cobalt with cream text, like the call to action at the end of each page. */
+export function CobaltCard({ children }: { children: ReactNode }) {
+  return (
+    <Section className="mt-[40px] rounded-[16px] bg-cobalt px-[28px] py-[32px] text-cream">
+      {children}
+    </Section>
+  );
+}
+
 /**
- * The frame shared by every email: cream page, the hej.studio wordmark, content, then a
- * hairline and small print. No cards or shadows, the same as the site.
+ * The frame shared by every email: cream page, the hej.studio wordmark, content, then small
+ * print. Like the site, sections are separated by space rather than dividers.
  */
 export function EmailLayout({
   locale,
@@ -133,15 +152,18 @@ export function EmailLayout({
         <Body className="m-0 bg-cream px-[12px] py-[40px] font-sans text-ink">
           <Preview>{preview}</Preview>
           <Container className="mx-auto max-w-[560px]">
-            <Link
-              href={site.url}
-              className="text-[22px] leading-[28px] font-semibold tracking-[-0.02em] text-cobalt no-underline"
-            >
-              hej.studio
+            <Link href={site.url} className="inline-block">
+              {/* A PNG of public/brand/wordmark: many email clients don't show SVG. */}
+              <Img
+                src={`${site.url}/email/wordmark.png`}
+                width="116"
+                height="24"
+                alt="hej.studio"
+                className="block border-0 text-[20px] font-semibold text-cobalt"
+              />
             </Link>
-            <Section className="mt-[40px]">{children}</Section>
-            <Hr className="mt-[40px] mb-[20px] border-0 border-t border-solid border-line" />
-            <Section className="text-[12px] leading-[18px] text-ink-muted">
+            <Section className="mt-[48px]">{children}</Section>
+            <Section className="mt-[48px] text-[12px] leading-[18px] text-ink-muted">
               {footer}
             </Section>
           </Container>

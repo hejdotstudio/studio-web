@@ -145,6 +145,7 @@ export const de: Dictionary = {
     title: "Erzähl uns, was du baust.",
     intro:
       "Ein paar Details helfen uns, gut vorbereitet zu sein. Lieber per E-Mail? Schreib an",
+    faqLabel: "FAQ",
     faqTitle: "Häufige Fragen",
     fields: {
       services: "Wobei brauchst du Hilfe?",
@@ -157,8 +158,6 @@ export const de: Dictionary = {
     },
     detailsPlaceholder:
       "Was baust du, und was würde es zu einem Erfolg machen?",
-    footnote:
-      "Wir antworten innerhalb von zwei Werktagen. Keine Newsletter, niemals.",
     privacyNote: "Wie wir mit deinen Daten umgehen:",
     send: "Anfrage senden",
     sending: "Wird gesendet…",
@@ -182,10 +181,10 @@ export const de: Dictionary = {
         "Noch unklar",
       ],
       budgets: [
-        "< 30.000 €",
+        "< 10.000 €",
+        "10.000 – 30.000 €",
         "30.000 – 60.000 €",
-        "60.000 – 120.000 €",
-        "120.000 € +",
+        "60.000 € +",
       ],
       timelines: [
         "So bald wie möglich",
@@ -353,7 +352,7 @@ export const de: Dictionary = {
     {
       question: "Was kostet ein typisches Projekt?",
       answer:
-        "Die meisten ersten Versionen liegen je nach Umfang zwischen 30.000 und 120.000 €. Nach einer kurzen Konzeptphase vereinbaren wir einen Festpreis – ohne Überraschungen.",
+        "Kleinere Projekte wie eine Website, ein Prototyp oder eine Automatisierung beginnen bei etwa 8.000 €. Die meisten ersten Produktversionen liegen zwischen 25.000 und 80.000 €. Nach einer kurzen Konzeptphase vereinbaren wir einen Festpreis – so gibt es keine Überraschungen.",
     },
     {
       question: "Wie schnell könnt ihr starten?",

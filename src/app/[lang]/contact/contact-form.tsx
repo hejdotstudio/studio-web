@@ -29,7 +29,11 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
     )
       return;
     handledSubmission.current = state.submittedAt;
-    toast.add({ title: copy.toastTitle, description: copy.toastBody });
+    toast.add({
+      type: "success",
+      title: copy.toastTitle,
+      description: copy.toastBody,
+    });
     formRef.current?.reset();
   }, [state.submittedAt, state.status, toast, copy.toastTitle, copy.toastBody]);
 
@@ -123,8 +127,6 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
             </p>
           )}
           <p className="text-sm text-cobalt-muted">
-            {copy.footnote}
-            <br />
             {copy.privacyNote}{" "}
             <Link
               href={href("/privacy")}

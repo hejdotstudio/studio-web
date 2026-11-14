@@ -9,7 +9,9 @@ export {
   CaretDownIcon as CaretDown,
   CheckIcon as Check,
   GlobeSimpleIcon as Globe,
+  InfoIcon as Info,
   ListIcon as Menu,
   PlusIcon as Plus,
+  WarningCircleIcon as Warning,
   XIcon as Close,
 } from "@phosphor-icons/react/ssr";

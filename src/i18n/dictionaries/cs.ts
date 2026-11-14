@@ -143,6 +143,7 @@ export const cs: Dictionary = {
     label: "Začít projekt",
     title: "Řekněte nám, co stavíte.",
     intro: "Pár detailů nám pomůže se připravit. Raději e-mailem? Napište na",
+    faqLabel: "FAQ",
     faqTitle: "Časté otázky",
     fields: {
       services: "S čím potřebujete pomoct?",
@@ -154,7 +155,6 @@ export const cs: Dictionary = {
       details: "Detaily projektu",
     },
     detailsPlaceholder: "Co stavíte a co by z toho udělalo úspěch?",
-    footnote: "Odpovídáme do dvou pracovních dnů. Žádné newslettery, nikdy.",
     privacyNote: "Jak zacházíme s vašimi údaji:",
     send: "Odeslat poptávku",
     sending: "Odesílám…",
@@ -178,10 +178,10 @@ export const cs: Dictionary = {
         "Zatím nevím",
       ],
       budgets: [
-        "< 30 000 €",
+        "< 10 000 €",
+        "10 000 – 30 000 €",
         "30 000 – 60 000 €",
-        "60 000 – 120 000 €",
-        "120 000 € +",
+        "60 000 € +",
       ],
       timelines: [
         "Co nejdřív",
@@ -339,7 +339,7 @@ export const cs: Dictionary = {
     {
       question: "Kolik stojí běžný projekt?",
       answer:
-        "Většina prvních verzí vyjde na 30 000 až 120 000 € podle rozsahu. Po krátké úvodní fázi se dohodneme na pevné ceně, takže vás nic nepřekvapí.",
+        "Menší projekty, jako je web, prototyp nebo automatizace, začínají zhruba na 8 000 €. Většina prvních verzí produktu vyjde na 25 000 až 80 000 €. Po krátké úvodní fázi se dohodneme na pevné ceně, takže vás nic nepřekvapí.",
     },
     {
       question: "Jak rychle můžete začít?",

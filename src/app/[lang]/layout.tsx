@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Noto_Sans_KR } from "next/font/google";
+import { Geist } from "next/font/google";
 import localFont from "next/font/local";
 import { CookieNotice } from "@/components/layout/cookie-notice";
 import { Footer } from "@/components/layout/footer";
@@ -30,14 +30,6 @@ const hejPixel = localFont({
   variable: "--font-hej-pixel",
   // Next can't size a fallback for a custom face; it falls back to the system monospace.
   adjustFontFallback: false,
-});
-
-// Geist has no Hangul. It falls back to Noto Sans KR, which is self-hosted and split by
-// unicode range, so browsers only download the slices a page uses.
-const notoSansKr = Noto_Sans_KR({
-  variable: "--font-noto-kr",
-  weight: ["400", "500"],
-  preload: false,
 });
 
 export function generateStaticParams() {
@@ -80,7 +72,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${hejPixel.variable} ${notoSansKr.variable} antialiased`}
+      className={`${geistSans.variable} ${hejPixel.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
         <a

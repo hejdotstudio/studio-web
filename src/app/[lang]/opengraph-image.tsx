@@ -14,35 +14,6 @@ async function svgDataUri(file: string) {
   return `data:image/svg+xml;base64,${svg.toString("base64")}`;
 }
 
-/** Fonts for scripts the image renderer can't draw on its own. */
-const cjkFonts: Record<string, string> = {
-  ko: "Noto Sans KR",
-};
-
-/**
- * The image renderer only bundles Latin fonts. For Korean, fetch just the glyphs
- * the motto needs from Google Fonts — server-side, when the image is rendered, never from the visitor.
- */
-async function cjkFont(family: string, text: string) {
-  try {
-    const css = await (
-      await fetch(
-        `https://fonts.googleapis.com/css2?family=${family.replaceAll(" ", "+")}:wght@500&text=${encodeURIComponent(text)}`,
-      )
-    ).text();
-    const url = css.match(
-      /src: url\((.+?)\) format\('(?:opentype|truetype)'\)/,
-    )?.[1];
-    if (!url) return [];
-    const data = await (await fetch(url)).arrayBuffer();
-    return [
-      { name: family, data, weight: 500 as const, style: "normal" as const },
-    ];
-  } catch {
-    return []; // Without the font the image still renders, with boxes for the missing glyphs.
-  }
-}
-
 // Image routes are Route Handlers, where `next/root-params` isn't available yet: read `params`.
 export default async function OpengraphImage({
   params,
@@ -52,10 +23,9 @@ export default async function OpengraphImage({
   const { lang } = await params;
   const dict = dictionaries[isLocale(lang) ? lang : defaultLocale];
   const motto = fill(dict.meta.motto, dict.meta.mottoWords[0]);
-  const [wordmark, symbol, fonts] = await Promise.all([
+  const [wordmark, symbol] = await Promise.all([
     svgDataUri("wordmark - negative - asset.svg"),
     svgDataUri("symbol - asset.svg"),
-    lang in cjkFonts ? cjkFont(cjkFonts[lang], motto) : [],
   ]);
 
   return new ImageResponse(
@@ -82,12 +52,9 @@ export default async function OpengraphImage({
         <div
           style={{
             fontSize: 88,
-            lineHeight: lang in cjkFonts ? 1.2 : 1,
-            letterSpacing: lang in cjkFonts ? -1 : -4,
+            lineHeight: 1,
+            letterSpacing: -4,
             maxWidth: 820,
-            // Only set keys that apply: the renderer crashes on style values that are `undefined`.
-            ...(fonts.length > 0 && { fontFamily: cjkFonts[lang] }),
-            ...(lang === "ko" && { wordBreak: "keep-all" as const }),
           }}
         >
           {motto}
@@ -95,7 +62,6 @@ export default async function OpengraphImage({
         <img src={symbol} width={192} height={120} alt="" />
       </div>
     </div>,
-    // An empty `fonts` list would replace the built-in font rather than add to it.
-    { ...size, ...(fonts.length > 0 && { fonts }) },
+    size,
   );
 }

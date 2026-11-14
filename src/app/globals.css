@@ -16,12 +16,9 @@
   --color-error-on-cobalt: #ffd4c7;
   --color-success: #1d7044;
 
-  --font-sans:
-    var(--font-geist-sans), var(--font-noto-kr), ui-sans-serif, system-ui,
-    sans-serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   /* Personality: our own pixel face for labels, numbers and chips. */
-  --font-pixel:
-    var(--font-hej-pixel), var(--font-noto-kr), ui-monospace, monospace;
+  --font-pixel: var(--font-hej-pixel), ui-monospace, monospace;
 
   --text-display: clamp(3rem, 7.5vw, 7rem);
   --text-display--line-height: 0.95;
@@ -592,19 +589,4 @@ html[data-transitioning] .word-inner {
 /* German compounds ("Nutzungsbedingungen") can be wider than a phone at heading size. */
 :lang(de) :is(h1, h2, h3) {
   hyphens: auto;
-}
-
-/* Korean breaks lines between words, not inside them, and Hangul needs more air than
-   the tight tracking set for Latin display type. */
-:lang(ko) {
-  word-break: keep-all;
-}
-:lang(ko) :is(h1, h2, h3, .text-display, .text-h1, .text-h2) {
-  letter-spacing: -0.01em;
-}
-/* Neither the pixel nor the monospace face has Hangul, and monospace spaces leave wide
-   gaps between Korean words, so labels use the sans face. */
-:lang(ko) .label {
-  font-family: var(--font-sans);
-  letter-spacing: 0.02em;
 }

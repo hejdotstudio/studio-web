@@ -29,8 +29,8 @@ Rules: there's no pure white or pure black anywhere. Cobalt is the only accent c
 ## Typography
 
 - **Geist Sans**: display, headings and body
-- **Hej Pixel** (`font-pixel`), our own pixel typeface, drawn on the same grids as the icons (5×7 capitals and digits, a 5-row x-height, accents for Czech, German, Swedish and Dutch). The glyphs live in `scripts/pixel-font/glyphs.mjs`; `pnpm font:build` writes `src/app/fonts/hej-pixel.otf`. Used for small uppercase labels (`.label`), big index and result numbers ("01", "+40%"), status badges, the cursor bubble and the 404 numeral. Korean labels use the sans face, since the pixel face has no Hangul
-- Sizing pixel type: one font pixel is 0.1em: keep pixel text at sizes where that lands on whole screen pixels (labels are 15px, so 1.5px pixels, with 0.1em tracking for one pixel between letters). Korean falls back to Noto Sans KR, since the pixel face has no Hangul
+- **Hej Pixel** (`font-pixel`), our own pixel typeface, drawn on the same grids as the icons (5×7 capitals and digits, a 5-row x-height, accents for Czech, German, Swedish and Dutch). The glyphs live in `scripts/pixel-font/glyphs.mjs`; `pnpm font:build` writes `src/app/fonts/hej-pixel.otf`. Used for small uppercase labels (`.label`), big index and result numbers ("01", "+40%"), status badges, the cursor bubble and the 404 numeral.
+- Sizing pixel type: one font pixel is 0.1em: keep pixel text at sizes where that lands on whole screen pixels (labels are 15px, so 1.5px pixels, with 0.1em tracking for one pixel between letters)
 
 | Token          | Size / line height                                  | Use                        |
 | -------------- | --------------------------------------------------- | -------------------------- |
@@ -110,16 +110,15 @@ Small and soft, so the site feels alive without getting in the way. Every effect
 
 ## Languages
 
-English (default, unprefixed: `/work`), Czech (`/cs/work`), German (`/de/work`), Korean (`/ko/work`), Swedish (`/sv/work`) and Dutch (`/nl/work`).
+English (default, unprefixed: `/work`), Czech (`/cs/work`), German (`/de/work`), Swedish (`/sv/work`) and Dutch (`/nl/work`).
 
 - **Copy lives in `src/i18n/dictionaries/`** (`en.ts` is the source; `cs.ts` and `de.ts` must match its shape or the build fails). `src/content/` only holds data that doesn't change between languages: slugs, clients, years, images, links, `sample` flags.
 - **Server Components** call `getI18n()` for `{ locale, dict, href }`; **Client Components** use `useI18n()` for the locale and the shared `ui` strings, and get page copy as props.
 - **Every internal link goes through `href()`** so it keeps the visitor's language.
-- **Tone**: Czech uses the formal "vy"; German uses the informal "du"; Korean uses the friendly-polite 해요체 (legal pages: formal 합니다체 in Korean, "Sie" in German); Swedish uses "du" and Dutch the informal "je" throughout, legal pages included, as is normal in both. Swedish writes `38 %` and `4,8`; Dutch writes `€ 10.000` and `4,8`. The motto keeps `#` where the typing word goes; Korean words carry their object particle (제품을, 앱을), since it depends on the word. Czech non-breaking spaces after one-letter words (v, k, s, z, o, u, a, i) are added automatically.
-- **Korean typography**: Hangul comes from self-hosted Noto Sans KR (fallback after Geist, loaded only where Hangul appears). Korean pages use `word-break: keep-all`, looser heading tracking, and sans instead of mono for labels.
+- **Tone**: Czech uses the formal "vy"; German uses the informal "du"; Legal pages use "Sie" in German; Swedish uses "du" and Dutch the informal "je" throughout, legal pages included, as is normal in both. Swedish writes `38 %` and `4,8`; Dutch writes `€ 10.000` and `4,8`. The motto keeps `#` where the typing word goes. Czech non-breaking spaces after one-letter words (v, k, s, z, o, u, a, i) are added automatically.
 - **Plurals** use `plural(locale, forms, count)` with `one / few / many / other` forms (Czech needs `few`).
 - **Switching**: a globe menu in the header, inline links in the footer and mobile menu. Visitors are never redirected by browser language; a small card in their language suggests the other version once, and stays away after they choose or dismiss it.
-- **Legal pages** (`/privacy`, `/terms`): text in `src/content/legal/{en,cs,de,ko,ja}.ts`, company details in `company` in `site.ts`. Bump `company.legalUpdated` with every change. If the site starts using cookies, analytics or new services, update the privacy policy first.
+- **Legal pages** (`/privacy`, `/terms`): text in `src/content/legal/{en,cs,de,sv,nl}.ts`, company details in `company` in `site.ts`. Bump `company.legalUpdated` with every change. If the site starts using cookies, analytics or new services, update the privacy policy first.
 - **Emails** (`src/emails/`, React Email, sent with Resend from `src/lib/email.tsx`): the same paper page, the wordmark (a PNG in `public/email/`, since many clients don't show SVG), ink text, mono uppercase labels, the summary in a `surface` card and, in the confirmation, a closing cobalt card like the site's call to action. No dividers, as on the site. Brand colors are repeated in `src/emails/layout.tsx`, because email clients can't read CSS variables, so change them in both places. The studio's copy is always in English; the sender's confirmation uses their language (`email` in the dictionaries). Mail goes out from `mail.hej.studio`, so Google Workspace keeps the root domain; open and click tracking are off.
 - **Cookie notice** (`cookie-notice.tsx`): the site sets no cookies, so the notice only informs ("Got it" + a link to `/privacy#cookies`) and asks for no consent. It waits until the language suggestion is gone, so the two cards never stack. Anything that needs consent (non-cookieless analytics, video or map embeds, pixels) turns it into a real consent banner with Accept and Reject of equal weight, and nothing may load before Accept.
 - **SEO**: every page has a canonical URL and `hreflang` alternates, and the sitemap lists all three languages.

@@ -8,7 +8,6 @@ const marks: Record<Locale, [string, string]> = {
   en: ["“", "”"],
   cs: ["„", "“"],
   de: ["„", "“"],
-  ko: ["“", "”"],
   sv: ["”", "”"],
   nl: ["“", "”"],
 };

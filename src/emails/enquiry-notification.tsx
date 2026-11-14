@@ -26,7 +26,7 @@ export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
         </Text>
       }
     >
-      <Label locale="en">New enquiry</Label>
+      <Label>New enquiry</Label>
       <Heading
         as="h1"
         className="m-0 mt-[12px] text-[34px] leading-[38px] font-medium tracking-[-0.03em] text-ink"
@@ -44,23 +44,11 @@ export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
       </Button>
 
       <Card>
-        <Row locale="en" label="Project details">
-          {enquiry.details}
-        </Row>
-        <Row locale="en" label="What they need">
-          {choices.services}
-        </Row>
-        {choices.budget && (
-          <Row locale="en" label="Budget">
-            {choices.budget}
-          </Row>
-        )}
-        {choices.timeline && (
-          <Row locale="en" label="Timeline">
-            {choices.timeline}
-          </Row>
-        )}
-        <Row locale="en" label="Email">
+        <Row label="Project details">{enquiry.details}</Row>
+        <Row label="What they need">{choices.services}</Row>
+        {choices.budget && <Row label="Budget">{choices.budget}</Row>}
+        {choices.timeline && <Row label="Timeline">{choices.timeline}</Row>}
+        <Row label="Email">
           <Link
             href={`mailto:${enquiry.email}`}
             className="text-cobalt underline"
@@ -68,14 +56,8 @@ export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
             {enquiry.email}
           </Link>
         </Row>
-        {enquiry.company && (
-          <Row locale="en" label="Company">
-            {enquiry.company}
-          </Row>
-        )}
-        <Row locale="en" label="Language">
-          {language}
-        </Row>
+        {enquiry.company && <Row label="Company">{enquiry.company}</Row>}
+        <Row label="Language">{language}</Row>
       </Card>
     </EmailLayout>
   );

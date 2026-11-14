@@ -49,30 +49,16 @@ export default function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
       </Text>
 
       <Section className="mt-[40px] mb-[12px]">
-        <Label locale={locale}>{copy.summary}</Label>
+        <Label>{copy.summary}</Label>
       </Section>
       <Card>
-        <Row locale={locale} label={fields.services}>
-          {choices.services}
-        </Row>
-        {choices.budget && (
-          <Row locale={locale} label={fields.budget}>
-            {choices.budget}
-          </Row>
-        )}
+        <Row label={fields.services}>{choices.services}</Row>
+        {choices.budget && <Row label={fields.budget}>{choices.budget}</Row>}
         {choices.timeline && (
-          <Row locale={locale} label={fields.timeline}>
-            {choices.timeline}
-          </Row>
+          <Row label={fields.timeline}>{choices.timeline}</Row>
         )}
-        {enquiry.company && (
-          <Row locale={locale} label={fields.company}>
-            {enquiry.company}
-          </Row>
-        )}
-        <Row locale={locale} label={fields.details}>
-          {enquiry.details}
-        </Row>
+        {enquiry.company && <Row label={fields.company}>{enquiry.company}</Row>}
+        <Row label={fields.details}>{enquiry.details}</Row>
       </Card>
 
       <CobaltCard>

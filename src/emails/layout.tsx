@@ -26,8 +26,7 @@ const colors = {
   "cobalt-muted": "#d6dcfc",
 };
 
-// Geist shows where it's installed; everyone else gets their system sans, with Korean fonts
-// for Hangul.
+// Geist shows where it's installed; everyone else gets their system sans.
 const latin = [
   "Geist",
   "-apple-system",
@@ -36,7 +35,6 @@ const latin = [
   "Helvetica Neue",
   "Arial",
 ];
-const korean = ["Apple SD Gothic Neo", "Malgun Gothic"];
 
 const config = {
   presets: [pixelBasedPreset],
@@ -44,7 +42,7 @@ const config = {
     extend: {
       colors,
       fontFamily: {
-        sans: [...latin, ...korean, "sans-serif"],
+        sans: [...latin, "sans-serif"],
         mono: [
           "Geist Mono",
           "SFMono-Regular",
@@ -57,23 +55,10 @@ const config = {
   },
 };
 
-/** Labels are mono and uppercase, like `.label` on the site. CJK labels use the sans face. */
-export function Label({
-  locale,
-  children,
-}: {
-  locale: Locale;
-  children: ReactNode;
-}) {
-  const cjk = locale === "ko";
+/** Labels are mono and uppercase, like `.label` on the site. */
+export function Label({ children }: { children: ReactNode }) {
   return (
-    <Text
-      className={
-        cjk
-          ? "m-0 font-sans text-[12px] leading-[17px] tracking-[0.02em] text-ink-muted"
-          : "m-0 font-mono text-[11px] leading-[16px] tracking-[0.06em] text-ink-muted uppercase"
-      }
-    >
+    <Text className="m-0 font-mono text-[11px] leading-[16px] tracking-[0.06em] text-ink-muted uppercase">
       {children}
     </Text>
   );
@@ -81,17 +66,15 @@ export function Label({
 
 /** One row of a summary card: a label above its value. Rows are set apart by space, not rules. */
 export function Row({
-  locale,
   label,
   children,
 }: {
-  locale: Locale;
   label: string;
   children: ReactNode;
 }) {
   return (
     <Section className="py-[12px]">
-      <Label locale={locale}>{label}</Label>
+      <Label>{label}</Label>
       <Text className="m-0 mt-[4px] text-[15px] leading-[22px] whitespace-pre-wrap text-ink">
         {children}
       </Text>

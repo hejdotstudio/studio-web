@@ -2,7 +2,7 @@
 
 import { Menu } from "@base-ui/react/menu";
 import { usePathname } from "next/navigation";
-import { CaretDown, Check, Globe } from "@/components/ui/icons";
+import { CaretDown, Check, Globe, Pointer } from "@/components/ui/icons";
 import { useI18n } from "@/i18n/client";
 import {
   localeNames,
@@ -38,7 +38,11 @@ function rememberChoice(locale: Locale) {
   }
 }
 
-/** Header dropdown: a globe and the current language code. */
+/**
+ * Header dropdown, drawn like a game menu in the site's popup style (light pixel outline,
+ * soft pixel shadow): a pixel title, and a pointer that follows the highlighted row. Each row shows the
+ * language code in pixel type and its own name; the current one is cobalt with a check.
+ */
 export function LanguageMenu() {
   const { locale, ui } = useI18n();
   const alternates = useAlternates();
@@ -47,43 +51,61 @@ export function LanguageMenu() {
     <Menu.Root modal={false}>
       <Menu.Trigger
         aria-label={`${ui.language}: ${localeNames[locale]}`}
-        className="group label -mx-2 inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-sm px-2 text-ink-muted transition-colors hover:text-ink data-popup-open:text-ink"
+        className="group label inline-flex h-9 cursor-pointer items-center gap-1.5 pixel-corners px-3 text-ink transition-colors duration-100 hover:bg-surface data-popup-open:bg-surface"
       >
         <Globe aria-hidden className="size-[18px]" />
         {locale}
         <CaretDown
           aria-hidden
-          className="size-3 transition-transform duration-200 ease-out-soft group-data-popup-open:rotate-180"
+          className="size-3.5 group-data-popup-open:rotate-180"
         />
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner
-          sideOffset={8}
+          sideOffset={18}
           align="end"
           className="z-50 outline-none"
         >
-          <Menu.Popup className="min-w-40 origin-(--transform-origin) pixel-frame pixel-shadow p-1 text-ink outline-none [--pixel-fill:var(--color-paper)] [--pixel-line:var(--color-line)] transition-[scale,opacity] duration-150 ease-out-soft data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none">
-            {alternates.map((item) => (
-              <Menu.LinkItem
-                key={item.locale}
-                closeOnClick
-                render={
-                  <a
-                    href={item.href}
-                    hrefLang={item.locale}
-                    lang={item.locale}
-                    aria-current={item.locale === locale ? "true" : undefined}
-                    onClick={() => rememberChoice(item.locale)}
+          <Menu.Popup className="min-w-60 origin-(--transform-origin) pixel-frame pixel-shadow p-2 text-ink outline-none [--pixel-fill:var(--color-paper)] [--pixel-line:var(--color-line)] data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:transition-opacity motion-safe:duration-100 motion-safe:ease-[steps(2,end)]">
+            <p className="label px-3 pt-1 pb-2 text-ink-muted">{ui.language}</p>
+            {alternates.map((item) => {
+              const current = item.locale === locale;
+              return (
+                <Menu.LinkItem
+                  key={item.locale}
+                  closeOnClick
+                  render={
+                    <a
+                      href={item.href}
+                      hrefLang={item.locale}
+                      lang={item.locale}
+                      aria-current={current ? "true" : undefined}
+                      onClick={() => rememberChoice(item.locale)}
+                    />
+                  }
+                  className="group flex h-10 cursor-pointer items-center gap-2 pixel-corners pr-3 pl-1 text-[0.9375rem] outline-none select-none data-highlighted:bg-surface"
+                >
+                  <Pointer
+                    aria-hidden
+                    className="size-3.5 shrink-0 text-cobalt opacity-0 group-data-highlighted:opacity-100"
                   />
-                }
-                className="flex cursor-pointer items-center justify-between gap-6 pixel-corners px-3 py-2 text-[0.9375rem] outline-none select-none data-highlighted:bg-surface"
-              >
-                {localeNames[item.locale]}
-                {item.locale === locale && (
-                  <Check aria-hidden className="size-3.5 text-cobalt" />
-                )}
-              </Menu.LinkItem>
-            ))}
+                  <span
+                    className={cn(
+                      "label w-7",
+                      current ? "text-cobalt" : "text-ink-muted",
+                    )}
+                  >
+                    {item.locale}
+                  </span>
+                  <span className={cn("flex-1", current && "text-cobalt")}>
+                    {localeNames[item.locale]}
+                  </span>
+                  {current && (
+                    <Check aria-hidden className="size-3.5 text-cobalt" />
+                  )}
+                </Menu.LinkItem>
+              );
+            })}
           </Menu.Popup>
         </Menu.Positioner>
       </Menu.Portal>

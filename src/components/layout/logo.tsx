@@ -21,7 +21,7 @@ export function Wordmark({ tone = "cobalt", className, eager }: ImageProps) {
   );
 }
 
-export function Symbol({ tone = "cobalt", className }: ImageProps) {
+export function Symbol({ tone = "cobalt", className, eager }: ImageProps) {
   return (
     <Image
       src={brand.symbol[tone]}
@@ -29,6 +29,7 @@ export function Symbol({ tone = "cobalt", className }: ImageProps) {
       width={brand.symbol.width}
       height={brand.symbol.height}
       unoptimized
+      loading={eager ? "eager" : "lazy"}
       className={cn("h-auto select-none", className)}
     />
   );
@@ -48,7 +49,8 @@ export function Logo({ tone = "cobalt", className, href, label }: LogoProps) {
       aria-label={label}
       className={cn("inline-flex shrink-0 rounded-sm py-1", className)}
     >
-      <Wordmark tone={tone} eager className="w-[104px] md:w-[116px]" />
+      {/* The pixel symbol (24 × 15 pixels) at 2px a pixel; the footer carries the name. */}
+      <Symbol tone={tone} eager className="w-12" />
     </Link>
   );
 }

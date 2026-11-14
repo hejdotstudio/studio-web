@@ -18,24 +18,17 @@ export function NavLink({
   const pathname = localizePath(locale, path);
   const active = pathname === href || pathname.startsWith(`${href}/`);
 
-  // Set in Geist for readability (pixel type is for small meta details); a cobalt pixel
-  // marks the current page and shows faintly on hover.
+  // Pixel labels, like keys in a game menu: hovering fills the key grey, and the current
+  // page is a solid cobalt key.
   return (
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "group inline-flex items-center gap-2 py-1 text-[0.9375rem] transition-colors duration-150",
-        active ? "text-ink" : "text-ink-muted hover:text-ink",
+        "label inline-flex h-9 items-center pixel-corners px-3 transition-colors duration-100",
+        active ? "bg-cobalt text-paper" : "text-ink hover:bg-surface",
       )}
     >
-      <span
-        aria-hidden
-        className={cn(
-          "size-1.5 shrink-0 bg-cobalt transition-opacity duration-150",
-          active ? "opacity-100" : "opacity-0 group-hover:opacity-40",
-        )}
-      />
       {children}
     </Link>
   );

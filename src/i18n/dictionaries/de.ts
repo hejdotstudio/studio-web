@@ -58,7 +58,6 @@ export const de: Dictionary = {
   },
 
   home: {
-    eyebrow: "Softwarestudio · Web, Mobile & KI",
     lead: "Hej Studio ist ein kleines, erfahrenes Team, das Web-, Mobile- und KI-Produkte für ambitionierte Unternehmen gestaltet und entwickelt – und ein paar eigene.",
     featured: "Im Fokus",
     statement:
@@ -83,7 +82,6 @@ export const de: Dictionary = {
   },
 
   footer: {
-    madeWith: "Gebaut mit Pixeln und Pizza",
     general: "Allgemein",
     newProjects: "Neue Projekte",
     studio: "Studio",

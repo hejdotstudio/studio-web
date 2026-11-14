@@ -59,7 +59,6 @@ export const cs: Dictionary = {
   },
 
   home: {
-    eyebrow: "Softwarové studio · Web, mobil a AI",
     lead: "Hej Studio je malý tým zkušených lidí, který navrhuje a vyvíjí webové, mobilní a AI produkty pro ambiciózní firmy — a pár vlastních.",
     featured: "Vybraný projekt",
     statement:
@@ -81,7 +80,6 @@ export const cs: Dictionary = {
   },
 
   footer: {
-    madeWith: "Postaveno z pixelů a pizzy",
     general: "Obecné dotazy",
     newProjects: "Nové projekty",
     studio: "Studio",

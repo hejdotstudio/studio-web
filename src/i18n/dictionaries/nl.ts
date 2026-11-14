@@ -58,7 +58,6 @@ export const nl: Dictionary = {
   },
 
   home: {
-    eyebrow: "Softwarestudio · Web, mobiel & AI",
     lead: "Hej Studio is een klein, ervaren team dat web-, mobiele en AI-producten ontwerpt en bouwt voor ambitieuze bedrijven – en een paar van onszelf.",
     featured: "Uitgelicht",
     statement:
@@ -86,7 +85,6 @@ export const nl: Dictionary = {
   },
 
   footer: {
-    madeWith: "Gebouwd met pixels en pizza",
     general: "Algemeen",
     newProjects: "Nieuwe projecten",
     studio: "Studio",

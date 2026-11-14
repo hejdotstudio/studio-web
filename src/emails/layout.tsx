@@ -126,11 +126,12 @@ export function EmailLayout({
           <Preview>{preview}</Preview>
           <Container className="mx-auto max-w-[560px]">
             <Link href={site.url} className="inline-block">
-              {/* A PNG of public/brand/wordmark: many email clients don't show SVG. */}
+              {/* A PNG of the pixel wordmark (public/brand), at 3×: many email clients don't
+                  show SVG. 100px wide keeps its pixels whole. */}
               <Img
                 src={`${site.url}/email/wordmark.png`}
-                width="116"
-                height="24"
+                width="100"
+                height="18"
                 alt="hej.studio"
                 className="block border-0 text-[20px] font-semibold text-cobalt"
               />

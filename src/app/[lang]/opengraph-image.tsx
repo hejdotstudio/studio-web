@@ -24,8 +24,9 @@ export default async function OpengraphImage({
   const dict = dictionaries[isLocale(lang) ? lang : defaultLocale];
   const motto = fill(dict.meta.motto, dict.meta.mottoWords[0]);
   const [wordmark, symbol] = await Promise.all([
-    svgDataUri("wordmark - negative - asset.svg"),
-    svgDataUri("symbol - asset.svg"),
+    svgDataUri("wordmark - pixelated - negative - asset.svg"),
+    // Paper on cobalt; 192px wide is 8px per pixel.
+    svgDataUri("symbol - pixelated - asset.svg"),
   ]);
 
   return new ImageResponse(
@@ -41,7 +42,7 @@ export default async function OpengraphImage({
         color: "#f4f5f7",
       }}
     >
-      <img src={wordmark} width={310} height={62} alt="" />
+      <img src={wordmark} width={300} height={54} alt="" />
       <div
         style={{
           display: "flex",

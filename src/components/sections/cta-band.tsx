@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/button";
+import { PixelBackdrop } from "@/components/ui/pixel-backdrop";
 import { PopIn } from "@/components/ui/pop-in";
 import { site } from "@/content/site";
 import { getI18n } from "@/i18n/server";
@@ -12,8 +13,10 @@ export async function CtaBand() {
 
   return (
     <section className="container-page pt-12 md:pt-20">
-      <PopIn className="on-cobalt overflow-hidden pixel-corners-lg bg-cobalt text-paper">
-        <div className="grid gap-12 px-6 py-16 md:grid-cols-12 md:gap-x-10 md:px-14 md:py-24">
+      <PopIn className="on-cobalt relative overflow-hidden pixel-corners-lg bg-cobalt text-paper">
+        {/* The hero's drifting pixels again, a little fainter behind the smaller text. */}
+        <PixelBackdrop intensity={0.8} />
+        <div className="relative grid gap-12 px-6 py-16 md:grid-cols-12 md:gap-x-10 md:px-14 md:py-24">
           <h2
             data-pop
             style={pop(0)}

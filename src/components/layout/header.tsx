@@ -14,10 +14,11 @@ export async function Header() {
   }));
   const logoLabel = `${site.name}, ${dict.ui.home}`;
 
-  // A floating pixel bar, drawn like the popups: paper fill, pixel outline, hard pixel
+  // A floating pixel bar, drawn like the popups: paper fill, pixel outline, soft pixel
   // shadow. The page scrolls past around it, so the header itself is see-through and only
-  // the bar takes clicks. The full nav needs about 1024px in the longest language (German);
-  // below that the bar holds the menu button.
+  // the bar takes clicks. The pages are pixel-label keys, the same 36px tall as the language
+  // key and the button beside them. The full nav needs about 1024px in the longest language
+  // (German); below that the bar holds the menu button.
   return (
     // Height: pt-3 + h-14 = 68px, md: pt-4 + h-16 = 80px (--header-h in globals.css).
     <header className="pointer-events-none sticky top-0 z-40 pt-3 md:pt-4">
@@ -26,9 +27,9 @@ export async function Header() {
           <Logo href={href("/")} label={logoLabel} />
           <nav
             aria-label={dict.ui.mainNav}
-            className="hidden items-center gap-6 lg:flex xl:gap-8"
+            className="hidden items-center gap-2 lg:flex xl:gap-4"
           >
-            <ul className="flex items-center gap-5 xl:gap-7">
+            <ul className="flex items-center gap-1">
               {links.map((item) => (
                 <li key={item.href}>
                   <NavLink href={item.href}>{item.label}</NavLink>
@@ -36,7 +37,7 @@ export async function Header() {
               ))}
             </ul>
             <LanguageMenu />
-            <ButtonLink href={href("/contact")} size="sm">
+            <ButtonLink href={href("/contact")} size="sm" className="ml-2">
               {dict.ui.startProject}
             </ButtonLink>
           </nav>

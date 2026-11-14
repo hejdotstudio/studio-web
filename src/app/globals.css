@@ -10,6 +10,7 @@
   --color-ink-muted: #565b70;
   --color-cobalt: #2a47e8;
   --color-cobalt-hover: #1f38c4;
+  --color-cobalt-deep: #16279a;
   --color-cobalt-line: #4b63ee;
   --color-cobalt-muted: #d6dcfc;
   --color-error: #b42318;
@@ -54,6 +55,83 @@
   --header-h: 68px;
   @media (width >= 48rem) {
     --header-h: 80px;
+  }
+}
+
+/* The home hero (hero.tsx): a full-screen panel that shrinks, as the page scrolls, to the
+   width of everything below it (the container's content edge, where the header bar sits).
+   --hero-shrink runs 0 (full bleed) → 1 (card). Without
+   scroll-driven animations, or with reduced motion, it simply stays a card. */
+@property --hero-shrink {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@keyframes hero-shrink {
+  from {
+    --hero-shrink: 0;
+  }
+  to {
+    --hero-shrink: 1;
+  }
+}
+.hero-panel {
+  --gutter: 1.25rem;
+  /* % is the panel's width, which is the page's. */
+  --cx: calc(
+    (max(0px, (100% - 1360px) / 2) + var(--gutter)) * var(--hero-shrink)
+  );
+  /* Square while it fills the screen; the corners appear as soon as it starts to shrink. */
+  --px: calc(6px * min(1, var(--hero-shrink) * 12));
+  @media (width >= 48rem) {
+    --gutter: 2.5rem;
+  }
+}
+
+/* A shape inset by --cx (sides) and --cy (top and bottom) with pixel-art corners of --px
+   pixels, matching the pixel-corners utilities: the hero panel shrinking, and the featured
+   image opening (.clip-reveal), keep their corners while they move. */
+.hero-panel,
+.clip-reveal {
+  clip-path: polygon(
+    var(--cx) calc(var(--cy) + var(--px) * 3),
+    calc(var(--cx) + var(--px)) calc(var(--cy) + var(--px) * 3),
+    calc(var(--cx) + var(--px)) calc(var(--cy) + var(--px)),
+    calc(var(--cx) + var(--px) * 3) calc(var(--cy) + var(--px)),
+    calc(var(--cx) + var(--px) * 3) var(--cy),
+    calc(100% - var(--cx) - var(--px) * 3) var(--cy),
+    calc(100% - var(--cx) - var(--px) * 3) calc(var(--cy) + var(--px)),
+    calc(100% - var(--cx) - var(--px)) calc(var(--cy) + var(--px)),
+    calc(100% - var(--cx) - var(--px)) calc(var(--cy) + var(--px) * 3),
+    calc(100% - var(--cx)) calc(var(--cy) + var(--px) * 3),
+    calc(100% - var(--cx)) calc(100% - var(--cy) - var(--px) * 3),
+    calc(100% - var(--cx) - var(--px)) calc(100% - var(--cy) - var(--px) * 3),
+    calc(100% - var(--cx) - var(--px)) calc(100% - var(--cy) - var(--px)),
+    calc(100% - var(--cx) - var(--px) * 3) calc(100% - var(--cy) - var(--px)),
+    calc(100% - var(--cx) - var(--px) * 3) calc(100% - var(--cy)),
+    calc(var(--cx) + var(--px) * 3) calc(100% - var(--cy)),
+    calc(var(--cx) + var(--px) * 3) calc(100% - var(--cy) - var(--px)),
+    calc(var(--cx) + var(--px)) calc(100% - var(--cy) - var(--px)),
+    calc(var(--cx) + var(--px)) calc(100% - var(--cy) - var(--px) * 3),
+    var(--cx) calc(100% - var(--cy) - var(--px) * 3)
+  );
+}
+.hero-panel {
+  --cy: 0px;
+}
+.clip-reveal {
+  --cx: calc(8% * (1 - var(--reveal)));
+  --cy: calc(10% * (1 - var(--reveal)));
+  --px: 4px;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-panel {
+      animation: hero-shrink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 60svh;
+    }
   }
 }
 
@@ -123,12 +201,18 @@
   }
 }
 
+/* .clip-reveal opens from an inset to full size; its shape is drawn with the hero panel's. */
+@property --reveal {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
 @keyframes clip-reveal {
   from {
-    clip-path: inset(10% 8% 10% 8%);
+    --reveal: 0;
   }
   to {
-    clip-path: inset(0 0 0 0);
+    --reveal: 1;
   }
 }
 
@@ -204,6 +288,12 @@
    terminal. */
 .typed-word {
   -webkit-text-stroke: 0.035em currentColor;
+  /* On the cobalt hero the word and its cursor cast a hard shadow one font pixel down and
+     right, in deep cobalt, like a game's title screen. */
+  text-shadow: 0.1em 0.1em 0 var(--color-cobalt-deep);
+  & .typed-cursor {
+    box-shadow: 0.1em 0.1em 0 var(--color-cobalt-deep);
+  }
 }
 @keyframes typed-cursor {
   50% {
@@ -213,24 +303,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .typed-cursor {
     animation: typed-cursor 1s steps(1, end) infinite;
-  }
-}
-
-/* PixelField (pixel-field.tsx): a few pixels switch off for a moment, in hard steps like a
-   screen, keeping their own shade the rest of the time. */
-@keyframes pixel-twinkle {
-  80% {
-    scale: 0;
-  }
-  86% {
-    scale: 1;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .pixel-twinkle {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: pixel-twinkle 4.8s steps(1, end) infinite;
   }
 }
 
@@ -545,7 +617,6 @@ html[data-transitioning] .word-inner {
 @utility pixel-shadow {
   filter: drop-shadow(4px 4px 0 rgb(13 20 48 / 0.12));
 }
-
 @layer base {
   html {
     color-scheme: light;

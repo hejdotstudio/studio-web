@@ -2,7 +2,7 @@ import { cacheLife } from "next/cache";
 import { cn } from "@/lib/cn";
 import Link from "next/link";
 import { nav, site } from "@/content/site";
-import { ArrowUpRight, Pizza } from "@/components/ui/icons";
+import { ArrowUpRight } from "@/components/ui/icons";
 import { fillLegal } from "@/content/legal";
 import { getI18n } from "@/i18n/server";
 import { LanguageMenu } from "./language-switcher";
@@ -65,15 +65,8 @@ export async function Footer() {
 
       {/* Two ends: who we are on the left; the legal pages and the language on the right. */}
       <div className="label mt-8 flex flex-col gap-4 text-ink-muted md:flex-row md:items-center md:justify-between">
-        <span className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <span>
-            © <CopyrightYear /> {site.name}
-          </span>
-          {/* Made during a long build session, mostly on pizza. */}
-          <span className="inline-flex items-center gap-2">
-            {dict.footer.madeWith}
-            <Pizza aria-hidden className="size-3.5 text-cobalt" />
-          </span>
+        <span>
+          © <CopyrightYear /> {site.name}
         </span>
         <span className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <Link

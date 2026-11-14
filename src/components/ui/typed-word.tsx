@@ -9,7 +9,8 @@ const HOLD_MS = 2200;
 type Phase = "typing" | "holding" | "deleting";
 
 /**
- * A word that types itself, in Hej Pixel with a blinking pixel cursor, cycling through
+ * A word that types itself, in Hej Pixel with a hard pixel shadow and a blinking pixel
+ * cursor (styles in globals.css), cycling through
  * `words`: typed letter by letter, held, erased, then the next. Hover pauses it; a click
  * skips to the next word. Reduced motion: no typing, the whole word shows, and a click still
  * swaps it.
@@ -81,7 +82,7 @@ export function TypedWord({
       onClick={next}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="typed-word inline-grid cursor-pointer font-pixel tracking-normal whitespace-nowrap text-cobalt select-none"
+      className="typed-word inline-grid cursor-pointer font-pixel tracking-normal whitespace-nowrap select-none"
     >
       {words.map((w) => (
         <span key={w} className="invisible col-start-1 row-start-1">

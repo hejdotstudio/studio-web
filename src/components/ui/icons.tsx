@@ -67,6 +67,17 @@ export const ArrowUpRight = pixelIcon("ArrowUpRight", [
   "#......",
 ]);
 
+/** A game-menu pointer: marks the highlighted row in menus. */
+export const Pointer = pixelIcon("Pointer", [
+  ".......",
+  ".#.....",
+  ".###...",
+  ".#####.",
+  ".###...",
+  ".#.....",
+  ".......",
+]);
+
 export const CaretDown = pixelIcon("CaretDown", [
   ".......",
   "#.....#",
@@ -156,16 +167,5 @@ export const Warning = pixelIcon("Warning", [
   "...#...",
   "...#...",
   ".......",
-  "...#...",
-]);
-
-/** A slice of pizza: crust on top, two slices of pepperoni. The site's maker's mark. */
-export const Pizza = pixelIcon("Pizza", [
-  "#######",
-  "#.....#",
-  ".#.#..#",
-  ".#...#.",
-  "..#.#..",
-  "..#.#..",
   "...#...",
 ]);

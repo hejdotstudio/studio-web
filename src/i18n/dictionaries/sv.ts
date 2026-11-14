@@ -58,7 +58,6 @@ export const sv: Dictionary = {
   },
 
   home: {
-    eyebrow: "Mjukvarustudio · Webb, mobil & AI",
     lead: "Hej Studio är ett litet, erfaret team som designar och bygger webb-, mobil- och AI-produkter för ambitiösa företag – och några egna.",
     featured: "Utvalt",
     statement:
@@ -86,7 +85,6 @@ export const sv: Dictionary = {
   },
 
   footer: {
-    madeWith: "Byggd med pixlar och pizza",
     general: "Allmänt",
     newProjects: "Nya projekt",
     studio: "Studio",

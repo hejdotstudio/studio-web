@@ -66,7 +66,6 @@ export const en = {
   },
 
   home: {
-    eyebrow: "Software studio · Web, mobile & AI",
     lead: "Hej Studio is a small, senior team designing and building web, mobile and AI products for ambitious companies — and a few of our own.",
     featured: "Featured",
     statement:
@@ -91,7 +90,6 @@ export const en = {
   },
 
   footer: {
-    madeWith: "Built with pixels and pizza",
     general: "General",
     newProjects: "New projects",
     studio: "Studio",

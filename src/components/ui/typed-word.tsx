@@ -86,22 +86,23 @@ export function TypedWord({
       {words.map((w) => (
         <span key={w} className="invisible col-start-1 row-start-1">
           {w}
-          <Cursor />
           {suffix}
+          <Cursor />
         </span>
       ))}
       <span className="col-start-1 row-start-1">
         {word.slice(0, length)}
+        {/* The punctuation arrives as if typed, once the word is complete. */}
+        {length === word.length && suffix}
         <Cursor />
-        {suffix}
       </span>
     </span>
   );
 }
 
-/** A pixel block cursor, blinking in hard steps (globals.css: `.typed-cursor`). */
+/** A pixel cursor two font pixels wide and x-height tall, blinking in hard steps. */
 function Cursor() {
   return (
-    <span className="typed-cursor ml-[0.1em] inline-block h-[0.7em] w-[0.4em] bg-current align-baseline" />
+    <span className="typed-cursor ml-[0.1em] inline-block h-[0.5em] w-[0.2em] bg-current align-baseline" />
   );
 }

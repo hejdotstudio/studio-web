@@ -4,7 +4,6 @@ import { ButtonLink } from "@/components/ui/button";
 import { ArrowRight } from "@/components/ui/icons";
 import { PixelField } from "@/components/ui/pixel-field";
 import { Placeholder } from "@/components/ui/placeholder";
-import { tagClasses } from "@/components/ui/tag";
 import { TypedWord } from "@/components/ui/typed-word";
 import { getProjects } from "@/content/projects";
 import { fill, splitWords } from "@/i18n/format";
@@ -21,22 +20,33 @@ export async function Hero() {
   const glued = after.match(/^\S*/)?.[0] ?? "";
   const tail = splitWords(after.slice(glued.length).trim());
   const words = dict.meta.mottoWords;
+  // The display size suits the English motto (35 characters with its longest word). Longer
+  // sentences, as in German or Czech, scale down in proportion so every language keeps the
+  // same shape, never below 72%.
+  const longest = words.reduce((a, b) => (b.length > a.length ? b : a));
+  const fit = Math.max(
+    0.72,
+    Math.min(1, 35 / fill(dict.meta.motto, longest).length),
+  );
 
   return (
     <section className="container-page relative pt-12 md:pt-20">
       {/* Pixels own the empty top right of the first screen, thinning out towards the text. */}
       <PixelField className="absolute top-12 right-5 bottom-0 hidden w-[22%] md:top-20 md:right-10 lg:block" />
 
-      {/* What we are, before the motto. */}
+      {/* What we are, before the motto. Like a tag, but allowed to wrap on narrow phones. */}
       <p
-        className={`intro relative ${tagClasses} pixel-corners bg-surface text-ink`}
+        className="intro label pixel-corners relative inline-flex min-h-7 max-w-full items-center gap-1.5 bg-surface px-2.5 py-1 text-ink"
         style={stagger(0)}
       >
         <span aria-hidden className="size-1.5 bg-cobalt" />
         {dict.home.eyebrow}
       </p>
 
-      <h1 className="relative mt-8 max-w-[15ch] text-display md:mt-10">
+      <h1
+        className="relative mt-8 max-w-[15ch] text-display md:mt-10"
+        style={{ fontSize: `calc(var(--text-display) * ${fit})` }}
+      >
         {/* One stable sentence for screen readers and search; the typing word is visual. */}
         <span className="sr-only">{fill(dict.meta.motto, words[0])}</span>
         <span aria-hidden>

@@ -2,8 +2,9 @@ import type { Locale } from "../config";
 import { cs } from "./cs";
 import { de } from "./de";
 import { en, type Dictionary, type Plural } from "./en";
-import { ja } from "./ja";
 import { ko } from "./ko";
+import { nl } from "./nl";
+import { sv } from "./sv";
 
 export type { Dictionary, Plural };
 
@@ -27,5 +28,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
   cs: withCzechSpacing(cs),
   de,
   ko,
-  ja,
+  sv,
+  nl,
 };

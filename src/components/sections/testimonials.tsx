@@ -9,7 +9,8 @@ const marks: Record<Locale, [string, string]> = {
   cs: ["„", "“"],
   de: ["„", "“"],
   ko: ["“", "”"],
-  ja: ["「", "」"],
+  sv: ["”", "”"],
+  nl: ["“", "”"],
 };
 
 /**
@@ -34,7 +35,7 @@ export function Testimonials({
           const [open, close] = marks[item.lang];
           return (
             <li key={`${item.company}-${item.role}`}>
-              <figure className="flex h-full flex-col rounded-md bg-surface p-6 md:p-8">
+              <figure className="flex h-full flex-col pixel-corners-md bg-surface p-6 md:p-8">
                 <blockquote lang={item.lang} className="text-lead text-ink">
                   <p>
                     {open}

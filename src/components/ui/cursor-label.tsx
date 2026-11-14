@@ -75,12 +75,12 @@ export function CursorLabel() {
       aria-hidden
       className="pointer-events-none fixed top-0 left-0 z-50 origin-top-left"
     >
-      {/* Not rendered until the first hover, so nothing can show before then. The sharper
+      {/* Not rendered until the first hover, so nothing can show before then. The square
           top-left corner is the bubble's tail, pointing at the pointer. */}
       {label && (
         <div
           data-visible={visible && ready ? "" : undefined}
-          className="cursor-bubble mt-4 ml-4 flex origin-top-left items-center gap-1.5 rounded-full rounded-tl-sm bg-cobalt px-3.5 py-2 text-sm font-medium whitespace-nowrap text-cream opacity-0 data-visible:opacity-100"
+          className="cursor-bubble mt-4 ml-4 flex origin-top-left items-center gap-1.5 pixel-corners-tail bg-cobalt px-3.5 py-2 font-pixel text-[15px] tracking-[0.1em] whitespace-nowrap text-paper opacity-0 data-visible:opacity-100"
         >
           {label}
           <ArrowUpRight className="size-3.5" />

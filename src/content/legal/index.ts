@@ -4,8 +4,9 @@ import { company, site } from "../site";
 import { cs } from "./cs";
 import { de } from "./de";
 import { en } from "./en";
-import { ja } from "./ja";
 import { ko } from "./ko";
+import { nl } from "./nl";
+import { sv } from "./sv";
 import type { LegalDocs } from "./types";
 
 export type { LegalBlock, LegalDoc } from "./types";
@@ -15,7 +16,8 @@ const docs: Record<Locale, LegalDocs> = {
   cs: withCzechSpacing(cs),
   de,
   ko,
-  ja,
+  sv,
+  nl,
 };
 
 const tokens: Record<string, string> = {

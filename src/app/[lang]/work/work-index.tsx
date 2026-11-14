@@ -49,7 +49,7 @@ export function WorkIndex({ projects, copy }: WorkIndexProps) {
             <Toggle
               key={item.value}
               value={item.value}
-              className="label h-8 cursor-pointer rounded-sm border border-line px-3 text-ink-muted transition-colors duration-150 hover:border-ink/40 hover:text-ink data-pressed:border-ink data-pressed:bg-ink data-pressed:text-cream"
+              className="label pixel-frame h-8 cursor-pointer px-3 text-ink-muted transition-colors duration-150 [--pixel-line:var(--color-line)] hover:text-ink hover:[--pixel-line:var(--color-ink-muted)] data-pressed:text-paper data-pressed:[--pixel-fill:var(--color-ink)] data-pressed:[--pixel-line:var(--color-ink)]"
             >
               {item.label}
               <span className="ml-1.5 opacity-60">

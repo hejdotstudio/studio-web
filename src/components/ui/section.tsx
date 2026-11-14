@@ -59,7 +59,7 @@ export function TextLink({
       </span>
       <ArrowRight
         aria-hidden
-        className="size-4 transition-transform duration-300 ease-out-soft group-hover:translate-x-1"
+        className="size-3.5 transition-transform duration-300 ease-out-soft group-hover:translate-x-1"
       />
     </Link>
   );

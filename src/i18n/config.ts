@@ -1,8 +1,8 @@
 // Languages and URL rules, shared by the proxy, server and client code.
 // English is the default and lives at unprefixed URLs (/work); the others get a
-// prefix (/cs/work, /de/work, /ko/work, /ja/work). See src/proxy.ts for how requests are routed.
+// prefix (/cs/work, /de/work, /ko/work, /sv/work, /nl/work). See src/proxy.ts for how requests are routed.
 
-export const locales = ["en", "cs", "de", "ko", "ja"] as const;
+export const locales = ["en", "cs", "de", "ko", "sv", "nl"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
@@ -11,7 +11,8 @@ export const localeNames: Record<Locale, string> = {
   cs: "Čeština",
   de: "Deutsch",
   ko: "한국어",
-  ja: "日本語",
+  sv: "Svenska",
+  nl: "Nederlands",
 };
 
 /** BCP 47 tags for Intl formatting and Open Graph. */
@@ -20,7 +21,8 @@ export const localeTags: Record<Locale, string> = {
   cs: "cs-CZ",
   de: "de-DE",
   ko: "ko-KR",
-  ja: "ja-JP",
+  sv: "sv-SE",
+  nl: "nl-NL",
 };
 
 export function isLocale(value: unknown): value is Locale {

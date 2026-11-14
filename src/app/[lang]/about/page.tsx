@@ -42,7 +42,7 @@ export default async function AboutPage() {
           {dict.principles.map((principle) => (
             <li
               key={principle.title}
-              className="reveal rounded-md bg-surface p-6 md:p-10"
+              className="reveal pixel-corners-md bg-surface p-6 md:p-10"
             >
               <h3 className="text-h3">{principle.title}</h3>
               <p className="mt-3 max-w-[40ch] text-ink-muted">

@@ -10,7 +10,7 @@ export function ServicesList({
     <ol className="grid gap-x-10 gap-y-16 md:grid-cols-2 md:gap-y-20">
       {services.map((service, index) => (
         <li key={service.title} className="reveal">
-          <span className="text-h2 text-cobalt tabular-nums">
+          <span className="font-pixel text-h2 text-cobalt tabular-nums">
             {String(index + 1).padStart(2, "0")}
           </span>
           <h3 className="mt-6 text-h3">{service.title}</h3>

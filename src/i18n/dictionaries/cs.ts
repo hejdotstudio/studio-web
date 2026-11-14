@@ -9,7 +9,9 @@ export const cs: Dictionary = {
     title: "Hej Studio — softwarové studio",
     description:
       "Hej Studio je malé softwarové studio. Navrhujeme a vyvíjíme produkty pro ambiciózní týmy a pár vlastních provozujeme sami.",
-    motto: "Skvělý web začíná slovem hej!",
+    // "#" is the word that types itself in the hero; the first word stands in elsewhere.
+    motto: "Děláme #, které lidé nechávají otevřené.",
+    mottoWords: ["produkty", "weby", "aplikace", "AI nástroje"],
   },
 
   ui: {
@@ -57,10 +59,11 @@ export const cs: Dictionary = {
   },
 
   home: {
+    eyebrow: "Softwarové studio · Web, mobil a AI",
     lead: "Hej Studio je malý tým zkušených lidí, který navrhuje a vyvíjí webové, mobilní a AI produkty pro ambiciózní firmy — a pár vlastních.",
     featured: "Vybraný projekt",
     statement:
-      "Děláme software, který lidé nechávají otevřený. Malý tým zkušených lidí, který produkty dovede od prvního náčrtu až po provoz\u00a0— pro ambiciózní firmy i pro sebe.",
+      "Jeden tým od začátku do konce. Malý tým zkušených lidí, který produkty dovede od prvního náčrtu až po provoz\u00a0— pro ambiciózní firmy i pro sebe.",
     clients: "Důvěřují nám",
     work: { label: "Vybrané projekty", title: "Poslední projekty." },
     services: { label: "Služby", title: "Čtyři věci, které umíme dobře." },
@@ -78,6 +81,7 @@ export const cs: Dictionary = {
   },
 
   footer: {
+    madeWith: "Postaveno z pixelů a pizzy",
     general: "Obecné dotazy",
     newProjects: "Nové projekty",
     studio: "Studio",

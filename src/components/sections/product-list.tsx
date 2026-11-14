@@ -2,6 +2,7 @@ import { getProducts, type ProductStatus } from "@/content/products";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { SampleTag } from "@/components/ui/sample-tag";
 import { getI18n } from "@/i18n/server";
+import { tagClasses } from "@/components/ui/tag";
 import { cn } from "@/lib/cn";
 
 export async function ProductList() {
@@ -13,7 +14,7 @@ export async function ProductList() {
       {products.map((product) => {
         const content = (
           <>
-            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 md:col-span-4">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 md:col-span-4">
               <h3 className="text-h3">{product.name}</h3>
               <StatusBadge
                 status={product.status}
@@ -43,7 +44,7 @@ export async function ProductList() {
           </>
         );
         const rowClasses =
-          "reveal grid gap-4 rounded-md bg-surface p-6 md:grid-cols-9 md:gap-x-10 md:px-10 md:py-10";
+          "reveal pixel-frame grid gap-4 p-6 [--pixel-fill:var(--color-surface)] [--pixel-line:var(--color-surface)] [--pixel-size:4px] md:grid-cols-9 md:gap-x-10 md:px-10 md:py-10";
 
         return (
           <li key={product.name}>
@@ -54,7 +55,7 @@ export async function ProductList() {
                 rel="noreferrer"
                 className={cn(
                   rowClasses,
-                  "group transition-colors duration-300 hover:bg-surface-strong",
+                  "group hover:[--pixel-fill:var(--color-surface-strong)] hover:[--pixel-line:var(--color-surface-strong)]",
                 )}
               >
                 {content}
@@ -79,13 +80,14 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "label inline-flex items-center gap-1.5 rounded-sm px-2 py-1 whitespace-nowrap",
+        tagClasses,
+        "pixel-corners",
         status === "live" && "bg-success/10 text-success",
         status === "beta" && "bg-cobalt/10 text-cobalt",
-        status === "soon" && "border border-line text-ink-muted",
+        status === "soon" && "bg-surface-strong text-ink-muted",
       )}
     >
-      <span aria-hidden className="size-1.5 rounded-full bg-current" />
+      <span aria-hidden className="size-1.5 bg-current" />
       {label}
     </span>
   );

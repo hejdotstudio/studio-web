@@ -126,10 +126,10 @@ export default async function CaseStudyPage({
           {project.results.map((result) => (
             <div
               key={result.label}
-              className="flex flex-col-reverse rounded-md bg-surface p-6 md:p-8"
+              className="flex flex-col-reverse pixel-corners-md bg-surface p-6 md:p-8"
             >
               <dt className="label mt-3 text-ink-muted">{result.label}</dt>
-              <dd className="flex items-center gap-[0.25em] text-h2 text-cobalt">
+              <dd className="flex items-center gap-[0.25em] font-pixel text-h2 text-cobalt">
                 {result.from && (
                   <>
                     {result.from}

@@ -130,7 +130,7 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
             {copy.privacyNote}{" "}
             <Link
               href={href("/privacy")}
-              className="text-cream underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
+              className="text-paper underline decoration-paper/40 underline-offset-4 hover:decoration-paper"
             >
               {ui.privacy}
             </Link>
@@ -148,7 +148,7 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
           {!pending && (
             <ArrowRight
               aria-hidden
-              className="size-4 transition-transform duration-300 ease-out-soft motion-safe:group-hover/button:translate-x-1"
+              className="size-3.5 transition-transform duration-300 ease-out-soft motion-safe:group-hover/button:translate-x-1"
             />
           )}
         </Button>

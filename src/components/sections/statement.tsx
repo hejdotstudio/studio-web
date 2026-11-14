@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { localeTags, type Locale } from "@/i18n/config";
-import { splitWords, wordGap } from "@/i18n/format";
+import { splitWords } from "@/i18n/format";
 
 // Scroll window (% of the paragraph's "cover" range) for the fill: it starts once the text
 // reaches the middle of the screen and finishes as it nears the top. Nothing is filled before.
@@ -17,9 +17,8 @@ export function Statement({ text, locale }: { text: string; locale: Locale }) {
   const [first] = new Intl.Segmenter(localeTags[locale], {
     granularity: "sentence",
   }).segment(text);
-  const lead = splitWords(first.segment.trim(), locale);
-  const rest = splitWords(text.slice(first.segment.length).trim(), locale);
-  const gap = wordGap(locale);
+  const lead = splitWords(first.segment.trim());
+  const rest = splitWords(text.slice(first.segment.length).trim());
   const step = (FILL_END - FILL_START) / (lead.length + rest.length);
 
   const fill = (words: string[], offset: number) =>
@@ -34,8 +33,7 @@ export function Statement({ text, locale }: { text: string; locale: Locale }) {
         <span key={i}>
           <span className="fill-word" style={range}>
             {word}
-          </span>
-          {gap}
+          </span>{" "}
         </span>
       );
     });

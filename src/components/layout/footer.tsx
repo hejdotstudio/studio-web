@@ -2,8 +2,7 @@ import { cacheLife } from "next/cache";
 import { cn } from "@/lib/cn";
 import Link from "next/link";
 import { nav, site } from "@/content/site";
-import { HejWord } from "@/components/ui/hej-word";
-import { ArrowUpRight } from "@/components/ui/icons";
+import { ArrowUpRight, Pizza } from "@/components/ui/icons";
 import { fillLegal } from "@/content/legal";
 import { getI18n } from "@/i18n/server";
 import { LanguageMenu } from "./language-switcher";
@@ -16,7 +15,7 @@ export async function Footer() {
     <footer className="container-page pt-24 pb-8 md:pt-32">
       <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-12 lg:gap-x-10">
         <div className="col-span-2 sm:col-span-3 lg:col-span-5">
-          <Motto text={dict.meta.motto} />
+          <Motto text={dict.meta.motto} word={dict.meta.mottoWords[0]} />
           <dl className="mt-6 flex flex-col gap-3">
             {[
               { label: dict.footer.general, email: site.email.general },
@@ -66,8 +65,15 @@ export async function Footer() {
 
       {/* Two ends: who we are on the left; the legal pages and the language on the right. */}
       <div className="label mt-8 flex flex-col gap-4 text-ink-muted md:flex-row md:items-center md:justify-between">
-        <span>
-          © <CopyrightYear /> {site.name}
+        <span className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <span>
+            © <CopyrightYear /> {site.name}
+          </span>
+          {/* Made during a long build session, mostly on pizza. */}
+          <span className="inline-flex items-center gap-2">
+            {dict.footer.madeWith}
+            <Pizza aria-hidden className="size-3.5 text-cobalt" />
+          </span>
         </span>
         <span className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <Link
@@ -151,15 +157,14 @@ async function CopyrightYear() {
   return new Date().getFullYear();
 }
 
-/** "Great web design starts with hej!" — the last word is the chat bubble. */
-function Motto({ text }: { text: string }) {
-  const [lead, last] = [
-    text.slice(0, text.lastIndexOf(" ")),
-    text.slice(text.lastIndexOf(" ") + 1),
-  ];
+/** The motto, its word set in cobalt pixel type like the one typing in the hero. */
+function Motto({ text, word }: { text: string; word: string }) {
+  const [before, after] = text.split("#");
   return (
-    <p className="max-w-[20ch] text-h3">
-      {lead} <HejWord draw="view">{last}</HejWord>
+    <p className="max-w-[22ch] text-h3">
+      {before}
+      <span className="font-pixel tracking-normal text-cobalt">{word}</span>
+      {after}
     </p>
   );
 }

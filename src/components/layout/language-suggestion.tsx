@@ -88,7 +88,7 @@ export function LanguageSuggestion({
     <aside
       lang={suggested}
       aria-label={copy.message}
-      className="suggestion fixed bottom-4 left-4 z-40 flex w-[calc(100vw-2rem)] max-w-sm flex-col gap-4 rounded-md border border-line bg-cream p-4 text-ink shadow-pop sm:bottom-8 sm:left-8"
+      className="suggestion fixed bottom-4 left-4 z-40 flex w-[calc(100vw-2rem)] max-w-sm flex-col gap-4 pixel-frame pixel-shadow p-4 text-ink [--pixel-fill:var(--color-paper)] [--pixel-line:var(--color-line)] sm:bottom-8 sm:left-8"
     >
       <div className="flex items-start justify-between gap-4">
         <p className="font-medium">{copy.message}</p>
@@ -98,7 +98,7 @@ export function LanguageSuggestion({
           onClick={() => saveChoice(locale)}
           className="-m-1 cursor-pointer rounded-sm p-1 text-ink-muted hover:text-ink"
         >
-          <Close aria-hidden className="size-4" />
+          <Close aria-hidden className="size-3.5" />
         </button>
       </div>
       <div className="flex items-center gap-5">

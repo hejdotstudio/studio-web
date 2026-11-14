@@ -3,7 +3,7 @@ import Link from "next/link";
 import { brand } from "@/content/brand";
 import { cn } from "@/lib/cn";
 
-type Tone = "cobalt" | "cream";
+type Tone = "cobalt" | "paper";
 
 type ImageProps = { tone?: Tone; className?: string; eager?: boolean };
 

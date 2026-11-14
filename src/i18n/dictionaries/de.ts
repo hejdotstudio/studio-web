@@ -8,7 +8,9 @@ export const de: Dictionary = {
     title: "Hej Studio — Softwarestudio",
     description:
       "Hej Studio ist ein kleines Softwarestudio. Wir gestalten und entwickeln Produkte für ambitionierte Teams – und betreiben ein paar eigene.",
-    motto: "Großartiges Webdesign beginnt mit hej!",
+    // "#" is the word that types itself in the hero; the first word stands in elsewhere.
+    motto: "Wir bauen #, die Menschen geöffnet lassen.",
+    mottoWords: ["Produkte", "Websites", "Apps", "KI-Tools"],
   },
 
   ui: {
@@ -56,10 +58,11 @@ export const de: Dictionary = {
   },
 
   home: {
+    eyebrow: "Softwarestudio · Web, Mobile & KI",
     lead: "Hej Studio ist ein kleines, erfahrenes Team, das Web-, Mobile- und KI-Produkte für ambitionierte Unternehmen gestaltet und entwickelt – und ein paar eigene.",
     featured: "Im Fokus",
     statement:
-      "Wir bauen Software, die Menschen geöffnet lassen. Ein kleines, erfahrenes Team, das Produkte von der ersten Skizze bis in den laufenden Betrieb bringt\u00a0– für ambitionierte Unternehmen und für uns selbst.",
+      "Ein Team, von Anfang bis Ende. Ein kleines, erfahrenes Team, das Produkte von der ersten Skizze bis in den laufenden Betrieb bringt\u00a0– für ambitionierte Unternehmen und für uns selbst.",
     clients: "Sie vertrauen uns",
     work: { label: "Ausgewählte Arbeiten", title: "Aktuelle Projekte." },
     services: { label: "Leistungen", title: "Vier Dinge, die wir gut können." },
@@ -80,6 +83,7 @@ export const de: Dictionary = {
   },
 
   footer: {
+    madeWith: "Gebaut mit Pixeln und Pizza",
     general: "Allgemein",
     newProjects: "Neue Projekte",
     studio: "Studio",

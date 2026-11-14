@@ -1,21 +1,21 @@
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { Plus } from "./icons";
+import { Minus, Plus } from "./icons";
 
 type Item = { title: ReactNode; meta?: ReactNode; content: ReactNode };
 
 type AccordionProps = {
   items: Item[];
   numbered?: boolean;
-  tone?: "cream" | "cobalt";
+  tone?: "paper" | "cobalt";
   className?: string;
 };
 
 export function Accordion({
   items,
   numbered,
-  tone = "cream",
+  tone = "paper",
   className,
 }: AccordionProps) {
   const rule = tone === "cobalt" ? "border-cobalt-line" : "border-line";
@@ -40,9 +40,14 @@ export function Accordion({
                   {item.meta}
                 </span>
               )}
+              {/* Pixel + and −, swapped rather than rotated: a rotated pixel icon loses its grid. */}
               <Plus
                 aria-hidden
-                className="size-5 shrink-0 self-center transition-transform duration-300 ease-out-soft group-data-panel-open:rotate-45"
+                className="size-[21px] shrink-0 self-center group-data-panel-open:hidden"
+              />
+              <Minus
+                aria-hidden
+                className="hidden size-[21px] shrink-0 self-center group-data-panel-open:block"
               />
             </BaseAccordion.Trigger>
           </BaseAccordion.Header>

@@ -38,7 +38,7 @@ export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
       </Heading>
       <Button
         href={`mailto:${enquiry.email}`}
-        className="mt-[24px] mb-[32px] box-border rounded-[6px] bg-cobalt px-[20px] py-[13px] text-[15px] leading-[18px] font-medium text-cream no-underline"
+        className="mt-[24px] mb-[32px] box-border rounded-[6px] bg-cobalt px-[20px] py-[13px] text-[15px] leading-[18px] font-medium text-paper no-underline"
       >
         Reply to {enquiry.name.split(" ")[0]}
       </Button>

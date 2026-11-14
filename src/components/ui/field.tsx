@@ -10,7 +10,7 @@ import type { ComponentProps } from "react";
 import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/cn";
 
-// Form controls are designed for the cobalt contact page (cream on cobalt).
+// Form controls are designed for the cobalt contact page (paper on cobalt).
 
 const rowClasses =
   "grid gap-3 border-t border-cobalt-line py-6 md:grid-cols-12 md:gap-x-10";
@@ -37,12 +37,12 @@ export function TextField({
 }: TextFieldProps) {
   const { ui } = useI18n();
   const controlClasses =
-    "w-full border-0 border-b border-cobalt-line bg-transparent pb-2 text-lg text-cream outline-none transition-colors duration-150 placeholder:text-cobalt-muted/70 focus:border-cream data-invalid:border-error-on-cobalt";
+    "w-full border-0 border-b border-cobalt-line bg-transparent pb-2 text-lg text-paper outline-none transition-colors duration-150 placeholder:text-cobalt-muted/70 focus:border-paper data-invalid:border-error-on-cobalt";
 
   return (
     <Field.Root name={name} className={rowClasses}>
       <Field.Label className={labelClasses}>
-        <span className="mr-3 text-cream">{index}</span>
+        <span className="mr-3 text-paper">{index}</span>
         {label}
         {!required && (
           <span className="ml-2 normal-case opacity-80">({ui.optional})</span>
@@ -70,7 +70,7 @@ export function TextField({
 }
 
 const chipClasses =
-  "inline-flex h-10 cursor-pointer items-center gap-2 rounded-sm border border-cobalt-line px-3.5 text-sm text-cream transition-colors duration-150 select-none hover:border-cream has-data-checked:border-cream has-data-checked:bg-cream has-data-checked:text-cobalt has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-cream";
+  "pixel-frame inline-flex h-10 cursor-pointer items-center gap-2 px-3.5 text-sm text-paper transition-colors duration-150 select-none [--pixel-line:var(--color-cobalt-line)] hover:[--pixel-line:var(--color-paper)] has-data-checked:text-cobalt has-data-checked:[--pixel-fill:var(--color-paper)] has-data-checked:[--pixel-line:var(--color-paper)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-paper";
 
 type ChoiceFieldProps = {
   name: string;
@@ -106,7 +106,7 @@ export function ChipsField({
         className="contents"
       >
         <Fieldset.Legend className={labelClasses}>
-          <span className="mr-3 text-cream">{index}</span>
+          <span className="mr-3 text-paper">{index}</span>
           {label}
         </Fieldset.Legend>
         <div className="md:col-span-8">
@@ -142,7 +142,7 @@ export function RadioChipsField({
         className="contents"
       >
         <Fieldset.Legend className={labelClasses}>
-          <span className="mr-3 text-cream">{index}</span>
+          <span className="mr-3 text-paper">{index}</span>
           {label}
         </Fieldset.Legend>
         <div className="md:col-span-8">

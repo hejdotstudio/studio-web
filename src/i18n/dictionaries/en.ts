@@ -16,7 +16,9 @@ export const en = {
     title: "Hej Studio — Software studio",
     description:
       "Hej Studio is a small software studio. We design and build products for ambitious teams, and ship a few of our own.",
-    motto: "Great web design starts with hej!",
+    // "#" is the word that types itself in the hero; the first word stands in elsewhere.
+    motto: "We build # people keep open.",
+    mottoWords: ["products", "websites", "apps", "AI tools"],
   },
 
   ui: {
@@ -64,10 +66,11 @@ export const en = {
   },
 
   home: {
+    eyebrow: "Software studio · Web, mobile & AI",
     lead: "Hej Studio is a small, senior team designing and building web, mobile and AI products for ambitious companies — and a few of our own.",
     featured: "Featured",
     statement:
-      "We build software people keep open. A small, senior team that takes products from first sketch to running in production\u00a0— for ambitious companies, and for ourselves.",
+      "One team, start to finish. A small, senior team that takes products from first sketch to running in production\u00a0— for ambitious companies, and for ourselves.",
     clients: "Trusted by",
     work: { label: "Selected work", title: "Recent projects." },
     services: { label: "Services", title: "Four things we do well." },
@@ -88,6 +91,7 @@ export const en = {
   },
 
   footer: {
+    madeWith: "Built with pixels and pizza",
     general: "General",
     newProjects: "New projects",
     studio: "Studio",

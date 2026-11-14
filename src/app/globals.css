@@ -2,10 +2,10 @@
 
 /* Tokens mirror DESIGN.md — use names, never raw values. */
 @theme {
-  --color-cream: #fff4e6;
-  --color-surface: #fbeedd;
-  --color-surface-strong: #f6e8d5;
-  --color-line: #e6d7c4;
+  --color-paper: #f4f5f7;
+  --color-surface: #e9ebf0;
+  --color-surface-strong: #dfe2e9;
+  --color-line: #d6dae3;
   --color-ink: #0d1430;
   --color-ink-muted: #565b70;
   --color-cobalt: #2a47e8;
@@ -19,8 +19,9 @@
   --font-sans:
     var(--font-geist-sans), var(--font-noto-kr), ui-sans-serif, system-ui,
     sans-serif;
-  --font-mono:
-    var(--font-geist-mono), var(--font-noto-kr), ui-monospace, monospace;
+  /* Personality: our own pixel face for labels, numbers and chips. */
+  --font-pixel:
+    var(--font-hej-pixel), var(--font-noto-kr), ui-monospace, monospace;
 
   --text-display: clamp(3rem, 7.5vw, 7rem);
   --text-display--line-height: 0.95;
@@ -36,9 +37,11 @@
   --text-h3--letter-spacing: -0.015em;
   --text-lead: 1.25rem;
   --text-lead--line-height: 1.5;
-  --text-label: 0.75rem;
+  /* Hej Pixel draws one pixel per 0.1em: at 15px each is 1.5px (3 device pixels on retina),
+     and 0.1em of tracking puts exactly one more pixel between letters. */
+  --text-label: 0.9375rem;
   --text-label--line-height: 1.4;
-  --text-label--letter-spacing: 0.06em;
+  --text-label--letter-spacing: 0.1em;
 
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -46,6 +49,15 @@
   --shadow-pop: 0 12px 32px -12px rgb(13 20 48 / 0.18);
 
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* The header's height (its top gap plus the floating bar), for pages whose first section
+   runs up behind it (the full-bleed cobalt Contact page). Keep in step with header.tsx. */
+:root {
+  --header-h: 68px;
+  @media (width >= 48rem) {
+    --header-h: 80px;
+  }
 }
 
 /* Scroll reveal: CSS-only, progressive enhancement, off for reduced motion. */
@@ -108,56 +120,6 @@
   opacity: 1;
 }
 
-/* "hej!" chat bubble: springs in from its tail, types, then shows the word. */
-@keyframes bubble-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.3) translateY(0.15em);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes typing-dot {
-  0%,
-  60%,
-  100% {
-    transform: none;
-    opacity: 0.5;
-  }
-  30% {
-    transform: translateY(-0.06em);
-    opacity: 1;
-  }
-}
-
-@keyframes typing-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-/* Typing dots are hidden unless the entrance animation runs (reduced motion: text only). */
-.hej-typing {
-  opacity: 0;
-}
-
-@keyframes text-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.12em);
-  }
-}
-
 @keyframes grow-y {
   from {
     transform: scaleY(0.15);
@@ -166,10 +128,10 @@
 
 @keyframes clip-reveal {
   from {
-    clip-path: inset(10% 8% 10% 8% round 12px);
+    clip-path: inset(10% 8% 10% 8%);
   }
   to {
-    clip-path: inset(0 0 0 0 round 6px);
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -182,12 +144,6 @@
 @keyframes progress {
   from {
     transform: scaleX(0);
-  }
-}
-
-@keyframes header-settle {
-  to {
-    border-color: var(--color-line);
   }
 }
 
@@ -224,20 +180,8 @@
   .nudge {
     animation: nudge 2.4s ease-in-out infinite;
   }
-  .hej-bubble-load {
-    animation: bubble-pop 650ms cubic-bezier(0.3, 1.4, 0.5, 1) 550ms both;
-  }
-  .hej-bubble-load .hej-dot {
-    animation: typing-dot 900ms ease-in-out infinite;
-  }
-  .hej-bubble-load .hej-typing {
-    animation: typing-out 200ms ease-out 1650ms both;
-  }
-  .hej-bubble-load .hej-text {
-    animation: text-in 400ms var(--ease-out-soft) 1700ms both;
-  }
-  /* The cursor label: springs out of its tail on the same curve as the "hej!" bubble, and
-     shrinks back into it faster and without the overshoot. */
+  /* The cursor label: springs out of its tail with a little overshoot, and shrinks back
+     into it faster and without it. */
   .cursor-bubble {
     opacity: 0;
     scale: 0.3;
@@ -256,11 +200,40 @@
       scale 550ms cubic-bezier(0.3, 1.4, 0.5, 1),
       translate 550ms cubic-bezier(0.3, 1.4, 0.5, 1);
   }
-  .hej-bubble {
-    transition: rotate 300ms var(--ease-out-soft);
+}
+
+/* TypedWord (typed-word.tsx): at headline size one-pixel strokes look light next to bold
+   Geist, so the pixels get a touch of extra weight. The cursor blinks in hard steps, like a
+   terminal. */
+.typed-word {
+  -webkit-text-stroke: 0.035em currentColor;
+}
+@keyframes typed-cursor {
+  50% {
+    opacity: 0;
   }
-  .hej-bubble:hover {
-    rotate: -3deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .typed-cursor {
+    animation: typed-cursor 1s steps(1, end) infinite;
+  }
+}
+
+/* PixelField (pixel-field.tsx): a few pixels switch off for a moment, in hard steps like a
+   screen, keeping their own shade the rest of the time. */
+@keyframes pixel-twinkle {
+  80% {
+    scale: 0;
+  }
+  86% {
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pixel-twinkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pixel-twinkle 4.8s steps(1, end) infinite;
   }
 }
 
@@ -290,12 +263,6 @@
 
 /* Scroll-driven touches: progressive enhancement where supported. */
 @supports (animation-timeline: view()) {
-  .header-settle {
-    animation: header-settle linear both;
-    animation-timeline: scroll();
-    animation-range: 0 96px;
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     .clip-reveal {
       animation: clip-reveal linear both;
@@ -334,11 +301,6 @@
       animation-timeline: view();
       animation-range: entry 30% cover 50%;
     }
-    .hej-bubble-view {
-      animation: bubble-pop linear both;
-      animation-timeline: view();
-      animation-range: entry 70% cover 35%;
-    }
     .rise-in-view {
       animation: reveal linear both;
       animation-timeline: view();
@@ -350,9 +312,7 @@
 /* Page transitions (page-transition.tsx): hold page intros while the curtain covers
    the page, so the new headline rises as the curtain lifts. */
 html[data-transitioning] .intro,
-html[data-transitioning] .word-inner,
-html[data-transitioning] .hej-bubble-load,
-html[data-transitioning] .hej-bubble-load * {
+html[data-transitioning] .word-inner {
   animation-play-state: paused;
 }
 
@@ -362,8 +322,7 @@ html[data-transitioning] .hej-bubble-load * {
   .grow-y,
   .clip-reveal,
   .fill-word,
-  .step-line,
-  .hej-bubble-view {
+  .step-line {
     animation: none !important;
   }
 }
@@ -379,11 +338,215 @@ html[data-transitioning] .hej-bubble-load * {
 }
 
 @utility label {
-  font-family: var(--font-mono);
+  font-family: var(--font-pixel);
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
   letter-spacing: var(--text-label--letter-spacing);
   text-transform: uppercase;
+}
+
+/* Pixel-built shapes. Every box, button and chip is drawn as pixel art: a pixel-art rounded
+   corner (the first row misses three pixels, the next two miss one), with `--px` as the size
+   of one pixel. Built with calc(), so they fit any element size.
+
+   pixel-corners(-md/-lg): clips the element itself. For filled shapes and anything whose
+     content must be cut to the shape (cards, images, filled buttons). 2px, 4px, 6px pixels.
+   pixel-frame: a pixel outline one pixel thick, plus an optional fill, drawn by
+     pseudo-elements behind the content, so the element can also carry a pixel shadow.
+     Colours: --pixel-line (default currentColor) and --pixel-fill (default none); pixel
+     size: --pixel-size (default 2px). The colours and size inherit, so a frame inside another
+     frame must set all three of its own. Use it for anything focusable: a clip-path would cut
+     off the focus ring.
+   pixel-shadow: a hard, offset pixel shadow that follows the shape (popups).
+   pixel-corners-tail: the cursor bubble, with a square top-left corner as its tail. */
+@utility pixel-corners {
+  --px: 2px;
+  clip-path: polygon(
+    0px calc(var(--px) * 3),
+    var(--px) calc(var(--px) * 3),
+    var(--px) var(--px),
+    calc(var(--px) * 3) var(--px),
+    calc(var(--px) * 3) 0px,
+    calc(100% - calc(var(--px) * 3)) 0px,
+    calc(100% - calc(var(--px) * 3)) var(--px),
+    calc(100% - var(--px)) var(--px),
+    calc(100% - var(--px)) calc(var(--px) * 3),
+    100% calc(var(--px) * 3),
+    100% calc(100% - calc(var(--px) * 3)),
+    calc(100% - var(--px)) calc(100% - calc(var(--px) * 3)),
+    calc(100% - var(--px)) calc(100% - var(--px)),
+    calc(100% - calc(var(--px) * 3)) calc(100% - var(--px)),
+    calc(100% - calc(var(--px) * 3)) 100%,
+    calc(var(--px) * 3) 100%,
+    calc(var(--px) * 3) calc(100% - var(--px)),
+    var(--px) calc(100% - var(--px)),
+    var(--px) calc(100% - calc(var(--px) * 3)),
+    0px calc(100% - calc(var(--px) * 3))
+  );
+}
+@utility pixel-corners-md {
+  --px: 4px;
+  clip-path: polygon(
+    0px calc(var(--px) * 3),
+    var(--px) calc(var(--px) * 3),
+    var(--px) var(--px),
+    calc(var(--px) * 3) var(--px),
+    calc(var(--px) * 3) 0px,
+    calc(100% - calc(var(--px) * 3)) 0px,
+    calc(100% - calc(var(--px) * 3)) var(--px),
+    calc(100% - var(--px)) var(--px),
+    calc(100% - var(--px)) calc(var(--px) * 3),
+    100% calc(var(--px) * 3),
+    100% calc(100% - calc(var(--px) * 3)),
+    calc(100% - var(--px)) calc(100% - calc(var(--px) * 3)),
+    calc(100% - var(--px)) calc(100% - var(--px)),
+    calc(100% - calc(var(--px) * 3)) calc(100% - var(--px)),
+    calc(100% - calc(var(--px) * 3)) 100%,
+    calc(var(--px) * 3) 100%,
+    calc(var(--px) * 3) calc(100% - var(--px)),
+    var(--px) calc(100% - var(--px)),
+    var(--px) calc(100% - calc(var(--px) * 3)),
+    0px calc(100% - calc(var(--px) * 3))
+  );
+}
+@utility pixel-corners-lg {
+  --px: 6px;
+  clip-path: polygon(
+    0px calc(var(--px) * 3),
+    var(--px) calc(var(--px) * 3),
+    var(--px) var(--px),
+    calc(var(--px) * 3) var(--px),
+    calc(var(--px) * 3) 0px,
+    calc(100% - calc(var(--px) * 3)) 0px,
+    calc(100% - calc(var(--px) * 3)) var(--px),
+    calc(100% - var(--px)) var(--px),
+    calc(100% - var(--px)) calc(var(--px) * 3),
+    100% calc(var(--px) * 3),
+    100% calc(100% - calc(var(--px) * 3)),
+    calc(100% - var(--px)) calc(100% - calc(var(--px) * 3)),
+    calc(100% - var(--px)) calc(100% - var(--px)),
+    calc(100% - calc(var(--px) * 3)) calc(100% - var(--px)),
+    calc(100% - calc(var(--px) * 3)) 100%,
+    calc(var(--px) * 3) 100%,
+    calc(var(--px) * 3) calc(100% - var(--px)),
+    var(--px) calc(100% - var(--px)),
+    var(--px) calc(100% - calc(var(--px) * 3)),
+    0px calc(100% - calc(var(--px) * 3))
+  );
+}
+@utility pixel-corners-tail {
+  --px: 2px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - calc(var(--px) * 3)) 0px,
+    calc(100% - calc(var(--px) * 3)) var(--px),
+    calc(100% - var(--px)) var(--px),
+    calc(100% - var(--px)) calc(var(--px) * 3),
+    100% calc(var(--px) * 3),
+    100% calc(100% - calc(var(--px) * 3)),
+    calc(100% - var(--px)) calc(100% - calc(var(--px) * 3)),
+    calc(100% - var(--px)) calc(100% - var(--px)),
+    calc(100% - calc(var(--px) * 3)) calc(100% - var(--px)),
+    calc(100% - calc(var(--px) * 3)) 100%,
+    calc(var(--px) * 3) 100%,
+    calc(var(--px) * 3) calc(100% - var(--px)),
+    var(--px) calc(100% - var(--px)),
+    var(--px) calc(100% - calc(var(--px) * 3)),
+    0px calc(100% - calc(var(--px) * 3))
+  );
+}
+@utility pixel-frame {
+  --px: var(--pixel-size, 2px);
+  position: relative;
+  isolation: isolate;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  &::before {
+    background-color: var(--pixel-fill, transparent);
+    clip-path: polygon(
+      0px calc(var(--px) * 3),
+      var(--px) calc(var(--px) * 3),
+      var(--px) var(--px),
+      calc(var(--px) * 3) var(--px),
+      calc(var(--px) * 3) 0px,
+      calc(100% - calc(var(--px) * 3)) 0px,
+      calc(100% - calc(var(--px) * 3)) var(--px),
+      calc(100% - var(--px)) var(--px),
+      calc(100% - var(--px)) calc(var(--px) * 3),
+      100% calc(var(--px) * 3),
+      100% calc(100% - calc(var(--px) * 3)),
+      calc(100% - var(--px)) calc(100% - calc(var(--px) * 3)),
+      calc(100% - var(--px)) calc(100% - var(--px)),
+      calc(100% - calc(var(--px) * 3)) calc(100% - var(--px)),
+      calc(100% - calc(var(--px) * 3)) 100%,
+      calc(var(--px) * 3) 100%,
+      calc(var(--px) * 3) calc(100% - var(--px)),
+      var(--px) calc(100% - var(--px)),
+      var(--px) calc(100% - calc(var(--px) * 3)),
+      0px calc(100% - calc(var(--px) * 3))
+    );
+    transition: background-color 150ms var(--ease-out-soft);
+  }
+  /* The outline: the outer shape minus the shape one pixel in. Each contour closes on its
+     own first point, so the bridge between them is a single line with no area. */
+  &::after {
+    background-color: var(--pixel-line, currentColor);
+    clip-path: polygon(
+      evenodd,
+      0px calc(var(--px) * 3),
+      var(--px) calc(var(--px) * 3),
+      var(--px) var(--px),
+      calc(var(--px) * 3) var(--px),
+      calc(var(--px) * 3) 0px,
+      calc(100% - calc(var(--px) * 3)) 0px,
+      calc(100% - calc(var(--px) * 3)) var(--px),
+      calc(100% - var(--px)) var(--px),
+      calc(100% - var(--px)) calc(var(--px) * 3),
+      100% calc(var(--px) * 3),
+      100% calc(100% - calc(var(--px) * 3)),
+      calc(100% - var(--px)) calc(100% - calc(var(--px) * 3)),
+      calc(100% - var(--px)) calc(100% - var(--px)),
+      calc(100% - calc(var(--px) * 3)) calc(100% - var(--px)),
+      calc(100% - calc(var(--px) * 3)) 100%,
+      calc(var(--px) * 3) 100%,
+      calc(var(--px) * 3) calc(100% - var(--px)),
+      var(--px) calc(100% - var(--px)),
+      var(--px) calc(100% - calc(var(--px) * 3)),
+      0px calc(100% - calc(var(--px) * 3)),
+      0px calc(var(--px) * 3),
+      var(--px) calc(var(--px) * 4),
+      calc(var(--px) * 2) calc(var(--px) * 4),
+      calc(var(--px) * 2) calc(var(--px) * 2),
+      calc(var(--px) * 4) calc(var(--px) * 2),
+      calc(var(--px) * 4) var(--px),
+      calc(100% - calc(var(--px) * 4)) var(--px),
+      calc(100% - calc(var(--px) * 4)) calc(var(--px) * 2),
+      calc(100% - calc(var(--px) * 2)) calc(var(--px) * 2),
+      calc(100% - calc(var(--px) * 2)) calc(var(--px) * 4),
+      calc(100% - var(--px)) calc(var(--px) * 4),
+      calc(100% - var(--px)) calc(100% - calc(var(--px) * 4)),
+      calc(100% - calc(var(--px) * 2)) calc(100% - calc(var(--px) * 4)),
+      calc(100% - calc(var(--px) * 2)) calc(100% - calc(var(--px) * 2)),
+      calc(100% - calc(var(--px) * 4)) calc(100% - calc(var(--px) * 2)),
+      calc(100% - calc(var(--px) * 4)) calc(100% - var(--px)),
+      calc(var(--px) * 4) calc(100% - var(--px)),
+      calc(var(--px) * 4) calc(100% - calc(var(--px) * 2)),
+      calc(var(--px) * 2) calc(100% - calc(var(--px) * 2)),
+      calc(var(--px) * 2) calc(100% - calc(var(--px) * 4)),
+      var(--px) calc(100% - calc(var(--px) * 4)),
+      var(--px) calc(var(--px) * 4)
+    );
+    transition: background-color 150ms var(--ease-out-soft);
+  }
+}
+@utility pixel-shadow {
+  filter: drop-shadow(4px 4px 0 rgb(13 20 48 / 0.12));
 }
 
 @layer base {
@@ -393,14 +556,14 @@ html[data-transitioning] .hej-bubble-load * {
   }
 
   body {
-    background: var(--color-cream);
+    background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
   }
 
   ::selection {
     background: var(--color-cobalt);
-    color: var(--color-cream);
+    color: var(--color-paper);
   }
 
   :focus-visible {
@@ -409,7 +572,7 @@ html[data-transitioning] .hej-bubble-load * {
   }
 
   .on-cobalt :focus-visible {
-    outline-color: var(--color-cream);
+    outline-color: var(--color-paper);
   }
 
   h1,
@@ -439,34 +602,9 @@ html[data-transitioning] .hej-bubble-load * {
 :lang(ko) :is(h1, h2, h3, .text-display, .text-h1, .text-h2) {
   letter-spacing: -0.01em;
 }
-/* Japanese: Noto Sans JP before the Korean face, so kanji use Japanese glyph shapes.
-   Headings break between phrases (auto-phrase, where supported) rather than mid-word. */
-:lang(ja) {
-  --font-sans:
-    var(--font-geist-sans), var(--font-noto-jp), ui-sans-serif, system-ui,
-    sans-serif;
-  --font-mono:
-    var(--font-geist-mono), var(--font-noto-jp), ui-monospace, monospace;
-  line-break: strict;
-}
-:lang(ja) :is(h1, h2, h3, .text-display, .text-h1, .text-h2) {
-  word-break: auto-phrase;
-  letter-spacing: 0;
-}
-/* The statement is split into phrases (splitWords); keep each one whole, in every browser.
-   Inline blocks, like the hero's words: lines can always break between them. */
-:lang(ja) .statement .fill-word {
-  display: inline-block;
-}
-/* The hero animates phrase by phrase and a phrase can't wrap inside itself, so the display
-   size is capped to fit the longest one ("ウェブデザインの", 8 characters) on a phone. */
-:lang(ja) .text-display {
-  font-size: min(var(--text-display), 10.5vw);
-}
-
-/* Monospace spaces leave wide gaps between CJK words, so labels use the sans face. */
-:lang(ko) .label,
-:lang(ja) .label {
+/* Neither the pixel nor the monospace face has Hangul, and monospace spaces leave wide
+   gaps between Korean words, so labels use the sans face. */
+:lang(ko) .label {
   font-family: var(--font-sans);
   letter-spacing: 0.02em;
 }

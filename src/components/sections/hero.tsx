@@ -1,50 +1,66 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/button";
-import { HejWord } from "@/components/ui/hej-word";
 import { ArrowRight } from "@/components/ui/icons";
+import { PixelField } from "@/components/ui/pixel-field";
 import { Placeholder } from "@/components/ui/placeholder";
+import { tagClasses } from "@/components/ui/tag";
+import { TypedWord } from "@/components/ui/typed-word";
 import { getProjects } from "@/content/projects";
-import { splitWords, wordGap } from "@/i18n/format";
+import { fill, splitWords } from "@/i18n/format";
 import { getI18n } from "@/i18n/server";
 
 const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export async function Hero() {
-  const { dict, href, locale } = await getI18n();
-  // The motto always ends with " hej!", which becomes the chat bubble.
-  const cut = dict.meta.motto.lastIndexOf(" ");
-  const words = splitWords(dict.meta.motto.slice(0, cut), locale);
-  const bubble = dict.meta.motto.slice(cut + 1);
-  const gap = wordGap(locale);
+  const { dict, href } = await getI18n();
+  // "We build # people keep open.": "#" is the word that types itself.
+  const [before, after] = dict.meta.motto.split("#");
+  const lead = splitWords(before.trim());
+  // Punctuation right after the word ("Wir bauen #, die …") stays attached to it.
+  const glued = after.match(/^\S*/)?.[0] ?? "";
+  const tail = splitWords(after.slice(glued.length).trim());
+  const words = dict.meta.mottoWords;
 
   return (
-    <section className="container-page pt-16 md:pt-28">
-      <h1 className="max-w-[15ch] text-display">
-        {words.map((word, i) => (
-          <span key={i}>
-            <span className="word">
-              <span className="word-inner" style={stagger(i)}>
-                {word}
-              </span>
-            </span>
-            {gap}
+    <section className="container-page relative pt-12 md:pt-20">
+      {/* Pixels own the empty top right of the first screen, thinning out towards the text. */}
+      <PixelField className="absolute top-12 right-5 bottom-0 hidden w-[22%] md:top-20 md:right-10 lg:block" />
+
+      {/* What we are, before the motto. */}
+      <p
+        className={`intro relative ${tagClasses} pixel-corners bg-surface text-ink`}
+        style={stagger(0)}
+      >
+        <span aria-hidden className="size-1.5 bg-cobalt" />
+        {dict.home.eyebrow}
+      </p>
+
+      <h1 className="relative mt-8 max-w-[15ch] text-display md:mt-10">
+        {/* One stable sentence for screen readers and search; the typing word is visual. */}
+        <span className="sr-only">{fill(dict.meta.motto, words[0])}</span>
+        <span aria-hidden>
+          <RisingWords words={lead} from={0} />
+          <span className="intro" style={stagger(lead.length)}>
+            <TypedWord words={words} suffix={glued} />
           </span>
-        ))}{" "}
-        {/* "hej!" is a chat bubble with its own entrance; it sits outside the
-            clipping word mask so the bubble and its tail are never cut off. */}
-        <HejWord draw="load">{bubble}</HejWord>
+          {/* A line break after the word: the space kept for its longest version then always
+              falls at the end of a line, never as a gap mid-sentence. */}
+          <br />
+          <RisingWords words={tail} from={lead.length + 1} />
+        </span>
       </h1>
 
-      <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-12 md:gap-x-10">
+      {/* The promise and the action read together: buttons right under the lead. */}
+      <div className="relative mt-12 md:mt-16">
         <p
-          className="intro max-w-[44ch] text-lead text-ink-muted md:col-span-6"
+          className="intro max-w-[44ch] text-lead text-ink-muted"
           style={stagger(6)}
         >
           {dict.home.lead}
         </p>
         <div
-          className="intro flex flex-wrap items-start gap-3 md:col-span-6 md:justify-end"
+          className="intro mt-8 flex flex-wrap items-start gap-3"
           style={stagger(7)}
         >
           <ButtonLink href={href("/contact")} arrow>
@@ -57,6 +73,19 @@ export async function Hero() {
       </div>
     </section>
   );
+}
+
+/** Words that rise into place one after another, starting at stagger step `from`. */
+function RisingWords({ words, from }: { words: string[]; from: number }) {
+  return words.map((word, i) => (
+    <span key={i}>
+      <span className="word">
+        <span className="word-inner" style={stagger(from + i)}>
+          {word}
+        </span>
+      </span>{" "}
+    </span>
+  ));
 }
 
 /** The latest project, revealed by a widening clip-path as it scrolls into view. */

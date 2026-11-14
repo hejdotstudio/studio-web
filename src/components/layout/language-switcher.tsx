@@ -49,7 +49,7 @@ export function LanguageMenu() {
         aria-label={`${ui.language}: ${localeNames[locale]}`}
         className="group label -mx-2 inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-sm px-2 text-ink-muted transition-colors hover:text-ink data-popup-open:text-ink"
       >
-        <Globe aria-hidden className="size-4" />
+        <Globe aria-hidden className="size-[18px]" />
         {locale}
         <CaretDown
           aria-hidden
@@ -62,7 +62,7 @@ export function LanguageMenu() {
           align="end"
           className="z-50 outline-none"
         >
-          <Menu.Popup className="min-w-40 origin-(--transform-origin) rounded-md border border-line bg-cream p-1 text-ink shadow-pop outline-none transition-[scale,opacity] duration-150 ease-out-soft data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none">
+          <Menu.Popup className="min-w-40 origin-(--transform-origin) pixel-frame pixel-shadow p-1 text-ink outline-none [--pixel-fill:var(--color-paper)] [--pixel-line:var(--color-line)] transition-[scale,opacity] duration-150 ease-out-soft data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none">
             {alternates.map((item) => (
               <Menu.LinkItem
                 key={item.locale}
@@ -76,11 +76,11 @@ export function LanguageMenu() {
                     onClick={() => rememberChoice(item.locale)}
                   />
                 }
-                className="flex cursor-pointer items-center justify-between gap-6 rounded-sm px-3 py-2 text-[0.9375rem] outline-none select-none data-highlighted:bg-surface"
+                className="flex cursor-pointer items-center justify-between gap-6 pixel-corners px-3 py-2 text-[0.9375rem] outline-none select-none data-highlighted:bg-surface"
               >
                 {localeNames[item.locale]}
                 {item.locale === locale && (
-                  <Check aria-hidden className="size-4 text-cobalt" />
+                  <Check aria-hidden className="size-3.5 text-cobalt" />
                 )}
               </Menu.LinkItem>
             ))}
@@ -93,10 +93,10 @@ export function LanguageMenu() {
 
 /** Inline language links, for the footer and the mobile menu. */
 export function LanguageLinks({
-  tone = "cream",
+  tone = "paper",
   className,
 }: {
-  tone?: "cream" | "cobalt";
+  tone?: "paper" | "cobalt";
   className?: string;
 }) {
   const { locale, ui } = useI18n();
@@ -104,7 +104,7 @@ export function LanguageLinks({
 
   return (
     <nav aria-label={ui.language} className={className}>
-      <ul className="flex items-center gap-4">
+      <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
         {alternates.map((item) => {
           const current = item.locale === locale;
           return (
@@ -118,9 +118,9 @@ export function LanguageLinks({
                 className={cn(
                   "transition-colors",
                   tone === "cobalt"
-                    ? "text-cobalt-muted hover:text-cream"
+                    ? "text-cobalt-muted hover:text-paper"
                     : "text-ink-muted hover:text-ink",
-                  current && (tone === "cobalt" ? "text-cream" : "text-ink"),
+                  current && (tone === "cobalt" ? "text-paper" : "text-ink"),
                   current && "underline decoration-1 underline-offset-4",
                 )}
               >

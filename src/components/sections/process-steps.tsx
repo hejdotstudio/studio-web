@@ -36,7 +36,7 @@ export function ProcessSteps({ label, title, steps }: ProcessStepsProps) {
             </div>
 
             <div className="flex items-baseline justify-between gap-4">
-              <span className="text-h2 text-cobalt tabular-nums">
+              <span className="font-pixel text-h2 text-cobalt tabular-nums">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="label text-ink-muted">{step.duration}</span>

@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
-import {
-  Geist,
-  Geist_Mono,
-  Noto_Sans_JP,
-  Noto_Sans_KR,
-} from "next/font/google";
+import { Geist, Noto_Sans_KR } from "next/font/google";
+import localFont from "next/font/local";
 import { CookieNotice } from "@/components/layout/cookie-notice";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -26,22 +22,20 @@ const geistSans = Geist({
   subsets: ["latin", "latin-ext"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin", "latin-ext"],
+// Two typefaces: Geist for text, and Hej Pixel, our own pixel face, for labels, numbers,
+// chips and the margin notes.
+const hejPixel = localFont({
+  // Our own pixel typeface, built from pixel grids: scripts/pixel-font (pnpm font:build).
+  src: "../fonts/hej-pixel.otf",
+  variable: "--font-hej-pixel",
+  // Next can't size a fallback for a custom face; it falls back to the system monospace.
+  adjustFontFallback: false,
 });
 
-// Geist has no Hangul, kana or kanji. Those fall back to Noto Sans KR / JP, which are
-// self-hosted and split by unicode range, so browsers only download the slices a page uses.
-// Japanese pages put Noto Sans JP first (globals.css) so kanji get Japanese glyph shapes.
+// Geist has no Hangul. It falls back to Noto Sans KR, which is self-hosted and split by
+// unicode range, so browsers only download the slices a page uses.
 const notoSansKr = Noto_Sans_KR({
   variable: "--font-noto-kr",
-  weight: ["400", "500"],
-  preload: false,
-});
-
-const notoSansJp = Noto_Sans_JP({
-  variable: "--font-noto-jp",
   weight: ["400", "500"],
   preload: false,
 });
@@ -86,12 +80,12 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${geistMono.variable} ${notoSansKr.variable} ${notoSansJp.variable} antialiased`}
+      className={`${geistSans.variable} ${hejPixel.variable} ${notoSansKr.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only z-50 rounded-md bg-cobalt px-4 py-2 text-cream focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+          className="sr-only z-50 rounded-md bg-cobalt px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
         >
           {dict.ui.skipToContent}
         </a>

@@ -58,23 +58,26 @@ export function MobileNav({
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
-      <Dialog.Trigger className="-mr-2 inline-flex h-10 cursor-pointer items-center gap-2 rounded-md px-2 text-[0.9375rem] md:hidden">
+      <Dialog.Trigger className="label inline-flex h-10 cursor-pointer items-center gap-2 px-2 lg:hidden">
         {ui.menu}
-        <Menu aria-hidden className="size-5" />
+        <Menu aria-hidden className="size-[21px]" />
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Popup
           ref={popupRef}
           data-lenis-prevent
-          className="on-cobalt fixed inset-0 z-50 flex flex-col bg-cobalt text-cream transition-opacity duration-300 ease-out-soft data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none"
+          className="on-cobalt fixed inset-0 z-50 flex flex-col bg-cobalt text-paper transition-opacity duration-300 ease-out-soft data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none"
         >
-          <div className="container-page flex h-16 items-center justify-between">
-            <Dialog.Title className="sr-only">{ui.menu}</Dialog.Title>
-            <Logo tone="cream" href={home.href} label={logoLabel} />
-            <Dialog.Close className="-mr-2 inline-flex h-10 cursor-pointer items-center gap-2 rounded-md px-2 text-[0.9375rem]">
-              {ui.close}
-              <Close aria-hidden className="size-5" />
-            </Dialog.Close>
+          {/* Lines up with the header's floating bar, so logo and button stay put. */}
+          <div className="container-page pt-3 md:pt-4">
+            <div className="flex h-14 items-center justify-between pr-2 pl-4 md:h-16 md:pr-3 md:pl-5">
+              <Dialog.Title className="sr-only">{ui.menu}</Dialog.Title>
+              <Logo tone="paper" href={home.href} label={logoLabel} />
+              <Dialog.Close className="label inline-flex h-10 cursor-pointer items-center gap-2 px-2">
+                {ui.close}
+                <Close aria-hidden className="size-[21px]" />
+              </Dialog.Close>
+            </div>
           </div>
           <nav
             aria-label={ui.mainNav}

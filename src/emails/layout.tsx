@@ -18,16 +18,16 @@ import type { Locale } from "@/i18n/config";
 // Brand tokens from src/app/globals.css (see DESIGN.md). Email clients can't read CSS variables,
 // so the values are repeated here. Keep the two in step.
 const colors = {
-  cream: "#fff4e6",
-  surface: "#fbeedd",
+  paper: "#f4f5f7",
+  surface: "#e9ebf0",
   ink: "#0d1430",
   "ink-muted": "#565b70",
   cobalt: "#2a47e8",
   "cobalt-muted": "#d6dcfc",
 };
 
-// Geist shows where it's installed; everyone else gets their system sans. Japanese lists its
-// fonts before Korean ones so kanji use Japanese glyph shapes, as on the site.
+// Geist shows where it's installed; everyone else gets their system sans, with Korean fonts
+// for Hangul.
 const latin = [
   "Geist",
   "-apple-system",
@@ -36,36 +36,26 @@ const latin = [
   "Helvetica Neue",
   "Arial",
 ];
-const japanese = [
-  "Hiragino Sans",
-  "Hiragino Kaku Gothic ProN",
-  "Yu Gothic",
-  "Meiryo",
-];
 const korean = ["Apple SD Gothic Neo", "Malgun Gothic"];
 
-function config(locale: Locale) {
-  const cjk =
-    locale === "ja" ? [...japanese, ...korean] : [...korean, ...japanese];
-  return {
-    presets: [pixelBasedPreset],
-    theme: {
-      extend: {
-        colors,
-        fontFamily: {
-          sans: [...latin, ...cjk, "sans-serif"],
-          mono: [
-            "Geist Mono",
-            "SFMono-Regular",
-            "Menlo",
-            "Consolas",
-            "monospace",
-          ],
-        },
+const config = {
+  presets: [pixelBasedPreset],
+  theme: {
+    extend: {
+      colors,
+      fontFamily: {
+        sans: [...latin, ...korean, "sans-serif"],
+        mono: [
+          "Geist Mono",
+          "SFMono-Regular",
+          "Menlo",
+          "Consolas",
+          "monospace",
+        ],
       },
     },
-  };
-}
+  },
+};
 
 /** Labels are mono and uppercase, like `.label` on the site. CJK labels use the sans face. */
 export function Label({
@@ -75,7 +65,7 @@ export function Label({
   locale: Locale;
   children: ReactNode;
 }) {
-  const cjk = locale === "ko" || locale === "ja";
+  const cjk = locale === "ko";
   return (
     <Text
       className={
@@ -118,17 +108,17 @@ export function Card({ children }: { children: ReactNode }) {
   );
 }
 
-/** The closing card in cobalt with cream text, like the call to action at the end of each page. */
+/** The closing card in cobalt with paper text, like the call to action at the end of each page. */
 export function CobaltCard({ children }: { children: ReactNode }) {
   return (
-    <Section className="mt-[40px] rounded-[16px] bg-cobalt px-[28px] py-[32px] text-cream">
+    <Section className="mt-[40px] rounded-[16px] bg-cobalt px-[28px] py-[32px] text-paper">
       {children}
     </Section>
   );
 }
 
 /**
- * The frame shared by every email: cream page, the hej.studio wordmark, content, then small
+ * The frame shared by every email: paper page, the hej.studio wordmark, content, then small
  * print. Like the site, sections are separated by space rather than dividers.
  */
 export function EmailLayout({
@@ -144,12 +134,12 @@ export function EmailLayout({
 }) {
   return (
     <Html lang={locale}>
-      <Tailwind config={config(locale)}>
+      <Tailwind config={config}>
         <Head>
           <meta name="color-scheme" content="light" />
           <meta name="supported-color-schemes" content="light" />
         </Head>
-        <Body className="m-0 bg-cream px-[12px] py-[40px] font-sans text-ink">
+        <Body className="m-0 bg-paper px-[12px] py-[40px] font-sans text-ink">
           <Preview>{preview}</Preview>
           <Container className="mx-auto max-w-[560px]">
             <Link href={site.url} className="inline-block">

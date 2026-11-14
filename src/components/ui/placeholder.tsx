@@ -48,7 +48,7 @@ export function Placeholder({
     return (
       <div
         className={cn(
-          "relative overflow-hidden rounded-md bg-surface",
+          "relative overflow-hidden pixel-corners-md bg-surface",
           ratios[ratio],
           className,
         )}
@@ -67,7 +67,7 @@ export function Placeholder({
   const tones = {
     surface: {
       box: "bg-surface text-ink-muted",
-      panel: "border-line bg-cream",
+      panel: "border-line bg-paper",
       fill: "bg-line",
     },
     cobalt: {
@@ -82,7 +82,7 @@ export function Placeholder({
       role="img"
       aria-label={`${caption} (${ui.placeholderImage})`}
       className={cn(
-        "relative overflow-hidden rounded-md",
+        "relative overflow-hidden pixel-corners-md",
         ratios[ratio],
         tones.box,
         className,
@@ -157,7 +157,7 @@ function Art({
           </div>
           <ArrowRight
             aria-hidden
-            className="nudge size-5 shrink-0 opacity-60"
+            className="nudge size-[21px] shrink-0 opacity-60"
           />
           <div
             className={cn(

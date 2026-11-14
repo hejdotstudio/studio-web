@@ -10,7 +10,9 @@ export const ko: Dictionary = {
     title: "Hej Studio — 소프트웨어 스튜디오",
     description:
       "Hej Studio는 작은 소프트웨어 스튜디오예요. 야심 찬 팀을 위해 제품을 디자인하고 개발하며, 직접 만든 제품도 운영하고 있어요.",
-    motto: "훌륭한 웹 디자인의 시작은 hej!",
+    // "#" is the word that types itself in the hero; the first word stands in elsewhere.
+    motto: "사람들이 계속 켜 두는 # 만들어요.",
+    mottoWords: ["제품을", "웹사이트를", "앱을", "AI 도구를"],
   },
 
   ui: {
@@ -58,10 +60,11 @@ export const ko: Dictionary = {
   },
 
   home: {
+    eyebrow: "소프트웨어 스튜디오 · 웹, 모바일, AI",
     lead: "Hej Studio는 경험 많은 사람들로 이루어진 작은 팀이에요. 야심 찬 기업을 위해 웹, 모바일, AI 제품을 디자인하고 개발하며, 우리만의 제품도 만들어요.",
     featured: "주요 프로젝트",
     statement:
-      "우리는 사람들이 계속 켜 두는 소프트웨어를 만들어요. 경험 많은 작은 팀이 첫 스케치부터 실제 운영까지 제품을 완성해요. 야심 찬 기업을 위해, 그리고 우리 자신을 위해.",
+      "처음부터 끝까지, 한 팀이. 경험 많은 작은 팀이 첫 스케치부터 실제 운영까지 제품을 완성해요. 야심 찬 기업을 위해, 그리고 우리 자신을 위해.",
     clients: "함께한 고객사",
     work: { label: "선별한 작업", title: "최근 프로젝트." },
     services: { label: "서비스", title: "우리가 잘하는 네 가지." },
@@ -79,6 +82,7 @@ export const ko: Dictionary = {
   },
 
   footer: {
+    madeWith: "픽셀과 피자로 만들었어요",
     general: "일반 문의",
     newProjects: "새 프로젝트",
     studio: "스튜디오",

@@ -13,8 +13,8 @@ export const useToast = Toast.useToastManager;
  * as a neutral notice.
  */
 const icons = {
-  success: { Icon: Check, className: "bg-cobalt text-cream" },
-  error: { Icon: Warning, className: "bg-error text-cream" },
+  success: { Icon: Check, className: "bg-cobalt text-paper" },
+  error: { Icon: Warning, className: "bg-error text-paper" },
   info: { Icon: Info, className: "bg-surface-strong text-cobalt" },
 };
 
@@ -25,11 +25,11 @@ function ToastIcon({ type }: { type?: string }) {
     <span
       aria-hidden
       className={cn(
-        "flex size-8 shrink-0 items-center justify-center rounded-full",
+        "flex size-8 shrink-0 items-center justify-center pixel-corners",
         className,
       )}
     >
-      <Icon weight="bold" className="size-4" />
+      <Icon weight="bold" className="size-3.5" />
     </span>
   );
 }
@@ -59,7 +59,7 @@ function ToastList() {
     <Toast.Root
       key={toast.id}
       toast={toast}
-      className="absolute right-0 bottom-0 w-full rounded-md border border-line bg-cream text-ink shadow-pop transition-[transform,opacity] duration-300 ease-out-soft select-none data-ending-style:translate-y-4 data-ending-style:opacity-0 data-starting-style:translate-y-4 data-starting-style:opacity-0 motion-reduce:transition-none"
+      className="absolute right-0 bottom-0 w-full pixel-frame pixel-shadow text-ink [--pixel-fill:var(--color-paper)] [--pixel-line:var(--color-line)] transition-[transform,opacity] duration-300 ease-out-soft select-none data-ending-style:translate-y-4 data-ending-style:opacity-0 data-starting-style:translate-y-4 data-starting-style:opacity-0 motion-reduce:transition-none"
     >
       <Toast.Content className="flex items-start gap-3 p-4">
         <ToastIcon type={toast.type} />
@@ -71,7 +71,7 @@ function ToastList() {
           aria-label={ui.dismiss}
           className="-m-1 cursor-pointer rounded-sm p-1 text-ink-muted hover:text-ink"
         >
-          <Close aria-hidden className="size-4" />
+          <Close aria-hidden className="size-3.5" />
         </Toast.Close>
       </Toast.Content>
     </Toast.Root>

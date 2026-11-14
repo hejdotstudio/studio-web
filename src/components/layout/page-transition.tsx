@@ -4,7 +4,6 @@ import { useLenis } from "lenis/react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-const EASE = "cubic-bezier(0.7, 0, 0.25, 1)";
 const COVER_MS = 550;
 const HOLD_MS = 280;
 const REVEAL_MS = 650;
@@ -12,15 +11,17 @@ const REVEAL_MS = 650;
 const FILL_DELAY_MS = 250;
 const FILL_MS = 1400;
 const FULL_AT = 0.65; // share of each fill cycle spent rising
-const SOFT = "cubic-bezier(0.2, 0.7, 0.2, 1)";
 // If the next page takes longer than this, lift the curtain anyway.
 const MAX_WAIT_MS = 5000;
+// The curtain is a grid of cobalt pixels about this many to the long side of the screen.
+const PIXELS_LONG_SIDE = 22;
 
 /**
- * Page transitions with the Hej symbol. Internal link clicks are caught first (capture
- * phase, before Next's <Link> runs): a cobalt curtain slides up, the symbol's outline draws
- * itself and fills with glowing water (again and again while the next page loads), the route
- * changes underneath, then the curtain slides away.
+ * Page transitions with the pixel Hej symbol. Internal link clicks are caught first (capture
+ * phase, before Next's <Link> runs): a cobalt curtain builds up out of pixel blocks, bottom
+ * to top with a little noise, the symbol appears as dim pixels and fills with glowing pixel
+ * water, row by row (again and again while the next page loads), the route changes
+ * underneath, then the pixels clear away the same way.
  *
  * Plain DOM + Web Animations API, so it behaves the same in every browser. Skipped for
  * reduced motion, modified clicks, new tabs, downloads, external links and same-page links.
@@ -72,84 +73,63 @@ export function PageTransition() {
       const curtain = curtainRef.current;
       if (!curtain) return router.push(href);
       busyRef.current = true;
-
       const symbol = curtain.querySelector("svg")!;
-      const water = curtain.querySelector<SVGGElement>("[data-water]")!;
-      const [back, front] =
-        curtain.querySelectorAll<SVGPathElement>("[data-wave]");
+      const pixels = buildPixels(curtain.querySelector("[data-pixels]")!);
       curtain.style.visibility = "visible";
 
-      // 1. Cover: the curtain slides up while the symbol's outline draws itself.
-      const cover = curtain.animate(
-        [{ transform: "translateY(100%)" }, { transform: "translateY(0)" }],
-        {
-          duration: COVER_MS,
-          easing: EASE,
-          fill: "forwards",
-        },
-      );
-      curtain.querySelectorAll("[data-outline]").forEach((outline) =>
-        outline.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
-          duration: 700,
-          delay: 150,
-          easing: SOFT,
-          fill: "both",
-        }),
-      );
+      // 1. Cover: pixels pop in from the bottom up, then the symbol appears as dim pixels.
+      const cover = flip(pixels, [0, 1]);
+      symbol.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 200,
+        delay: COVER_MS * 0.4,
+        fill: "both",
+      });
 
-      // Then water rises inside it, its two waves drifting at different speeds, and the symbol
-      // glows brighter as it fills. Full, it drains and fills again: a loop until the page is ready.
-      front.animate(
-        [{ transform: "translateX(0)" }, { transform: "translateX(-50px)" }],
-        {
-          duration: 1300,
-          iterations: Infinity,
-        },
-      );
-      back.animate(
-        [{ transform: "translateX(-50px)" }, { transform: "translateX(0)" }],
-        {
-          duration: 2100,
-          iterations: Infinity,
-        },
-      );
+      // Then pixel water rises inside it, row by row with an uneven, wave-like surface, and the
+      // symbol glows as it fills. Full, it drains from the top and fills again: a loop until
+      // the page is ready.
       const cycle = {
         duration: FILL_MS,
         delay: FILL_DELAY_MS,
         iterations: Infinity,
         fill: "backwards",
       } as const;
-      water.animate(
-        [
-          {
-            transform: "translateY(66px)",
-            opacity: 1,
-            easing: "cubic-bezier(0.35, 0, 0.25, 1)",
-          },
-          { transform: "translateY(-3px)", opacity: 1, offset: FULL_AT },
-          { transform: "translateY(-3px)", opacity: 1, offset: 0.85 },
-          { transform: "translateY(-3px)", opacity: 0 },
-        ],
-        cycle,
-      );
+      symbol.querySelectorAll<SVGRectElement>("[data-cell]").forEach((cell) => {
+        const rows = SYMBOL_PIXELS.length;
+        const fromBottom = rows - 1 - Number(cell.dataset.row);
+        const wave = Number(cell.dataset.wave);
+        const on = (FULL_AT * (fromBottom + wave + 1)) / (rows + 2);
+        const off = 0.86 + 0.1 * (fromBottom / (rows - 1));
+        cell.animate(
+          [
+            { opacity: EMPTY, offset: 0 },
+            { opacity: EMPTY, offset: on },
+            { opacity: 1, offset: on + 0.01 },
+            { opacity: 1, offset: off },
+            { opacity: EMPTY, offset: off + 0.01 },
+            { opacity: EMPTY, offset: 1 },
+          ],
+          cycle,
+        );
+      });
       symbol.animate(
         [
-          { filter: "drop-shadow(0 0 2px rgb(255 244 230 / 0.25))" },
+          { filter: "drop-shadow(0 0 2px rgb(244 245 247 / 0.2))" },
           {
-            filter: "drop-shadow(0 0 14px rgb(255 244 230 / 0.6))",
+            filter: "drop-shadow(0 0 14px rgb(244 245 247 / 0.6))",
             offset: FULL_AT,
           },
           {
-            filter: "drop-shadow(0 0 14px rgb(255 244 230 / 0.6))",
+            filter: "drop-shadow(0 0 14px rgb(244 245 247 / 0.6))",
             offset: 0.85,
           },
-          { filter: "drop-shadow(0 0 2px rgb(255 244 230 / 0.25))" },
+          { filter: "drop-shadow(0 0 2px rgb(244 245 247 / 0.2))" },
         ],
         cycle,
       );
       // The curtain lifts no sooner than the symbol's first fill, plus a beat to see it glow.
       const firstFill = wait(FILL_DELAY_MS + FILL_MS * FULL_AT + HOLD_MS);
-      await cover.finished;
+      await cover;
 
       // 2. Navigate behind the curtain. Page intros wait (see globals.css) until it lifts.
       document.documentElement.dataset.transitioning = "";
@@ -163,22 +143,19 @@ export function PageTransition() {
       window.scrollTo(0, top);
       await firstFill;
 
-      // 3. Reveal: the curtain slides away and the new page's intro plays.
+      // 3. Reveal: the symbol fades, the pixels clear bottom to top and the new page's intro plays.
       delete document.documentElement.dataset.transitioning;
-      const reveal = curtain.animate(
-        [{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }],
-        {
-          duration: REVEAL_MS,
-          easing: EASE,
-          fill: "forwards",
-        },
-      );
-      await reveal.finished;
+      symbol.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 200,
+        fill: "forwards",
+      });
+      await flip(pixels, [1, 0], REVEAL_MS);
 
       curtain
         .getAnimations({ subtree: true })
         .forEach((animation) => animation.cancel());
       curtain.style.visibility = "hidden";
+      curtain.querySelector("[data-pixels]")!.replaceChildren();
       busyRef.current = false;
     };
 
@@ -192,59 +169,65 @@ export function PageTransition() {
     <div
       ref={curtainRef}
       aria-hidden
-      style={{ visibility: "hidden", transform: "translateY(100%)" }}
-      className="pointer-events-none fixed inset-0 z-[100] grid place-items-center bg-cobalt"
+      style={{ visibility: "hidden" }}
+      className="pointer-events-none fixed inset-0 z-[100] grid place-items-center"
     >
+      <div data-pixels className="absolute inset-0 grid content-start" />
       <svg
-        viewBox="0 0 100 62.5"
-        className="w-24 overflow-visible text-cream md:w-32"
+        viewBox={`0 0 ${SYMBOL_PIXELS[0].length} ${SYMBOL_PIXELS.length}`}
+        // Whole-pixel sizes (96 and 144px wide, 24 columns) keep seams from showing between cells.
+        shapeRendering="crispEdges"
+        className="relative w-24 overflow-visible text-paper md:w-36"
       >
-        <defs>
-          <clipPath id="transition-symbol">
-            {SYMBOL.map((d) => (
-              <path key={d} d={d} />
-            ))}
-          </clipPath>
-        </defs>
-        <g clipPath="url(#transition-symbol)">
-          {/* The water level; starts below the symbol, so it begins empty. */}
-          <g data-water style={{ transform: "translateY(66px)" }}>
-            <path data-wave fill="currentColor" opacity={0.45} d={WAVE} />
-            <path data-wave fill="currentColor" d={WAVE} />
-          </g>
-        </g>
-        {SYMBOL.map((d) => (
-          <path
-            key={d}
-            data-outline
-            d={d}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.25}
-            strokeLinejoin="round"
-            pathLength={1}
-            strokeDasharray="1"
-            strokeDashoffset="1"
-          />
-        ))}
+        {SYMBOL_PIXELS.flatMap((row, y) =>
+          [...row].map((pixel, x) =>
+            pixel === "#" ? (
+              <rect
+                key={`${x}-${y}`}
+                data-cell
+                data-row={y}
+                data-wave={WAVE[x % WAVE.length]}
+                x={x}
+                y={y}
+                width={1}
+                height={1}
+                fill="currentColor"
+                opacity={EMPTY}
+              />
+            ) : null,
+          ),
+        )}
       </svg>
     </div>
   );
 }
 
-// The symbol's two parts; they mirror public/brand/symbol*.svg.
-const SYMBOL = [
-  "M100,62.29v.21h-37.5v-.21c0-10.23-4.91-19.3-12.5-25-4.33-3.24-9.51-5.39-15.16-6.04-.36-.04-.73-.08-1.1-.1-.83-.08-1.65-.11-2.49-.11s-1.66.03-2.47.11C12.68,29.89,0,16.42,0,0h37.5c0,10.22,4.91,19.3,12.5,25,4.61,3.46,10.2,5.67,16.28,6.15.81.06,1.63.1,2.47.1s1.66-.04,2.49-.1C87.34,32.4,100,45.86,100,62.29Z",
-  "M31.25,31.25v31.25H0v-.21c0-16.43,12.68-29.89,28.78-31.14C29.59,31.21,30.41,31.25,31.25,31.25Z",
+// The Hej symbol (public/brand/symbol*.svg) as pixels: its two shapes rasterised onto a
+// 24×15 grid, a pixel lit where the shape covers at least half of it.
+const SYMBOL_PIXELS = [
+  "#########...............",
+  "#########...............",
+  "#########...............",
+  ".#########..............",
+  "..#########.............",
+  "..#########.............",
+  "....#########...........",
+  "......###########.......",
+  "....####...#########....",
+  "..######.....#########..",
+  ".#######......#########.",
+  ".#######......#########.",
+  "########.......#########",
+  "########.......#########",
+  "########.......#########",
 ];
 
-/** A wave 200 units wide with a 50-unit period, so sliding it 50 units sideways loops seamlessly. */
-const WAVE = (() => {
-  let d = "M0,0";
-  for (let x = 0; x < 200; x += 25)
-    d += ` Q${x + 12.5},${(x / 25) % 2 === 0 ? -2.5 : 2.5} ${x + 25},0`;
-  return `${d} V80 H0 Z`;
-})();
+// How many rows each column's water lags behind, repeating across the symbol: the surface
+// rises unevenly, like a small pixel wave.
+const WAVE = [0, 1, 1, 2, 1, 1, 0, 0];
+
+// The opacity of an empty (unlit) pixel of the symbol.
+const EMPTY = 0.22;
 
 /** Where a #hash target sits on the new page (respecting its scroll-margin), or the top. */
 function anchorTop(hash: string) {
@@ -257,6 +240,50 @@ function anchorTop(hash: string) {
     window.scrollY -
     parseFloat(getComputedStyle(target).scrollMarginTop)
   );
+}
+
+/** Fills the layer with a grid of square cobalt cells, each with its row (0 is the top). */
+function buildPixels(layer: HTMLElement) {
+  const size = Math.ceil(
+    Math.max(window.innerWidth, window.innerHeight) / PIXELS_LONG_SIDE,
+  );
+  const columns = Math.ceil(window.innerWidth / size);
+  const rows = Math.ceil(window.innerHeight / size);
+  layer.style.gridTemplateColumns = `repeat(${columns}, ${size}px)`;
+  layer.style.gridAutoRows = `${size}px`;
+  const cells = Array.from({ length: columns * rows }, (_, i) => {
+    const cell = document.createElement("div");
+    cell.className = "bg-cobalt";
+    cell.style.opacity = "0";
+    return { cell, row: Math.floor(i / columns), rows };
+  });
+  layer.replaceChildren(...cells.map(({ cell }) => cell));
+  return cells;
+}
+
+/**
+ * Switches every pixel's opacity from one value to the other, bottom rows first with some
+ * noise, each one in a single hard step. Resolves when the last one has flipped.
+ */
+function flip(
+  pixels: ReturnType<typeof buildPixels>,
+  [from, to]: [number, number],
+  duration = COVER_MS,
+) {
+  const animations = pixels.map(({ cell, row, rows }) => {
+    const fromBottom = rows > 1 ? (rows - 1 - row) / (rows - 1) : 0;
+    // Whole milliseconds: with fractional delays some animations end a hair short of 100%.
+    const delay = Math.round(
+      (fromBottom * 0.6 + Math.random() * 0.4) * (duration - 60),
+    );
+    return cell.animate([{ opacity: from }, { opacity: to }], {
+      duration: 60,
+      delay,
+      easing: "steps(1, start)",
+      fill: "both",
+    });
+  });
+  return Promise.all(animations.map((animation) => animation.finished));
 }
 
 function wait(ms: number) {

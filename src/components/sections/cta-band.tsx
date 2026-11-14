@@ -12,7 +12,7 @@ export async function CtaBand() {
 
   return (
     <section className="container-page pt-12 md:pt-20">
-      <PopIn className="on-cobalt overflow-hidden rounded-2xl bg-cobalt text-cream">
+      <PopIn className="on-cobalt overflow-hidden pixel-corners-lg bg-cobalt text-paper">
         <div className="grid gap-12 px-6 py-16 md:grid-cols-12 md:gap-x-10 md:px-14 md:py-24">
           <h2
             data-pop

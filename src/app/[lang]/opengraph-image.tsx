@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
-import { splitWords } from "@/i18n/format";
+import { fill } from "@/i18n/format";
 
 export const alt = "Hej Studio";
 export const size = { width: 1200, height: 630 };
@@ -17,11 +17,10 @@ async function svgDataUri(file: string) {
 /** Fonts for scripts the image renderer can't draw on its own. */
 const cjkFonts: Record<string, string> = {
   ko: "Noto Sans KR",
-  ja: "Noto Sans JP",
 };
 
 /**
- * The image renderer only bundles Latin fonts. For Korean and Japanese, fetch just the glyphs
+ * The image renderer only bundles Latin fonts. For Korean, fetch just the glyphs
  * the motto needs from Google Fonts — server-side, when the image is rendered, never from the visitor.
  */
 async function cjkFont(family: string, text: string) {
@@ -52,10 +51,11 @@ export default async function OpengraphImage({
 }) {
   const { lang } = await params;
   const dict = dictionaries[isLocale(lang) ? lang : defaultLocale];
+  const motto = fill(dict.meta.motto, dict.meta.mottoWords[0]);
   const [wordmark, symbol, fonts] = await Promise.all([
     svgDataUri("wordmark - negative - asset.svg"),
     svgDataUri("symbol - asset.svg"),
-    lang in cjkFonts ? cjkFont(cjkFonts[lang], dict.meta.motto) : [],
+    lang in cjkFonts ? cjkFont(cjkFonts[lang], motto) : [],
   ]);
 
   return new ImageResponse(
@@ -68,7 +68,7 @@ export default async function OpengraphImage({
         justifyContent: "space-between",
         padding: 72,
         background: "#2a47e8",
-        color: "#fff4e6",
+        color: "#f4f5f7",
       }}
     >
       <img src={wordmark} width={310} height={62} alt="" />
@@ -88,22 +88,9 @@ export default async function OpengraphImage({
             // Only set keys that apply: the renderer crashes on style values that are `undefined`.
             ...(fonts.length > 0 && { fontFamily: cjkFonts[lang] }),
             ...(lang === "ko" && { wordBreak: "keep-all" as const }),
-            // Japanese wraps between whole phrases, like the hero, instead of mid-word.
-            ...(lang === "ja" && {
-              display: "flex",
-              flexWrap: "wrap" as const,
-            }),
           }}
         >
-          {lang === "ja"
-            ? [
-                ...splitWords(
-                  dict.meta.motto.slice(0, dict.meta.motto.lastIndexOf(" ")),
-                  "ja",
-                ),
-                "\u00a0hej!",
-              ].map((chunk, i) => <span key={i}>{chunk}</span>)
-            : dict.meta.motto}
+          {motto}
         </div>
         <img src={symbol} width={192} height={120} alt="" />
       </div>

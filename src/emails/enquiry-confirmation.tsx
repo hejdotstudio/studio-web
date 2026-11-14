@@ -76,7 +76,7 @@ export default function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
       </Card>
 
       <CobaltCard>
-        <Text className="m-0 text-[20px] leading-[28px] font-medium tracking-[-0.01em] text-cream">
+        <Text className="m-0 text-[20px] leading-[28px] font-medium tracking-[-0.01em] text-paper">
           {copy.replyHint}
         </Text>
         <Text className="m-0 mt-[24px] text-[15px] leading-[22px] text-cobalt-muted">

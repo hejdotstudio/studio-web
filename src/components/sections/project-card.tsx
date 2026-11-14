@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { Placeholder } from "@/components/ui/placeholder";
 import { SampleTag } from "@/components/ui/sample-tag";
+import { tagClasses } from "@/components/ui/tag";
 import type { Project } from "@/content/projects";
+import { cn } from "@/lib/cn";
 
 type ProjectCardProps = {
   project: Project;
@@ -46,13 +48,16 @@ export function ProjectCard({
       </div>
       <p className="mt-2 max-w-[48ch] text-ink-muted">{project.summary}</p>
       <ul className="mt-4 flex flex-wrap gap-1.5">
-        <li className="label rounded-sm bg-surface px-2 py-1 text-ink">
+        <li className={cn(tagClasses, "pixel-corners bg-surface text-ink")}>
           {categoryLabel}
         </li>
         {project.services.slice(0, 2).map((service) => (
           <li
             key={service}
-            className="label rounded-sm border border-line px-2 py-1 text-ink-muted"
+            className={cn(
+              tagClasses,
+              "pixel-frame text-ink-muted [--pixel-line:var(--color-line)]",
+            )}
           >
             {service}
           </li>

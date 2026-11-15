@@ -10,7 +10,6 @@
   --color-ink-muted: #565b70;
   --color-cobalt: #2a47e8;
   --color-cobalt-hover: #1f38c4;
-  --color-cobalt-deep: #16279a;
   --color-cobalt-line: #4b63ee;
   --color-cobalt-muted: #d6dcfc;
   --color-error: #b42318;
@@ -50,12 +49,13 @@
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* The header's height (its top gap plus the floating bar), for pages whose first section
-   runs up behind it (the full-bleed cobalt Contact page). Keep in step with header.tsx. */
+/* The header's height (the bar plus its hairline), for pages whose first section runs up
+   behind it (the home hero, the full-bleed cobalt Contact page). Keep in step with
+   header.tsx. */
 :root {
-  --header-h: 68px;
+  --header-h: 65px;
   @media (width >= 48rem) {
-    --header-h: 80px;
+    --header-h: 81px;
   }
 }
 
@@ -289,12 +289,6 @@
    terminal. */
 .typed-word {
   -webkit-text-stroke: 0.035em currentColor;
-  /* On the cobalt hero the word and its cursor cast a hard shadow one font pixel down and
-     right, in deep cobalt, like a game's title screen. */
-  text-shadow: 0.1em 0.1em 0 var(--color-cobalt-deep);
-  & .typed-cursor {
-    box-shadow: 0.1em 0.1em 0 var(--color-cobalt-deep);
-  }
 }
 @keyframes typed-cursor {
   50% {

@@ -91,8 +91,7 @@ export async function Footer() {
           >
             {dict.ui.terms}
           </Link>
-          {/* Pulled out by its key padding, so its text lines up with the row. */}
-          <LanguageMenu className="-mx-3" />
+          <LanguageMenu />
         </span>
       </div>
       {/* Business details required on a Czech trader's website (§ 435 of the Civil Code). */}

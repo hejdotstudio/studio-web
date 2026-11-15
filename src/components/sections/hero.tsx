@@ -23,10 +23,10 @@ export async function Hero() {
   const words = dict.meta.mottoWords;
   // Every language gets the full display size. The one limit is the typing word: it never
   // breaks, so on narrow screens the headline shrinks just enough for its longest version
-  // (with punctuation, cursor and shadow) to fit the width on its own line. Hej Pixel
-  // letters take 0.6em (stroke included); the cursor, its gap and the shadow 0.45em.
+  // (with punctuation and cursor) to fit the width on its own line. Hej Pixel
+  // letters take 0.6em (stroke included); the cursor and its gap 0.35em.
   const longest = words.reduce((a, b) => (b.length > a.length ? b : a));
-  const wordEm = (longest.length + glued.length) * 0.6 + 0.45;
+  const wordEm = (longest.length + glued.length) * 0.6 + 0.35;
   const fontSize = `min(var(--text-display), ${(100 / wordEm).toFixed(2)}cqw)`;
 
   // A full-screen cobalt panel that runs up behind the floating header and shrinks to the

@@ -87,17 +87,6 @@ export const Pause = pixelIcon("Pause", [
   ".......",
 ]);
 
-/** A game-menu pointer: marks the highlighted row in menus. */
-export const Pointer = pixelIcon("Pointer", [
-  ".......",
-  ".#.....",
-  ".###...",
-  ".#####.",
-  ".###...",
-  ".#.....",
-  ".......",
-]);
-
 export const CaretDown = pixelIcon("CaretDown", [
   ".......",
   "#.....#",
@@ -156,18 +145,6 @@ export const Plus = pixelIcon("Plus", [
   "...#...",
   "...#...",
   "...#...",
-]);
-
-export const Globe = pixelIcon("Globe", [
-  "..#####..",
-  ".#..#..#.",
-  "#..#.#..#",
-  "#..#.#..#",
-  "#########",
-  "#..#.#..#",
-  "#..#.#..#",
-  ".#..#..#.",
-  "..#####..",
 ]);
 
 export const Info = pixelIcon("Info", [

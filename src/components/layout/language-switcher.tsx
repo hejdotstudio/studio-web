@@ -2,7 +2,7 @@
 
 import { Menu } from "@base-ui/react/menu";
 import { usePathname } from "next/navigation";
-import { CaretDown, Check, Globe, Pointer } from "@/components/ui/icons";
+import { CaretDown, Check } from "@/components/ui/icons";
 import { useI18n } from "@/i18n/client";
 import {
   localeNames,
@@ -39,9 +39,10 @@ function rememberChoice(locale: Locale) {
 }
 
 /**
- * Header dropdown, drawn like a game menu in the site's popup style (light pixel outline,
- * soft pixel shadow): a pixel title, and a pointer that follows the highlighted row. Each row shows the
- * language code in pixel type and its own name; the current one is cobalt with a check.
+ * Language dropdown: the current language code and a caret, opening a plain list (a hairline
+ * box with slightly rounded corners and the soft popup shadow). A highlighted row turns its
+ * text cobalt; the current language is cobalt with a check. The trigger shows the code in whatever type it's given: the
+ * label style (Hej Pixel) in the header and the footer.
  */
 export function LanguageMenu({ className }: { className?: string }) {
   const { locale, ui } = useI18n();
@@ -52,25 +53,23 @@ export function LanguageMenu({ className }: { className?: string }) {
       <Menu.Trigger
         aria-label={`${ui.language}: ${localeNames[locale]}`}
         className={cn(
-          "group label inline-flex h-9 cursor-pointer items-center gap-1.5 pixel-corners px-3 text-ink transition-colors duration-100 hover:bg-surface data-popup-open:bg-surface",
+          "group inline-flex cursor-pointer items-center gap-1.5 py-1 uppercase transition-colors duration-150 hover:text-ink data-popup-open:text-ink",
           className,
         )}
       >
-        <Globe aria-hidden className="size-[18px]" />
         {locale}
         <CaretDown
           aria-hidden
-          className="size-3.5 group-data-popup-open:rotate-180"
+          className="size-3.5 transition-transform duration-200 ease-out-soft group-data-popup-open:rotate-180"
         />
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner
-          sideOffset={18}
+          sideOffset={10}
           align="end"
           className="z-50 outline-none"
         >
-          <Menu.Popup className="min-w-60 origin-(--transform-origin) pixel-frame pixel-shadow p-2 text-ink outline-none [--pixel-fill:var(--color-paper)] [--pixel-line:var(--color-line)] data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:transition-opacity motion-safe:duration-100 motion-safe:ease-[steps(2,end)]">
-            <p className="label px-3 pt-1 pb-2 text-ink-muted">{ui.language}</p>
+          <Menu.Popup className="min-w-48 origin-(--transform-origin) rounded-md border border-line bg-paper p-1 text-ink shadow-pop outline-none transition-[opacity,translate] duration-150 ease-out-soft data-ending-style:-translate-y-1 data-ending-style:opacity-0 data-starting-style:-translate-y-1 data-starting-style:opacity-0 motion-reduce:transition-none">
             {alternates.map((item) => {
               const current = item.locale === locale;
               return (
@@ -86,23 +85,12 @@ export function LanguageMenu({ className }: { className?: string }) {
                       onClick={() => rememberChoice(item.locale)}
                     />
                   }
-                  className="group flex h-10 cursor-pointer items-center gap-2 pixel-corners pr-3 pl-1 text-[0.9375rem] outline-none select-none data-highlighted:bg-surface"
+                  className={cn(
+                    "flex h-10 cursor-pointer items-center justify-between gap-6 rounded-sm px-3 text-[0.9375rem] transition-colors duration-150 outline-none select-none data-highlighted:text-cobalt",
+                    current ? "text-cobalt" : "text-ink-muted",
+                  )}
                 >
-                  <Pointer
-                    aria-hidden
-                    className="size-3.5 shrink-0 text-cobalt opacity-0 group-data-highlighted:opacity-100"
-                  />
-                  <span
-                    className={cn(
-                      "label w-7",
-                      current ? "text-cobalt" : "text-ink-muted",
-                    )}
-                  >
-                    {item.locale}
-                  </span>
-                  <span className={cn("flex-1", current && "text-cobalt")}>
-                    {localeNames[item.locale]}
-                  </span>
+                  {localeNames[item.locale]}
                   {current && (
                     <Check aria-hidden className="size-3.5 text-cobalt" />
                   )}

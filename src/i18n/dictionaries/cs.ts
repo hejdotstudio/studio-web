@@ -82,6 +82,14 @@ export const cs: Dictionary = {
   },
 
   footer: {
+    status: {
+      label: "Stav",
+      operational: "Všechny systémy v provozu",
+      maintenance: "Probíhá údržba",
+      degraded: "Snížený výkon",
+      partial: "Částečný výpadek",
+      major: "Rozsáhlý výpadek",
+    },
     general: "Obecné dotazy",
     newProjects: "Nové projekty",
     studio: "Studio",

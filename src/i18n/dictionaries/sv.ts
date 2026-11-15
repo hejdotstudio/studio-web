@@ -87,6 +87,14 @@ export const sv: Dictionary = {
   },
 
   footer: {
+    status: {
+      label: "Status",
+      operational: "Alla system fungerar",
+      maintenance: "Underhåll pågår",
+      degraded: "Försämrad prestanda",
+      partial: "Delvis avbrott",
+      major: "Större avbrott",
+    },
     general: "Allmänt",
     newProjects: "Nya projekt",
     studio: "Studio",

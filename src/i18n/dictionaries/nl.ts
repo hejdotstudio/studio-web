@@ -87,6 +87,14 @@ export const nl: Dictionary = {
   },
 
   footer: {
+    status: {
+      label: "Status",
+      operational: "Alle systemen werken",
+      maintenance: "Onderhoud bezig",
+      degraded: "Verminderde prestaties",
+      partial: "Gedeeltelijke storing",
+      major: "Grote storing",
+    },
     general: "Algemeen",
     newProjects: "Nieuwe projecten",
     studio: "Studio",

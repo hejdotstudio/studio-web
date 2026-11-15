@@ -43,7 +43,7 @@ function rememberChoice(locale: Locale) {
  * soft pixel shadow): a pixel title, and a pointer that follows the highlighted row. Each row shows the
  * language code in pixel type and its own name; the current one is cobalt with a check.
  */
-export function LanguageMenu() {
+export function LanguageMenu({ className }: { className?: string }) {
   const { locale, ui } = useI18n();
   const alternates = useAlternates();
 
@@ -51,7 +51,10 @@ export function LanguageMenu() {
     <Menu.Root modal={false}>
       <Menu.Trigger
         aria-label={`${ui.language}: ${localeNames[locale]}`}
-        className="group label inline-flex h-9 cursor-pointer items-center gap-1.5 pixel-corners px-3 text-ink transition-colors duration-100 hover:bg-surface data-popup-open:bg-surface"
+        className={cn(
+          "group label inline-flex h-9 cursor-pointer items-center gap-1.5 pixel-corners px-3 text-ink transition-colors duration-100 hover:bg-surface data-popup-open:bg-surface",
+          className,
+        )}
       >
         <Globe aria-hidden className="size-[18px]" />
         {locale}

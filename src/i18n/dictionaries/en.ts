@@ -92,6 +92,14 @@ export const en = {
   },
 
   footer: {
+    status: {
+      label: "Status",
+      operational: "All systems operational",
+      maintenance: "Maintenance in progress",
+      degraded: "Degraded performance",
+      partial: "Partial outage",
+      major: "Major outage",
+    },
     general: "General",
     newProjects: "New projects",
     studio: "Studio",

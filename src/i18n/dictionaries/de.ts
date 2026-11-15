@@ -84,6 +84,14 @@ export const de: Dictionary = {
   },
 
   footer: {
+    status: {
+      label: "Status",
+      operational: "Alle Systeme laufen",
+      maintenance: "Wartung läuft",
+      degraded: "Eingeschränkte Leistung",
+      partial: "Teilweiser Ausfall",
+      major: "Größerer Ausfall",
+    },
     general: "Allgemein",
     newProjects: "Neue Projekte",
     studio: "Studio",

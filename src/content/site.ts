@@ -17,6 +17,8 @@ export const site = {
     },
   },
   timeZone: "Europe/Prague",
+  /** The incident.io status page; the footer reads its widget API (src/lib/status.ts). */
+  statusPage: "https://status.hej.studio",
   socials: [
     {
       label: "LinkedIn",

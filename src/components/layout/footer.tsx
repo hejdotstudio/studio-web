@@ -1,10 +1,12 @@
 import { cacheLife } from "next/cache";
+import { Suspense, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import Link from "next/link";
 import { nav, site } from "@/content/site";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { fillLegal } from "@/content/legal";
 import { getI18n } from "@/i18n/server";
+import { getSiteStatus, type SiteStatus } from "@/lib/status";
 import { LanguageMenu } from "./language-switcher";
 import { Wordmark } from "./logo";
 
@@ -65,8 +67,16 @@ export async function Footer() {
 
       {/* Two ends: who we are on the left; the legal pages and the language on the right. */}
       <div className="label mt-8 flex flex-col gap-4 text-ink-muted md:flex-row md:items-center md:justify-between">
-        <span>
-          © <CopyrightYear /> {site.name}
+        <span className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <span>
+            © <CopyrightYear /> {site.name}
+          </span>
+          {/* Never holds up the page: until the status is read, just "Status". */}
+          <Suspense
+            fallback={<StatusLinkShell label={dict.footer.status.label} />}
+          >
+            <StatusLink labels={dict.footer.status} />
+          </Suspense>
         </span>
         <span className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <Link
@@ -81,7 +91,8 @@ export async function Footer() {
           >
             {dict.ui.terms}
           </Link>
-          <LanguageMenu />
+          {/* Pulled out by its key padding, so its text lines up with the row. */}
+          <LanguageMenu className="-mx-3" />
         </span>
       </div>
       {/* Business details required on a Czech trader's website (§ 435 of the Civil Code). */}
@@ -144,6 +155,59 @@ function FooterLink({
   );
 }
 
+const statusColors: Record<SiteStatus, string> = {
+  operational: "bg-success",
+  maintenance: "bg-cobalt",
+  degraded: "bg-warning",
+  partial: "bg-warning",
+  major: "bg-error",
+};
+
+/**
+ * The status page's overall state as a pixel square in its colour and a short label, linking
+ * to the page. When the page can't be read it says only "Status", never a guess.
+ */
+async function StatusLink({
+  labels,
+}: {
+  labels: Record<SiteStatus | "label", string>;
+}) {
+  const status = await getSiteStatus();
+  if (!status) return <StatusLinkShell label={labels.label} />;
+  return (
+    <StatusLinkShell label={labels[status]}>
+      <span
+        aria-hidden
+        className={cn("size-2 shrink-0", statusColors[status])}
+      />
+    </StatusLinkShell>
+  );
+}
+
+function StatusLinkShell({
+  label,
+  children,
+}: {
+  label: string;
+  children?: ReactNode;
+}) {
+  return (
+    <a
+      href={site.statusPage}
+      target="_blank"
+      rel="noreferrer"
+      className="group/status inline-flex items-center gap-2 transition-colors hover:text-ink"
+    >
+      {children}
+      {label}
+      <ArrowUpRight
+        aria-hidden
+        className="size-3.5 transition-transform duration-300 ease-out-soft group-hover/status:-translate-y-0.5 group-hover/status:translate-x-0.5"
+      />
+    </a>
+  );
+}
+
 async function CopyrightYear() {
   "use cache";
   cacheLife("days");
@@ -153,11 +217,16 @@ async function CopyrightYear() {
 /** The motto, its word set in cobalt pixel type like the one typing in the hero. */
 function Motto({ text, word }: { text: string; word: string }) {
   const [before, after] = text.split("#");
+  // Punctuation right after the word ("Wir bauen #, die …") joins it, as in the hero.
+  const glued = after.match(/^\S*/)?.[0] ?? "";
   return (
     <p className="max-w-[22ch] text-h3">
       {before}
-      <span className="font-pixel tracking-normal text-cobalt">{word}</span>
-      {after}
+      <span className="font-pixel tracking-normal text-cobalt">
+        {word}
+        {glued}
+      </span>
+      {after.slice(glued.length)}
     </p>
   );
 }

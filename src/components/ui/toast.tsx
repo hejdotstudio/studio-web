@@ -59,7 +59,7 @@ function ToastList() {
     <Toast.Root
       key={toast.id}
       toast={toast}
-      className="absolute right-0 bottom-0 w-full pixel-frame pixel-shadow text-ink [--pixel-fill:var(--color-paper)] [--pixel-line:var(--color-line)] transition-[transform,opacity] duration-300 ease-out-soft select-none data-ending-style:translate-y-4 data-ending-style:opacity-0 data-starting-style:translate-y-4 data-starting-style:opacity-0 motion-reduce:transition-none"
+      className="absolute right-0 bottom-0 w-full pixel-frame text-ink [--pixel-fill:var(--color-paper)] [--pixel-line:var(--color-line)] transition-[transform,opacity] duration-300 ease-out-soft select-none data-ending-style:translate-y-4 data-ending-style:opacity-0 data-starting-style:translate-y-4 data-starting-style:opacity-0 motion-reduce:transition-none"
     >
       <Toast.Content className="flex items-start gap-3 p-4">
         <ToastIcon type={toast.type} />

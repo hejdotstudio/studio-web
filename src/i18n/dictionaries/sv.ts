@@ -22,6 +22,7 @@ export const sv: Dictionary = {
     startProject: "Starta ett projekt",
     pauseMotion: "Pausa animationen",
     playMotion: "Spela animationen",
+    slideOf: "{current} av {total}",
     seeOurWork: "Se vårt arbete",
     allWork: "Allt arbete",
     allProducts: "Alla produkter",

@@ -30,6 +30,7 @@ export const en = {
     startProject: "Start a project",
     pauseMotion: "Pause animation",
     playMotion: "Play animation",
+    slideOf: "{current} of {total}",
     seeOurWork: "See our work",
     allWork: "All work",
     allProducts: "All products",

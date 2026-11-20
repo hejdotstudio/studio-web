@@ -23,6 +23,7 @@ export const cs: Dictionary = {
     startProject: "Začít projekt",
     pauseMotion: "Pozastavit animaci",
     playMotion: "Spustit animaci",
+    slideOf: "{current} z {total}",
     seeOurWork: "Naše práce",
     allWork: "Všechny projekty",
     allProducts: "Všechny produkty",

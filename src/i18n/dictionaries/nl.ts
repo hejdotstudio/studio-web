@@ -22,6 +22,7 @@ export const nl: Dictionary = {
     startProject: "Start een project",
     pauseMotion: "Animatie pauzeren",
     playMotion: "Animatie afspelen",
+    slideOf: "{current} van {total}",
     seeOurWork: "Bekijk ons werk",
     allWork: "Al het werk",
     allProducts: "Alle producten",

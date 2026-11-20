@@ -304,6 +304,20 @@ html[data-motion-paused] .typed-cursor {
   animation: none;
 }
 
+/* QuoteRotator (quote-rotator.tsx): the current quote's bar fills from the left; when it
+   ends, the next quote comes in. Paused and resumed with animation-play-state. */
+@keyframes quote-progress {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+.quote-progress {
+  animation: quote-progress linear both;
+}
+
 /* PopIn (pop-in.tsx): a one-time spring popup when the element comes into view.
    Hidden beforehand only when JS runs and motion is allowed. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {

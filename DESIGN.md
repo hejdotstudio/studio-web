@@ -49,7 +49,7 @@ Weights: 400 and 500. Tight tracking on titles (-0.035em).
 - **About** (`#about` on the home page): a two-tone sentence, the four process steps in columns (step and duration in mono, title, one line), and a `surface` card with the way in: email (a white pill).
 - **Footer**: one row (what we are · socials in mono · ©), then a hairline and the legal imprint, policies and the language menu in small type.
 - **Floating notices** (cookie note, language suggestion): white, 24px radius, `shadow-shot`, a small ink button and a quiet link.
-- **Analytics consent** (`layout/cookie-notice.tsx`, `lib/consent.ts`, `layout/analytics.tsx`, measurement ID in `src/content/analytics.ts`): the cookie card asks for consent with Accept and Reject as equal buttons; Google Analytics 4 is requested only after Accept (ad storage denied, Google signals off). "Cookie settings" in the footer reopens the card, and withdrawing deletes the `_ga` cookies. Any other tracking or embed needs its own consent and a section in the privacy policy.
+- **Analytics consent** (`layout/cookie-notice.tsx`, `lib/consent.ts`, `layout/analytics.tsx`, container in `src/content/analytics.ts`): the cookie card asks for consent with Accept and Reject as equal buttons; Google Tag Manager (which loads GA4) is requested only after Accept, with Consent Mode denying ad storage and personalisation. "Cookie settings" in the footer reopens the card, and withdrawing deletes the `_ga` cookies. Keep the container to analytics: any other tag or embed needs its own consent and a section in the privacy policy.
 
 ## Logo
 

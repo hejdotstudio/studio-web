@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
-import { buttonClasses } from "@/components/ui/button";
+import { quietButton, smallButton } from "@/components/ui/buttons";
+import { gaId } from "@/content/analytics";
 import { useI18n } from "@/i18n/client";
+import { reopenConsent, setConsent, useConsentPrompt } from "@/lib/consent";
 import { useSuggestedLocale } from "./language-suggestion";
 
 const NOTICE_KEY = "hej-cookie-notice";
@@ -36,40 +38,90 @@ function dismiss() {
   listeners.forEach((listener) => listener());
 }
 
+const card =
+  "suggestion fixed bottom-4 left-4 z-40 flex w-[calc(100vw-2rem)] max-w-sm flex-col gap-4 rounded-3xl bg-paper p-5 text-ink shadow-shot sm:bottom-8 sm:left-8";
+
 /**
- * Tells visitors the site sets no cookies and doesn't track them. It asks for nothing, since
- * there is nothing to consent to: once analytics or embeds arrive, this becomes a consent banner.
- * It waits until the language suggestion is gone so the two cards never stack.
+ * The cookie card. With Google Analytics configured it asks for consent: Accept and Reject
+ * are equal buttons, nothing from Google loads before Accept, and "Cookie settings" in the
+ * footer brings it back. Without analytics it only says the site sets no cookies.
+ * Either way it waits until the language suggestion is gone so the two cards never stack.
  */
 export function CookieNotice() {
-  const { ui, href } = useI18n();
   const suggesting = useSuggestedLocale() !== null;
-  const seen = useSyncExternalStore(subscribe, readDismissed, () => true);
+  if (suggesting) return null;
+  return gaId ? <ConsentBanner /> : <NoCookiesNote />;
+}
 
-  if (seen || suggesting) return null;
+function ConsentBanner() {
+  const { ui, href } = useI18n();
+  const open = useConsentPrompt();
+  if (!open) return null;
 
   return (
-    <aside
-      aria-label={ui.cookies.label}
-      className="suggestion fixed bottom-4 left-4 z-40 flex w-[calc(100vw-2rem)] max-w-sm flex-col gap-4 pixel-frame p-4 text-ink [--pixel-fill:var(--color-paper)] [--pixel-line:var(--color-line)] sm:bottom-8 sm:left-8"
-    >
-      <p className="text-[0.9375rem]">{ui.cookies.message}</p>
-      <div className="flex items-center gap-5">
+    <aside aria-label={ui.cookies.label} className={card}>
+      <p className="text-[0.9375rem]">{ui.cookies.consentMessage}</p>
+      <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
-          onClick={dismiss}
-          className={buttonClasses({ size: "sm" })}
+          onClick={() => setConsent("granted")}
+          className={smallButton}
         >
-          {ui.cookies.ok}
+          {ui.cookies.accept}
+        </button>
+        <button
+          type="button"
+          onClick={() => setConsent("denied")}
+          className={smallButton}
+        >
+          {ui.cookies.reject}
         </button>
         <Link
-          href={href("/privacy#cookies")}
-          onClick={dismiss}
-          className={buttonClasses({ variant: "quiet", size: "sm" })}
+          href={href("/privacy#analytics")}
+          className={`${quietButton} ml-2`}
         >
           {ui.privacy}
         </Link>
       </div>
     </aside>
+  );
+}
+
+function NoCookiesNote() {
+  const { ui, href } = useI18n();
+  const seen = useSyncExternalStore(subscribe, readDismissed, () => true);
+  if (seen) return null;
+
+  return (
+    <aside aria-label={ui.cookies.label} className={card}>
+      <p className="text-[0.9375rem]">{ui.cookies.message}</p>
+      <div className="flex items-center gap-5">
+        <button type="button" onClick={dismiss} className={smallButton}>
+          {ui.cookies.ok}
+        </button>
+        <Link
+          href={href("/privacy#cookies")}
+          onClick={dismiss}
+          className={quietButton}
+        >
+          {ui.privacy}
+        </Link>
+      </div>
+    </aside>
+  );
+}
+
+/** Reopens the consent banner; shown in the footer only when analytics is configured. */
+export function CookieSettings({ className }: { className?: string }) {
+  const { ui } = useI18n();
+  if (!gaId) return null;
+  return (
+    <button
+      type="button"
+      onClick={reopenConsent}
+      className={`cursor-pointer uppercase ${className ?? ""}`}
+    >
+      {ui.cookies.settings}
+    </button>
   );
 }

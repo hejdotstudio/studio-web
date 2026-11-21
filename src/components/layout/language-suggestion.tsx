@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import { Close } from "@/components/ui/icons";
-import { buttonClasses } from "@/components/ui/button";
+import { quietButton, smallButton } from "@/components/ui/buttons";
 import { useI18n } from "@/i18n/client";
 import {
   isLocale,
@@ -88,7 +88,7 @@ export function LanguageSuggestion({
     <aside
       lang={suggested}
       aria-label={copy.message}
-      className="suggestion fixed bottom-4 left-4 z-40 flex w-[calc(100vw-2rem)] max-w-sm flex-col gap-4 pixel-frame pixel-shadow p-4 text-ink [--pixel-fill:var(--color-paper)] [--pixel-line:var(--color-line)] sm:bottom-8 sm:left-8"
+      className="suggestion fixed bottom-4 left-4 z-40 flex w-[calc(100vw-2rem)] max-w-sm flex-col gap-4 rounded-3xl bg-paper p-5 text-ink shadow-shot sm:bottom-8 sm:left-8"
     >
       <div className="flex items-start justify-between gap-4">
         <p className="font-medium">{copy.message}</p>
@@ -106,14 +106,14 @@ export function LanguageSuggestion({
           href={href}
           hrefLang={suggested}
           onClick={() => saveChoice(suggested)}
-          className={buttonClasses({ size: "sm" })}
+          className={smallButton}
         >
           {copy.action}
         </a>
         <button
           type="button"
           onClick={() => saveChoice(locale)}
-          className={buttonClasses({ variant: "quiet", size: "sm" })}
+          className={quietButton}
         >
           {copy.dismiss}
         </button>

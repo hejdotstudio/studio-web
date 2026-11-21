@@ -7,7 +7,7 @@ export const nl: LegalDocs = {
     title: "Privacybeleid",
     description: "Hoe Hej Studio omgaat met persoonsgegevens op deze website.",
     intro:
-      "We verzamelen zo weinig mogelijk. Deze site heeft geen tracking, geen analytics en geen advertenties. De enige persoonsgegevens die we ontvangen, zijn de gegevens die je ons stuurt via het contactformulier of per e-mail.",
+      "We verzamelen zo weinig mogelijk en tonen geen advertenties. Google Analytics draait alleen als je daarmee instemt; anders ontvangen we alleen de persoonsgegevens die je ons per e-mail stuurt.",
     sections: [
       {
         heading: "Wie we zijn",
@@ -19,9 +19,8 @@ export const nl: LegalDocs = {
       {
         heading: "Wat we verzamelen, en waarom",
         blocks: [
-          "Als je een aanvraag verstuurt via het contactformulier, ontvangen we de gegevens die je invult: je naam, je e-mailadres, je bedrijf (als je dat opgeeft), de diensten, het budget en de planning die je kiest, en je bericht.",
+          "Als je ons mailt, ontvangen we je e-mailadres, je naam als je die vermeldt, en wat je schrijft.",
           "We gebruiken ze alleen om je te antwoorden, een voorstel te maken en, als we gaan samenwerken, het project uit te voeren. De grondslag is het nemen van maatregelen op jouw verzoek voordat een overeenkomst wordt gesloten (art. 6 lid 1 sub b AVG) en ons gerechtvaardigd belang bij het beantwoorden van aanvragen (art. 6 lid 1 sub f AVG).",
-          "Hetzelfde geldt als je ons rechtstreeks mailt.",
           "We gebruiken je gegevens nooit voor nieuwsbrieven of marketing, en we verkopen ze nooit.",
         ],
       },
@@ -32,11 +31,21 @@ export const nl: LegalDocs = {
         ],
       },
       {
+        id: "analytics",
+        heading: "Analyse",
+        blocks: [
+          "Als je in de cookiemelding op ‘Accepteren’ klikt, gebruiken we Google Analytics 4 van Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ierland, om te begrijpen hoe de site wordt gebruikt: welke pagina’s worden bezocht, hoe bezoekers ons vonden en welk soort apparaat en browser ze gebruiken. Zo kunnen we de site verbeteren.",
+          "Google Analytics plaatst cookies (_ga en _ga_…) met een willekeurige ID die na hoogstens twee jaar verlopen. IP-adressen worden niet gelogd of opgeslagen. We bewaren de verzamelde gegevens hoogstens 14 maanden, Google-signalen en advertentiefuncties staan uit, en we gebruiken de gegevens niet om je te identificeren.",
+          "Google kan de gegevens in de Verenigde Staten verwerken. Google LLC is gecertificeerd onder het EU-VS Data Privacy Framework, zodat de doorgifte valt onder het adequaatheidsbesluit van de Europese Commissie.",
+          "De rechtsgrond is je toestemming (art. 6, lid 1, onder a AVG en § 89(3) van de Tsjechische wet op de elektronische communicatie). Zonder toestemming wordt Google Analytics helemaal niet geladen. Je kunt je keuze altijd wijzigen via ‘Cookie-instellingen’ onderaan elke pagina; intrekken heeft geen invloed op verwerking die daarvoor plaatsvond.",
+        ],
+      },
+      {
         id: "cookies",
         heading: "Cookies en lokale opslag",
         blocks: [
-          "Deze site gebruikt geen cookies.",
-          "Als je een taal kiest, de suggestie om van taal te wisselen wegklikt of de melding over cookies sluit, onthoudt je browser die keuze in zijn lokale opslag. Die blijft op je apparaat, wordt nooit naar ons verstuurd en je kunt hem op elk moment wissen in de instellingen van je browser.",
+          "Deze site plaatst alleen cookies als je instemt met analyse (zie ‘Analyse’ hierboven). Zonder je toestemming plaatst hij er geen.",
+          "Je keuzes – de taal die je kiest, een weggeklikte taalsuggestie en je antwoord in de cookiemelding – worden onthouden in de lokale opslag van je browser. Ze blijven op je apparaat, worden nooit naar ons gestuurd en je kunt ze altijd wissen in je browserinstellingen.",
           "Onze lettertypen worden vanaf ons eigen domein geladen, dus bij het laden van een pagina wordt geen contact gemaakt met Google of een andere derde partij.",
         ],
       },
@@ -47,7 +56,8 @@ export const nl: LegalDocs = {
           {
             list: [
               "onze hostingprovider, die de website levert;",
-              "onze e-mailprovider, die aanvragen via het contactformulier en onze antwoorden bezorgt.",
+              "onze e-mailprovider, die onze e-mail bezorgt;",
+              "Google, voor analyse, alleen als je daarmee instemt.",
             ],
           },
           "Zij verwerken gegevens namens ons onder verwerkersovereenkomsten. Als een dienstverlener gegevens buiten de Europese Economische Ruimte verwerkt, baseren we ons op een adequaatheidsbesluit van de Europese Commissie of op modelcontractbepalingen.",
@@ -79,12 +89,11 @@ export const nl: LegalDocs = {
       {
         heading: "Wijzigingen in dit beleid",
         blocks: [
-          "Als er iets verandert in wat we met gegevens doen, bijvoorbeeld als we analytics toevoegen, passen we deze pagina en de datum hierboven aan voordat de wijziging ingaat.",
+          "Als er verandert wat we met gegevens doen, werken we deze pagina en de datum hierboven bij voordat de wijziging ingaat.",
         ],
       },
     ],
   },
-
   terms: {
     title: "Gebruiksvoorwaarden",
     description:

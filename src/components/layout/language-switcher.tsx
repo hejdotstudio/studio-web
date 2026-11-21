@@ -42,7 +42,7 @@ function rememberChoice(locale: Locale) {
  * Language dropdown: the current language code and a caret, opening a plain list (a hairline
  * box with slightly rounded corners and the soft popup shadow). A highlighted row turns its
  * text cobalt; the current language is cobalt with a check. The trigger shows the code in whatever type it's given: the
- * label style (Hej Pixel) in the header and the footer.
+ * label style (Geist Mono) in the header and the footer.
  */
 export function LanguageMenu({ className }: { className?: string }) {
   const { locale, ui } = useI18n();

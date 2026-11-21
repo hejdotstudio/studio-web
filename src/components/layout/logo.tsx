@@ -49,8 +49,8 @@ export function Logo({ tone = "cobalt", className, href, label }: LogoProps) {
       aria-label={label}
       className={cn("inline-flex shrink-0 rounded-sm py-1", className)}
     >
-      {/* The pixel symbol (24 × 15 pixels) at 2px a pixel; the footer carries the name. */}
-      <Symbol tone={tone} eager className="w-12" />
+      {/* The symbol alone; the footer's big wordmark carries the name. */}
+      <Symbol tone={tone} eager className="w-11 md:w-12" />
     </Link>
   );
 }

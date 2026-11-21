@@ -1,22 +1,9 @@
 import type { NextConfig } from "next";
-import { clients } from "./src/content/clients";
-import { productMeta } from "./src/content/products";
-import { projectMeta } from "./src/content/projects";
+import { gaId } from "./src/content/analytics";
 import { company } from "./src/content/site";
-import { team } from "./src/content/studio";
-import { testimonials } from "./src/content/testimonials";
 
 // Placeholder content is tagged "Sample" on the site; flag it on every build too.
 const samples = [
-  ...projectMeta.filter((p) => p.sample).map((p) => `project "${p.client}"`),
-  ...productMeta.filter((p) => p.sample).map((p) => `product "${p.name}"`),
-  ...team.filter((m) => m.sample).map((m) => `team member "${m.role}"`),
-  ...clients
-    .filter((c) => c.sample)
-    .map((c) => `client logo "${c.name}" (dev and staging only)`),
-  ...testimonials
-    .filter((t) => t.sample)
-    .map((t) => `review from "${t.company}"`),
   ...(company.sample
     ? ["company details for the privacy policy and terms (site.ts)"]
     : []),
@@ -31,16 +18,28 @@ const isDev = process.env.NODE_ENV === "development";
 /** SITE_ENV=staging keeps a staging deploy out of search engines (see also robots.ts). */
 const isStaging = process.env.SITE_ENV === "staging";
 
-// No third-party scripts, styles, fonts or images: everything loads from the site itself.
+// Google Analytics' origins, allowed only when it's configured (it still loads only after
+// consent). Per Google's CSP guide for GA4.
+const ga = gaId
+  ? {
+      script: " https://www.googletagmanager.com",
+      connect:
+        " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+      img: " https://*.google-analytics.com https://*.googletagmanager.com",
+    }
+  : { script: "", connect: "", img: "" };
+
+// No third-party scripts, styles, fonts or images besides Google Analytics (when configured):
+// everything else loads from the site itself.
 // 'unsafe-inline' is needed for Next's inline scripts on prerendered pages (nonces would make
 // every page dynamic); 'unsafe-eval' only in development, where React uses it for error stacks.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${ga.script}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data:",
+  `img-src 'self' blob: data:${ga.img}`,
   "font-src 'self'",
-  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  `connect-src 'self'${isDev ? " ws:" : ""}${ga.connect}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

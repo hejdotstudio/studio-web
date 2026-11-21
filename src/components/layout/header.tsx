@@ -1,52 +1,48 @@
-import { nav, site } from "@/content/site";
-import { ButtonLink } from "@/components/ui/button";
+import { ArrowUpRight } from "@/components/ui/icons";
+import { serviceMeta } from "@/content/services";
+import { site } from "@/content/site";
 import { getI18n } from "@/i18n/server";
-import { LanguageMenu } from "./language-switcher";
 import { Logo } from "./logo";
-import { MobileNav } from "./mobile-nav";
-import { NavLink } from "./nav-link";
 
+const link = "transition-colors duration-200 hover:text-ink";
+
+/**
+ * The header: the symbol on the left, three small mono links on the right (the services,
+ * with their count, the about section, and an email). Not sticky; the page is short.
+ */
 export async function Header() {
   const { dict, href } = await getI18n();
-  const links = nav.map((item) => ({
-    href: href(item.path),
-    label: dict.nav[item.key],
-  }));
-  const logoLabel = `${site.name}, ${dict.ui.home}`;
+  const home = href("/");
 
-  // A clean, full-width bar: paper with one hairline underneath, sticky at the top. Links
-  // and language are plain; the pixel symbol and the pixel-built action are the only pixel
-  // elements. The
-  // full nav needs about 1024px in the longest language (German); below that the bar holds
-  // the menu button.
   return (
-    // Height: h-16 + the 1px hairline = 65px, md: h-20 + 1px = 81px (--header-h in globals.css).
-    <header className="sticky top-0 z-40 border-b border-line bg-paper">
-      <div className="container-page flex h-16 items-center justify-between gap-6 md:h-20">
-        <Logo href={href("/")} label={logoLabel} />
-        <nav
-          aria-label={dict.ui.mainNav}
-          className="hidden items-center gap-8 lg:flex"
-        >
-          <ul className="flex items-center gap-7">
-            {links.map((item) => (
-              <li key={item.href}>
-                <NavLink href={item.href}>{item.label}</NavLink>
-              </li>
-            ))}
-          </ul>
-          <LanguageMenu className="label text-ink-muted hover:text-cobalt data-popup-open:text-cobalt" />
-          <ButtonLink href={href("/contact")} size="sm">
-            {dict.ui.startProject}
-          </ButtonLink>
-        </nav>
-        <MobileNav
-          home={{ href: href("/"), label: dict.ui.home }}
-          links={links}
-          contactHref={href("/contact")}
-          logoLabel={logoLabel}
-        />
-      </div>
+    <header className="container-page flex items-start justify-between pt-6 md:pt-8">
+      <Logo href={home} label={dict.ui.home} />
+      <nav aria-label={dict.ui.mainNav} className="pt-3">
+        <ul className="label flex items-center gap-5 text-ink-muted md:gap-8">
+          <li>
+            <a href={`${home}#services`} className={link}>
+              {dict.ui.services}
+              <sup className="ml-1 text-[0.625rem]">
+                {String(serviceMeta.length).padStart(2, "0")}
+              </sup>
+            </a>
+          </li>
+          <li>
+            <a href={`${home}#about`} className={link}>
+              {dict.ui.about}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`mailto:${site.email.sales}`}
+              className={`${link} inline-flex items-center gap-1`}
+            >
+              {dict.ui.sayHej}
+              <ArrowUpRight aria-hidden className="size-3" />
+            </a>
+          </li>
+        </ul>
+      </nav>
     </header>
   );
 }

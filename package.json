@@ -8,18 +8,15 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "font:build": "node scripts/pixel-font/build.mjs"
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "clsx": "^2.1.1",
-    "lenis": "1.3.27",
+    "lucide-react": "^1.76.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "react-email": "^6.11.12",
-    "resend": "^6.38.0",
     "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {
@@ -29,7 +26,6 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
-    "opentype.js": "1.3.4",
     "prettier": "^3.10.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"

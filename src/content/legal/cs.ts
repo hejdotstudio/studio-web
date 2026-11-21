@@ -7,7 +7,7 @@ export const cs: LegalDocs = {
     title: "Ochrana osobních údajů",
     description: "Jak Hej Studio na tomto webu zachází s osobními údaji.",
     intro:
-      "Sbíráme co nejméně. Tento web nepoužívá žádné sledování, analytiku ani reklamu. Jediné osobní údaje, které dostáváme, jsou ty, které nám pošlete přes kontaktní formulář nebo e-mailem.",
+      "Sbíráme co nejméně údajů a nezobrazujeme žádnou reklamu. Google Analytics se spustí, jen pokud s tím souhlasíte; jinak od vás dostáváme jen to, co nám pošlete e-mailem.",
     sections: [
       {
         heading: "Kdo jsme",
@@ -19,9 +19,8 @@ export const cs: LegalDocs = {
       {
         heading: "Co shromažďujeme a proč",
         blocks: [
-          "Když nám pošlete poptávku přes kontaktní formulář, dostaneme údaje, které vyplníte: jméno, e-mailovou adresu, firmu (pokud ji uvedete), vybrané služby, rozpočet a termín a vaši zprávu.",
+          "Když nám napíšete e-mail, dostaneme vaši e-mailovou adresu, vaše jméno, pokud ho uvedete, a vše, co napíšete.",
           "Používáme je jen k tomu, abychom vám odpověděli, připravili nabídku a v případě spolupráce realizovali projekt. Právním základem je provedení opatření před uzavřením smlouvy na vaši žádost (čl. 6 odst. 1 písm. b) GDPR) a náš oprávněný zájem odpovídat na poptávky (čl. 6 odst. 1 písm. f) GDPR).",
-          "Totéž platí, když nám napíšete přímo e-mailem.",
           "Vaše údaje nikdy nepoužíváme pro newslettery ani marketing a nikdy je neprodáváme.",
         ],
       },
@@ -32,11 +31,21 @@ export const cs: LegalDocs = {
         ],
       },
       {
+        id: "analytics",
+        heading: "Analytika",
+        blocks: [
+          "Pokud v liště o cookies kliknete na „Přijmout“, používáme Google Analytics 4 od společnosti Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irsko, abychom věděli, jak se web používá: které stránky lidé navštěvují, jak nás našli a jaké zařízení a prohlížeč používají. Pomáhá nám to web zlepšovat.",
+          "Google Analytics ukládá cookies (_ga a _ga_…) s náhodným identifikátorem, které vyprší nejpozději za dva roky. IP adresy nezaznamenává ani neukládá. Shromážděná data uchováváme nejvýše 14 měsíců, signály Google a reklamní funkce máme vypnuté a data nepoužíváme k tomu, abychom vás identifikovali.",
+          "Google může data zpracovávat ve Spojených státech. Společnost Google LLC je certifikována v rámci EU–US Data Privacy Framework, takže předání pokrývá rozhodnutí Evropské komise o odpovídající ochraně.",
+          "Právním základem je váš souhlas (čl. 6 odst. 1 písm. a) GDPR a § 89 odst. 3 zákona o elektronických komunikacích). Bez něj se Google Analytics vůbec nenačte. Svou volbu můžete kdykoli změnit v „Nastavení cookies“ v patičce každé stránky; odvolání souhlasu nemá vliv na zpracování, které proběhlo před ním.",
+        ],
+      },
+      {
         id: "cookies",
         heading: "Cookies a místní úložiště",
         blocks: [
-          "Tento web nepoužívá cookies.",
-          "Pokud si vyberete jazyk, zavřete nabídku k přepnutí jazyka nebo upozornění o cookies, váš prohlížeč si tuto volbu zapamatuje v místním úložišti. Zůstává ve vašem zařízení, nikdy se nám neodesílá a v nastavení prohlížeče ji můžete kdykoli smazat.",
+          "Tento web ukládá cookies, jen pokud souhlasíte s analytikou (viz „Analytika“ výše). Bez vašeho souhlasu neukládá žádné.",
+          "Vaše volby — zvolený jazyk, zavřený návrh na změnu jazyka a vaši odpověď v liště o cookies — si pamatuje místní úložiště vašeho prohlížeče. Zůstávají ve vašem zařízení, nikdy se nám neposílají a kdykoli je můžete smazat v nastavení prohlížeče.",
           "Písma načítáme z naší vlastní domény, takže načtení stránky nekontaktuje Google ani žádnou jinou třetí stranu.",
         ],
       },
@@ -46,8 +55,9 @@ export const cs: LegalDocs = {
           "Osobní údaje sdílíme jen s poskytovateli, kteří nám pomáhají provozovat web a studio, a jen v rozsahu, který potřebují:",
           {
             list: [
-              "s poskytovatelem hostingu, který web provozuje;",
-              "s poskytovatelem e-mailu, který doručuje poptávky z formuláře a naše odpovědi.",
+              "náš poskytovatel hostingu, který web provozuje;",
+              "náš poskytovatel e-mailu, který doručuje naši poštu;",
+              "Google pro analytiku, a to jen s vaším souhlasem.",
             ],
           },
           "Údaje zpracovávají naším jménem na základě smluv o zpracování osobních údajů. Pokud některý poskytovatel zpracovává údaje mimo Evropský hospodářský prostor, spoléháme na rozhodnutí Evropské komise o odpovídající ochraně nebo na standardní smluvní doložky.",
@@ -79,12 +89,11 @@ export const cs: LegalDocs = {
       {
         heading: "Změny těchto zásad",
         blocks: [
-          "Pokud se změní to, co s údaji děláme, například když přidáme analytiku, aktualizujeme tuto stránku a datum výše ještě předtím, než změna začne platit.",
+          "Pokud se změní, co s údaji děláme, upravíme tuto stránku a datum výše dříve, než změna začne platit.",
         ],
       },
     ],
   },
-
   terms: {
     title: "Podmínky užívání",
     description: "Podmínky užívání webu Hej Studio.",

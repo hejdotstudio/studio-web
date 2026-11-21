@@ -1,168 +1,54 @@
-import type { SVGProps } from "react";
+import type { ComponentType, SVGProps } from "react";
+import {
+  ArrowLeft as LucideArrowLeft,
+  ArrowRight as LucideArrowRight,
+  ArrowUpRight as LucideArrowUpRight,
+  AppWindow,
+  Check as LucideCheck,
+  ChevronDown,
+  Infinity as LucideInfinity,
+  Info as LucideInfo,
+  Menu as LucideMenu,
+  PenTool,
+  Pause as LucidePause,
+  Play as LucidePlay,
+  Plus as LucidePlus,
+  Sparkles as LucideSparkles,
+  TriangleAlert,
+  X,
+  type LucideProps,
+} from "lucide-react";
 
-// The site's icons: pixel glyphs drawn on a small square grid (mostly 7×7), part of the brand's pixel side
-// (DESIGN.md, Personality). Import icons from here; add new ones with `pixelIcon`.
+// The site's icons: Lucide, the line set coss ui is drawn with, at a slightly finer stroke
+// (1.75) to sit with Geist. Import icons from here, never from lucide-react directly, so
+// the set and its stroke stay consistent.
 
 // `weight` is accepted (and ignored) so call sites can stay icon-library agnostic.
 type IconProps = SVGProps<SVGSVGElement> & { weight?: string };
 
-/**
- * Builds an icon from rows of a square grid, where "#" is a filled pixel. For crisp edges,
- * render it at a whole multiple of the grid: 14px for 7×7, 18px for 9×9.
- */
-function pixelIcon(name: string, rows: string[]) {
-  const d = rows
-    .flatMap((row, y) =>
-      [...row].map((cell, x) => (cell === "#" ? `M${x} ${y}h1v1h-1z` : "")),
-    )
-    .join("");
-
-  function PixelIcon(iconProps: IconProps) {
+function icon(name: string, Glyph: ComponentType<LucideProps>) {
+  function Icon(iconProps: IconProps) {
     const props = { ...iconProps };
     delete props.weight;
-    return (
-      <svg
-        width="1em"
-        height="1em"
-        viewBox={`0 0 ${rows.length} ${rows.length}`}
-        fill="currentColor"
-        shapeRendering="crispEdges"
-        {...props}
-      >
-        <path d={d} />
-      </svg>
-    );
+    return <Glyph size="1em" strokeWidth={1.75} {...(props as LucideProps)} />;
   }
-  PixelIcon.displayName = name;
-  return PixelIcon;
+  Icon.displayName = name;
+  return Icon;
 }
 
-export const ArrowRight = pixelIcon("ArrowRight", [
-  "...#...",
-  "....#..",
-  ".....#.",
-  "#######",
-  ".....#.",
-  "....#..",
-  "...#...",
-]);
-
-export const ArrowLeft = pixelIcon("ArrowLeft", [
-  "...#...",
-  "..#....",
-  ".#.....",
-  "#######",
-  ".#.....",
-  "..#....",
-  "...#...",
-]);
-
-export const ArrowUpRight = pixelIcon("ArrowUpRight", [
-  "..#####",
-  ".....##",
-  "....#.#",
-  "...#..#",
-  "..#...#",
-  ".#.....",
-  "#......",
-]);
-
-export const Play = pixelIcon("Play", [
-  ".#.....",
-  ".##....",
-  ".###...",
-  ".####..",
-  ".###...",
-  ".##....",
-  ".#.....",
-]);
-
-export const Pause = pixelIcon("Pause", [
-  ".......",
-  ".##.##.",
-  ".##.##.",
-  ".##.##.",
-  ".##.##.",
-  ".##.##.",
-  ".......",
-]);
-
-export const CaretDown = pixelIcon("CaretDown", [
-  ".......",
-  "#.....#",
-  ".#...#.",
-  "..#.#..",
-  "...#...",
-  ".......",
-  ".......",
-]);
-
-export const Check = pixelIcon("Check", [
-  ".......",
-  "......#",
-  ".....#.",
-  "#...#..",
-  ".#.#...",
-  "..#....",
-  ".......",
-]);
-
-export const Close = pixelIcon("Close", [
-  "#.....#",
-  ".#...#.",
-  "..#.#..",
-  "...#...",
-  "..#.#..",
-  ".#...#.",
-  "#.....#",
-]);
-
-export const Menu = pixelIcon("Menu", [
-  ".......",
-  "#######",
-  ".......",
-  "#######",
-  ".......",
-  "#######",
-  ".......",
-]);
-
-export const Minus = pixelIcon("Minus", [
-  ".......",
-  ".......",
-  ".......",
-  "#######",
-  ".......",
-  ".......",
-  ".......",
-]);
-
-export const Plus = pixelIcon("Plus", [
-  "...#...",
-  "...#...",
-  "...#...",
-  "#######",
-  "...#...",
-  "...#...",
-  "...#...",
-]);
-
-export const Info = pixelIcon("Info", [
-  "...#...",
-  ".......",
-  "..##...",
-  "...#...",
-  "...#...",
-  "...#...",
-  "..###..",
-]);
-
-export const Warning = pixelIcon("Warning", [
-  "...#...",
-  "...#...",
-  "...#...",
-  "...#...",
-  "...#...",
-  ".......",
-  "...#...",
-]);
+export const ArrowRight = icon("ArrowRight", LucideArrowRight);
+export const ArrowLeft = icon("ArrowLeft", LucideArrowLeft);
+export const ArrowUpRight = icon("ArrowUpRight", LucideArrowUpRight);
+export const Play = icon("Play", LucidePlay);
+export const Pause = icon("Pause", LucidePause);
+export const CaretDown = icon("CaretDown", ChevronDown);
+export const Check = icon("Check", LucideCheck);
+export const Close = icon("Close", X);
+export const Menu = icon("Menu", LucideMenu);
+export const Plus = icon("Plus", LucidePlus);
+export const Info = icon("Info", LucideInfo);
+export const Warning = icon("Warning", TriangleAlert);
+export const Pen = icon("Pen", PenTool);
+export const Window = icon("Window", AppWindow);
+export const Sparkles = icon("Sparkles", LucideSparkles);
+export const Infinity = icon("Infinity", LucideInfinity);

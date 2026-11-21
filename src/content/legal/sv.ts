@@ -8,7 +8,7 @@ export const sv: LegalDocs = {
     description:
       "Så hanterar Hej Studio personuppgifter på den här webbplatsen.",
     intro:
-      "Vi samlar in så lite som möjligt. Den här webbplatsen har ingen spårning, ingen analys och ingen reklam. De enda personuppgifter vi får är de du skickar till oss via kontaktformuläret eller via e-post.",
+      "Vi samlar in så lite som möjligt och visar ingen reklam. Google Analytics körs bara om du godkänner det; annars får vi bara de personuppgifter du skickar till oss via e-post.",
     sections: [
       {
         heading: "Vilka vi är",
@@ -20,9 +20,8 @@ export const sv: LegalDocs = {
       {
         heading: "Vad vi samlar in och varför",
         blocks: [
-          "När du skickar en förfrågan via kontaktformuläret får vi de uppgifter du fyller i: ditt namn, din e-postadress, ditt företag (om du anger det), de tjänster, den budget och den tidsplan du väljer, samt ditt meddelande.",
+          "När du mejlar oss får vi din e-postadress, ditt namn om du anger det, och det du skriver.",
           "Vi använder dem bara för att svara dig, ta fram ett förslag och, om vi börjar samarbeta, genomföra projektet. Den rättsliga grunden är åtgärder på din begäran innan ett avtal ingås (art. 6.1 b i dataskyddsförordningen, GDPR) och vårt berättigade intresse av att besvara förfrågningar (art. 6.1 f GDPR).",
-          "Detsamma gäller när du mejlar oss direkt.",
           "Vi använder aldrig dina uppgifter för nyhetsbrev eller marknadsföring, och vi säljer dem aldrig.",
         ],
       },
@@ -33,11 +32,21 @@ export const sv: LegalDocs = {
         ],
       },
       {
+        id: "analytics",
+        heading: "Analys",
+        blocks: [
+          "Om du klickar på ”Godkänn” i cookie-rutan använder vi Google Analytics 4 från Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland, för att förstå hur webbplatsen används: vilka sidor som besöks, hur besökare hittade oss och vilken typ av enhet och webbläsare de använder. Det hjälper oss att förbättra webbplatsen.",
+          "Google Analytics sätter cookies (_ga och _ga_…) med en slumpmässig identifierare som upphör efter högst två år. IP-adresser loggas eller lagras inte. Vi sparar insamlade uppgifter i högst 14 månader, Google-signaler och annonsfunktioner är avstängda, och vi använder inte uppgifterna för att identifiera dig.",
+          "Google kan behandla uppgifterna i USA. Google LLC är certifierat enligt EU–US Data Privacy Framework, så överföringen omfattas av Europeiska kommissionens beslut om adekvat skyddsnivå.",
+          "Den rättsliga grunden är ditt samtycke (art. 6.1 a GDPR och § 89(3) i den tjeckiska lagen om elektronisk kommunikation). Utan det laddas Google Analytics inte alls. Du kan ändra ditt val när som helst under ”Cookie-inställningar” längst ned på varje sida; att återkalla samtycket påverkar inte behandling som skett innan.",
+        ],
+      },
+      {
         id: "cookies",
         heading: "Cookies och lokal lagring",
         blocks: [
-          "Den här webbplatsen använder inga cookies.",
-          "Om du väljer ett språk, avvisar förslaget att byta språk eller stänger meddelandet om cookies, kommer din webbläsare ihåg valet i sin lokala lagring. Det stannar på din enhet, skickas aldrig till oss och du kan rensa det när som helst i webbläsarens inställningar.",
+          "Den här webbplatsen sätter cookies bara om du godkänner analys (se ”Analys” ovan). Utan ditt samtycke sätter den inga.",
+          "Dina val – språket du väljer, ett avfärdat språkförslag och ditt svar i cookie-rutan – sparas i webbläsarens lokala lagring. De stannar på din enhet, skickas aldrig till oss och du kan rensa dem när som helst i webbläsarens inställningar.",
           "Våra typsnitt levereras från vår egen domän, så när en sida laddas kontaktas varken Google eller någon annan tredje part.",
         ],
       },
@@ -47,8 +56,9 @@ export const sv: LegalDocs = {
           "Vi delar personuppgifter bara med leverantörer som hjälper oss att driva webbplatsen och vår studio, och bara i den mån de behöver dem:",
           {
             list: [
-              "vår hostingleverantör, som levererar webbplatsen;",
-              "vår e-postleverantör, som levererar förfrågningar från kontaktformuläret och våra svar.",
+              "vår webbhotellsleverantör, som levererar webbplatsen;",
+              "vår e-postleverantör, som levererar vår e-post;",
+              "Google, för analys, bara om du godkänner det.",
             ],
           },
           "De behandlar uppgifterna för vår räkning enligt personuppgiftsbiträdesavtal. Om en leverantör behandlar uppgifter utanför Europeiska ekonomiska samarbetsområdet stödjer vi oss på ett beslut om adekvat skyddsnivå från Europeiska kommissionen eller på standardavtalsklausuler.",
@@ -80,12 +90,11 @@ export const sv: LegalDocs = {
       {
         heading: "Ändringar i den här policyn",
         blocks: [
-          "Om det vi gör med uppgifter ändras, till exempel om vi lägger till analys, uppdaterar vi den här sidan och datumet ovan innan ändringen börjar gälla.",
+          "Om det vi gör med uppgifter ändras uppdaterar vi den här sidan och datumet ovan innan ändringen börjar gälla.",
         ],
       },
     ],
   },
-
   terms: {
     title: "Användarvillkor",
     description: "Villkoren för att använda Hej Studios webbplats.",

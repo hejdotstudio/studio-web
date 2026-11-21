@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LegalPage } from "@/components/sections/legal-page";
+import { LegalPage } from "@/components/legal/legal-page";
 import { getLegal } from "@/content/legal";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";

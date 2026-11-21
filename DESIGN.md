@@ -1,130 +1,85 @@
-# Hej Studio — Design system
+# Hej Studio — design system
 
-Minimal and editorial, with a wink. The site uses a cool grey paper page, deep ink text, and cobalt used carefully: for actions, plus one full-bleed blue moment per page. Personality comes from pixels: our own pixel typeface, and pixel-built shapes, icons and logo moments. Two typefaces only: Geist and Hej Pixel. Structure comes from typography and whitespace. Content is grouped by space, and where it needs a container, by soft `surface` panels (no borders); there are no divider rules between sections or rows, and no shadows or gradients.
-
-References (from Mobbin): Büro (numbered rows, forms laid out as rows), Locomotive (a full-bleed brand-blue contact page), Fiasco and Instrument (calm work grids with captions and tags), Analogue (compact nav), Koto (service rows with a short description). For the personality layer: Wild (pixel chips with stepped corners), Unfair (a cobalt block dissolving into pixels), Mistral (pixel accents kept small and rare); for the header: mymind and Analogue (a compact floating bar), FREITAG and Cloudstudio (pixel and mono-style nav labels).
-
-All tokens live in `src/app/globals.css` (`@theme`). Pages use token names and never raw hex values.
+One quiet page in the manner of saintyeti.com: a white page, one sentence that says who
+we are, what we do as a shelf of app tabs with one large tinted panel, then how we work
+and how to reach us. Minimal and Apple-like: few words, soft shapes, no decoration that
+doesn't carry content.
 
 ## Color
 
-| Token             | Value     | Role                                                                                                                                      |
-| ----------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `paper`           | `#f4f5f7` | Page background, a cool grey from the same family as cobalt. Text color on cobalt                                                         |
-| `surface`         | `#e9ebf0` | Soft panels (product rows, results, principles), image placeholders, subtle fills. Close to paper on purpose: it groups without boxing in |
-| `surface-strong`  | `#dfe2e9` | Hover on `surface` panels that are links                                                                                                  |
-| `line`            | `#d6dae3` | Borders of popups, chips and inputs on paper. Not for dividing sections or rows                                                           |
-| `ink`             | `#0d1430` | Headings and body text (16.6:1 on paper)                                                                                                  |
-| `ink-muted`       | `#565b70` | Secondary text and captions (6.2:1 on paper)                                                                                              |
-| `cobalt`          | `#2a47e8` | Primary buttons, links, focus ring, the full-bleed brand section (6.1:1 with paper)                                                       |
-| `cobalt-hover`    | `#1f38c4` | Hover and pressed state for cobalt                                                                                                        |
-| `cobalt-line`     | `#4b63ee` | Dividers and input borders on a cobalt background                                                                                         |
-| `cobalt-muted`    | `#d6dcfc` | Secondary text on cobalt (4.9:1)                                                                                                          |
-| `error`           | `#b42318` | Field errors on paper                                                                                                                     |
-| `error-on-cobalt` | `#ffd4c7` | Field errors on cobalt                                                                                                                    |
-| `success`         | `#1d7044` | The "Live" status badge                                                                                                                   |
+| Token       | Value       | Role                                                        |
+| ----------- | ----------- | ----------------------------------------------------------- |
+| `paper`     | `#ffffff`   | The page, pills, icon tiles                                 |
+| `surface`   | `#f4f5f7`   | The contact card                                            |
+| `line`      | `#e6e8ee`   | Hairlines between shelf columns, the footer rule            |
+| `ink`       | `#0d1430`   | Text, the dark button                                       |
+| `ink-muted` | `#6a6f82`   | The second half of a headline, descriptions, nav, footer    |
+| `cobalt`    | `#2a47e8`   | The accent: result figures, focus rings, selection, mockups |
+| `tint-1..4` | blue washes | One per shelf panel                                         |
 
-Rules: there's no pure white or pure black anywhere. Cobalt is the only accent color. Cobalt surfaces are the home hero and closing CTA card, and the whole Contact page; everything else sits on paper.
+Headlines are split in two tones: the statement in ink, the rest in `ink-muted`.
 
 ## Typography
 
-- **Geist Sans**: display, headings and body
-- **Hej Pixel** (`font-pixel`), our own pixel typeface, drawn on the same grids as the icons (5×7 capitals and digits, a 5-row x-height, accents for Czech, German, Swedish and Dutch). The glyphs live in `scripts/pixel-font/glyphs.mjs`; `pnpm font:build` writes `src/app/fonts/hej-pixel.otf`. Used for small uppercase labels (`.label`), big index and result numbers ("01", "+40%"), status badges, the cursor bubble and the 404 numeral.
-- Sizing pixel type: one font pixel is 0.1em: keep pixel text at sizes where that lands on whole screen pixels (labels are 15px, so 1.5px pixels, with 0.1em tracking for one pixel between letters)
+Geist for text, Geist Mono for navigation and labels.
 
-| Token          | Size / line height                                  | Use                        |
-| -------------- | --------------------------------------------------- | -------------------------- |
-| `text-display` | clamp(3rem, 7.5vw, 7rem) / 0.95, tracking -0.045em  | Hero statement only        |
-| `text-h1`      | clamp(2.5rem, 5vw, 4.5rem) / 1.0, tracking -0.035em | Page titles                |
-| `text-h2`      | clamp(2rem, 3.5vw, 3rem) / 1.05, tracking -0.03em   | Section titles             |
-| `text-h3`      | 1.5rem / 1.2, tracking -0.015em                     | Row titles, card titles    |
-| `text-lead`    | 1.25rem / 1.5                                       | Intro paragraphs           |
-| `text-base`    | 1rem / 1.6                                          | Body                       |
-| `text-sm`      | 0.875rem / 1.5                                      | Captions, buttons          |
-| `text-label`   | 0.9375rem / 1.4, pixel, uppercase, tracking 0.1em   | Section labels, tags, meta |
+| Token     | Size                              | Use                                            |
+| --------- | --------------------------------- | ---------------------------------------------- |
+| `title`   | clamp(1.875rem, 4vw, 3rem)        | The page sentence, the about sentence, 404     |
+| `heading` | clamp(1.375rem, 2.2vw, 1.75rem)   | A panel's line, the contact title              |
+| `text-xl` | 1.25rem                           | Shelf and service names                        |
+| body      | 1rem                              | Descriptions                                   |
+| `label`   | 0.8125rem mono, uppercase, 0.06em | Nav, panel names, section labels, footer links |
 
-Weights are 400 for body and 500 for headings, buttons and labels. Nothing bolder. Body text is capped at 65ch.
+Weights: 400 and 500. Tight tracking on titles (-0.035em).
 
-## Personality
+## Layout and shape
 
-Two accents, both small. The page should still read as calm and editorial with them removed.
+- `container-page`: max 1440px, 16px gutter on phones, 32px from tablets. Everything is left-aligned.
+- Large vertical rhythm: 80–112px above the title, 112–160px between sections.
+- Panels and cards: 28px radius. Mock screens: 24px. App icons: 18–20px. Pills: full.
+- Shadows: `shadow-soft` (pills, icons) and `shadow-shot` (screens, floating notices). No borders on cards.
 
-- **Pixel**: Hej Pixel type (above); every box, button and chip is pixel-built (Shape, below); `PixelBackdrop` (`ui/pixel-backdrop.tsx`), a canvas of 14px paper pixels drifting over the whole of the hero and the CTA card: slow clouds in three faint opacity steps (6, 12 and 20%), dithered at their edges, redrawn about 8 times a second in hard steps, with a short, faint trail lighting up under the pointer (no bright pixels) (a still frame with reduced motion; paused off screen). A small pixel play/pause button (`MotionToggle`, 36px, a cobalt-line outline that fills paper on hover) sits 16px in from the bottom-right corner of the hero and of the CTA card (24px from tablet in the card), like a video player's controls; the hero's follows the panel's edge in as it shrinks (`right: calc(var(--cx) + 1rem)`), and it comes last in each, after the buttons, in tab order; both share one setting (`lib/motion-pause.ts`), so pausing either stops the pixels in both and holds the hero's typing word in full with a steady cursor. It's kept in memory only (it lasts while browsing and resets on a full reload), because the cookie note promises that only the language choice is stored. Hidden with reduced motion, where nothing moves; `PixelDissolve`, the cobalt edge that breaks into pixels where the Contact page meets the footer (one per page at most); pixel icons (below); and the page transition, a cobalt curtain built from pixel blocks around a pixel version of the symbol (Motion).
+## Components
 
-## Spacing and layout
-
-- 4px base scale (Tailwind default). Common steps: 2, 3, 4, 6, 8, 12, 16, 24, 32.
-- Content container: `max-w-[1360px]`, with 20px gutters on mobile and 40px on desktop (`px-5 md:px-10`).
-- Vertical rhythm between sections: `py-24 md:py-36`.
-- 12-column grid on desktop.
-- **One section header everywhere** (`Section` in `ui/section.tsx`): label and title on the left, an optional "see all" link on the right. No supporting paragraph: the title carries the section. No rule above it: sections are set apart by their padding. Content starts on the same left edge below it. Don't indent or offset content on its own.
-- **Arrows and icons** come from the icon library (`ui/icons.tsx`), never typed as text glyphs (→, ↗).
-- Home page order: hero → featured project → statement → client logos → selected work → services → how we work → products → reviews → CTA band.
-- **Footer**: motto with the two email addresses, then Studio / Services / Elsewhere link columns, the big wordmark, and one bottom row: © and the system status on the left; Privacy, Terms and the language menu on the right. The status (`src/lib/status.ts`) reads the incident.io widget API of status.hej.studio on the server, cached for a minute (stale-while-revalidate), and shows the worst current state as a pixel square plus label linking to the status page: green (`success`) all systems operational, cobalt maintenance in progress, amber (`warning`) degraded performance or partial outage, red (`error`) major outage. Only the summary is used, never incident text. It sits in a `<Suspense>` boundary whose fallback (and the result when the page can't be read) is a plain "Status" link, so it never holds up a page or guesses. The legally required business details sit in small print below it.
-- **Client logos** (`src/content/clients.ts`): one row with its "Trusted by" label beside it (above it on phones), no rule. Logos are single-colour SVGs in `/public/clients` with a tight viewBox, made of outlined `<path>`s only. They are inlined as React elements in `currentColor` at one height (wordmarks 28px, symbols 24px with the name beside them), muted ink until hovered, so CSS controls every path and no brand shouts. Only with the client's permission. The sample logos are real brands that aren't clients, so they render in development and on staging only, never in a production build.
-- **Reviews** (`src/content/testimonials.ts`, `QuoteRotator`): one big quote at a time (`text-h2`, up to 28ch, no card) with the attribution under it, moving on by itself every 7 seconds. Under it a pixel counter ("01 / 03") and one thin bar per quote: the current bar fills in cobalt (a CSS animation, paused with `animation-play-state`), and when it's full the next quote fades and rises in (500ms). A bar jumps to its quote. It holds while hovered or focused, while off screen and while motion is paused (`MotionToggle`); with reduced motion it doesn't play and the current bar shows full. All quotes are stacked in one grid cell, so the section keeps the longest one's height. Screen readers hear the change only when it isn't playing by itself. Quotes stay in the language they were written in (`lang`), with that language's quotation marks, and are never translated or edited.
-
-## Shape and depth
-
-- Shape: no rounded corners. Everything is drawn as pixel art with a pixel-art rounded corner (the first row misses three pixels, the next two miss one), `--px` being one pixel: `pixel-frame` for anything focusable or outlined (buttons, chips, filters, product rows, popups): it draws a fill (`--pixel-fill`) and a one-pixel outline (`--pixel-line`) behind the content, 2px pixels by default (`--pixel-size`), and leaves the focus ring visible; `pixel-corners` / `-md` / `-lg` (2, 4, 6px pixels) clip static content to the shape (badges and tags, cards and images, the CTA card); `pixel-corners-tail` for the cursor bubble. Never use a clip-path on something focusable: it cuts off the focus ring. Text inputs stay a single bottom rule. Pixel frames inherit their colours, so a frame inside another frame sets `--pixel-fill`, `--pixel-line` and `--pixel-size` itself. Small chips (status, sample, project tags) share `tagClasses` (`ui/tag.ts`): a fixed 28px height with centred text, so they line up with each other and with a title beside them; rows that pair a title with chips use `items-center`, not `items-baseline`.
-- No shadows. Depth comes from the shift between `surface` and `paper` (cards for results and principles; product rows as panels that deepen to `surface-strong` on hover). Popups (toasts, the cookie and language notes) are the one exception: a pixel frame with a `line` outline plus `pixel-shadow`, a soft-coloured hard 4px offset shadow that follows the pixel shape.. Toasts lead with a round icon picked by `type`: a cobalt check for `success`, a red warning for `error`, a cobalt info mark on `surface-strong` otherwise.
-
-## Components (built on Base UI, in `src/components/ui`)
-
-- **Button**: pixel-built (`pixel-frame`): `primary` is a cobalt pixel block with paper text, `secondary` a pixel ink outline that fills with ink on hover, `quiet` is text with an underline on hover. On cobalt surfaces (CTA card, Contact page, mobile menu) never use a paper-filled button: the main action is `secondary` (a paper outline that fills on hover) and the rest are `quiet` paper text links. Height is 44px for md and 36px for sm. Focus is a 2px cobalt ring with a 2px offset (a paper ring on cobalt). Disabled is 40% opacity with `cursor-not-allowed`.
-- **Link**: ink, with an underline that grows from the left on hover (motion-safe only).
-- **Input/Textarea**: a borderless field with a bottom `line` rule. The label sits above it in `text-label`. On focus the rule turns cobalt; on error it turns `error` and the message appears below.
-- **Chip** (Checkbox / Toggle): a pixel outline (`pixel-frame`, `cobalt-line` on cobalt, `line` on paper). When selected it fills (paper on cobalt, ink on paper).
-- **Lists**: services are an open two-by-two grid with large cobalt numbers, like the process steps; process steps are columns carried by large cobalt numbers; products are padded `surface` panels that deepen to `surface-strong` on hover. The FAQ accordion keeps its rules, because they mark what expands. No other divider rules.
-- **Work card**: a `surface` image block (4:3 or 16:10), then the title (h3), a one-line description in muted text and mono tags.
-- **Hero**: a full-screen cobalt panel (paper text, `PixelBackdrop` across all of it) that runs up behind the floating header (`.hero-panel`). As the page scrolls (the first 60% of a screen) it shrinks to the page's content edge, where the header bar and everything below line up; it's square while it fills the screen, and its 6px pixel corners appear as soon as it starts to shrink. It's a scroll-driven CSS animation; without support or with reduced motion it's simply the card. Inside, with the CTA card's inner padding (24px, 56px from tablet): no label above it; the motto "We build [products] people keep open." in the middle of the screen (`meta.motto` with `#` for the word, `meta.mottoWords`), the typing word in paper pixel type, no shadow; and at the foot, under a cobalt rule, the lead with the buttons under it (paper outline `secondary` and `quiet`, as on any cobalt surface) and, from 1024px, the four services numbered 01–04, so the width of a desktop screen is used. Elsewhere (footer, share image, the screen-reader text) the motto uses its first word; the footer sets it in cobalt pixel type. The Statement section opens with a different line ("One team, start to finish.") so the page doesn't repeat the motto.
-- **Nav**: a clean, full-width bar: paper with one `line` hairline underneath, sticky at the top, 64px tall (80px from md) plus the hairline. No pixel frame, pixel type or shadow; the pixel symbol on the left and the pixel-built "Start a project" button (small `primary`) on the right are the only pixel elements. Between them: the pages as plain Geist links at 15px, muted until hovered, when the text turns cobalt and a 2px cobalt underline grows in from the left (300ms, `ease-out-soft`) and shrinks back on leave; the current page keeps it, with its text in cobalt. Then the language menu (the code in Hej Pixel, label style like the footer's, and a caret; muted, cobalt on hover and while open). Below 1024px (where the full nav no longer fits in German, the longest language) the bar holds the symbol and a plain "Menu" button; the full-screen cobalt menu keeps its logo and close button in the same spot, over a `cobalt-line` hairline. The header takes `--header-h` (65px, 81px from md); a page whose first section is full-bleed colour pulls it up behind the header with `-mt-(--header-h)` and adds the same back as padding (the Contact page, the home hero), so no paper strip shows.
-- **Language menu**: a plain list: a paper box with slightly rounded corners (6px, rows 4px) — the one rounded element on the site — a `line` hairline and `shadow-pop`, fading and sliding in 4px over 150ms; one row per language name in Geist at 15px, muted, a highlighted row (hover or keyboard) turns its text cobalt, no background,, and the current language in cobalt with a check. The trigger shows the language code in the label style (Hej Pixel) in the header and the footer alike.
+- **Header** (`layout/header.tsx`): the cobalt symbol on the left; on the right mono links: Services (with their count as a superscript), About, Say hej ↗ (email). Not sticky.
+- **Founder**: the headline ends with "by Viktor Čierňava" in grey (plain text); the footer ends with "founded by Viktor Čierňava", the name underlined and linked to withviktor.com (`ui/founder-link.tsx`; `#` in the copy marks the name; details in `site.founder`).
+- **Shelf** (`home/shelf.tsx`, data in `src/content/services.ts`): the four services as app-icon tabs (WAI-ARIA tabs: hovering with a mouse, clicking or the arrow keys switch the panel), name and starting price under each, hairlines between, inactive ones faded. Below, one tinted panel: the service label, what it is, what's included, a white pill with the price and timeline, and an illustrative screen at 64% width. No client names or invented results until there is real work to show; then the shelf can switch back to projects. On phones the tab row scrolls sideways.
+- **Illustrative screens** (`home/mock-shot.tsx`): drawn in boxes, sized in container units so they scale as one picture: two phones (design), a dashboard with a phone (apps), a document with extracted fields (AI), a release board (partnership). Decorative, hidden from screen readers.
+- **About** (`#about` on the home page): a two-tone sentence, the four process steps in columns (step and duration in mono, title, one line), and a `surface` card with the way in: email (a white pill).
+- **Footer**: one row (what we are · socials in mono · ©), then a hairline and the legal imprint, policies and the language menu in small type.
+- **Floating notices** (cookie note, language suggestion): white, 24px radius, `shadow-shot`, a small ink button and a quiet link.
+- **Analytics consent** (`layout/cookie-notice.tsx`, `lib/consent.ts`, `layout/analytics.tsx`): with `NEXT_PUBLIC_GA_ID` set, the cookie card asks for consent with Accept and Reject as equal buttons; Google Analytics 4 loads only after Accept (ads storage denied, Google signals off), "Cookie settings" in the footer reopens the card, and withdrawing deletes the `_ga` cookies. Without the ID the card only says the site sets no cookies, and the CSP stays first-party. Any new tracking or embed must go through the same consent and get its own section in the privacy policy.
 
 ## Logo
 
-- Files live in `public/brand/` and are referenced only through `src/content/brand.ts`, which picks each file by its fill colour.
-- **Wordmark** (`hej.studio`): the pixel wordmark (`wordmark - pixelated` in `public/brand`), 50 × 9 pixels, so it's crisp at whole multiples of 50px wide: 100px in emails (a 3× PNG in `public/email/`) and 300px (paper) on the share image. The footer uses the cobalt wordmark at full container width. The smooth wordmark files stay in `public/brand` but aren't used on the site.
-- **Symbol**: the pixel symbol (`symbol - pixelated`, 24 × 15 pixels; in that set the `asset` file is the paper one), cobalt at 48px (2px pixels) as the header logo, paper on cobalt in the mobile menu, the share image (192px, 8px pixels) and, redrawn in code, the page transition. Never on top of photos.
-- Favicons and `site.webmanifest` live in `public/`.
-
-## Imagery and icons
-
-- Icons: **pixel glyphs** on a 7×7 grid (`pixelIcon` in `src/components/ui/icons.tsx`, `currentColor`, crisp edges): arrows (→ internal, ↗ external, ← back), plus, caret, check, close, menu, globe, info and warning. There is no icon library; draw new icons the same way. Render them at a whole multiple of their grid so every pixel lands on screen pixels: 14px or 21px for 7×7, 18px for the 9×9 globe. Import them only from `icons.tsx`. `ButtonLink` adds ↗ to external links by itself. No emoji.
-- Project, product and team images: set `image` or `photo` in `src/content` to use a real file. Until then, `Placeholder` draws a composition chosen by `art` (browser, phone, document, split, portrait).
-- Placeholder content carries `sample: true`, which shows a "Sample" tag and a build warning. Remove the flag once the content is real.
+- Files in `public/brand/`, referenced only through `src/content/brand.ts`.
+- **Symbol**: cobalt as the header logo (48px wide); paper on the Hej Forms app icon and the share image.
+- **Wordmark**: paper on the share image only.
 
 ## Motion
 
-Small and soft, so the site feels alive without getting in the way. Every effect is off under `prefers-reduced-motion`, and the classes live in `globals.css`.
-
-- **Smooth scroll**: Lenis (`smooth-scroll.tsx`, `lerp: 0.1`) on top of native scroll. It pauses while the mobile menu is open.
-- **Load-in**: `.intro` rises and fades (stagger set with `--i`, 70ms apart). The hero headline uses `.word > .word-inner` for a masked word-by-word rise.
-- **Scroll-driven (CSS only)**: `.reveal` fades content up, `.grow-y` grows chart bars, `.rise-in-view` handles the footer wordmark, and `.hero-panel` shrinks the home hero to the page's width.
-- **Idle**: `.float` for phones and `.nudge` for arrows.
-- **Typing word** (`TypedWord`): the motto's word in paper Hej Pixel (slightly thickened with a text stroke to sit beside bold Geist) types itself letter by letter, holds for 2.2s, erases and moves to the next, with a blinking pixel block cursor. Hover holds the current word (a word mid-typing still finishes); a click types the next one. Reduced motion: no typing, the whole word shows and a click swaps it. The server renders the first word in full, every word is stacked invisibly so the space fits the longest, and a line break follows the word, so that space always falls at a line end. Punctuation right after the word ("Produkte,") stays attached and appears once the word is fully typed. The cursor is two font pixels wide and x-height tall. Every language gets the full display size. Because the word never breaks, the headline shrinks only on narrow screens, just enough for the longest word (with punctuation and cursor) to fit the width on its own line: `min(var(--text-display), 100cqw / word width in em)`, measured against the hero's content box (`@container`). Hej Pixel letters are 0.6em wide; the cursor and its gap add 0.35em. Longer sentences simply take an extra line (Dutch puts the word on its own line on desktop). It's `aria-hidden`; the heading carries a stable sr-only sentence.
-- **Hover**: images inside any `.group` zoom to 1.03 over 700ms. Arrows slide 4px. Buttons press to 0.98. Text links draw their underline from the left.
-- **Cursor label**: anything with `data-cursor="Label"` (project cards) shows a small cobalt pixel chat bubble (pixel type, stepped corners, square tail corner at the pointer). It springs out of that corner, floats behind the pointer, leans into the movement and bobs gently, then shrinks back on leave. Mouse and trackpad only; reduced motion gets a plain fade.
-- **Scroll storytelling**: `.clip-reveal` opens the featured image from an inset, keeping its pixel corners the whole way (it shares the hero panel's pixel-corner shape). `.fill-word` fills the statement word by word: every word shares the paragraph's `--statement` timeline and gets its own slice of it. The statement has no label or rule: it starts at the page's left edge like the hero, its first sentence (the claim) in ink and on its own line from tablet up, the rest in muted ink. The process steps are plain columns numbered in large cobalt figures; a cobalt line draws above each one in turn on desktop (`--timeline`), and each one as it scrolls into view when stacked. There's no grey track under it. No dots, nodes or icons. The closing card pops up like a popup (`PopIn`): the first time it's a third on screen, it springs up once (rising 72px, scaling from 0.92 with a slight overshoot, fading in over 900ms), then its headline, text, buttons and info row follow 90ms apart. It's time-based, not scroll-linked, and plays only once. It stays visible without JavaScript or with reduced motion.
-- **Page transitions** (`page-transition.tsx`): internal link clicks are caught before Next's `<Link>`. A cobalt curtain builds up out of square pixel blocks (about 22 to the long side of the screen), bottom rows first with some noise, each switching on in one hard step (550ms), while a pixel version of the symbol (24×15, `SYMBOL_PIXELS`) fades in as dim pixels. Its pixels then light up row by row from the bottom like water, with an uneven, wave-like surface, and it glows brighter as it fills; when full it drains from the top and fills again, looping until the next page is ready. Once the page is ready and the first fill is done, the symbol fades and the pixels clear the same way (650ms), and the new page's intro plays. It uses the Web Animations API, so it behaves the same in every browser. Back/forward, modified clicks, external links and reduced motion all skip it.
-- **Easing**: `--ease-out-soft` = `cubic-bezier(0.2, 0.7, 0.2, 1)`. Durations: 150ms for hover, 280–450ms for transitions, 600–1000ms for reveals.
+- The title and the shelf fade up once on load (`.intro`).
+- Shelf panels fade in; their screen rises 24px (`.panel-in`, `.shot-in`).
+- Pills lift 1px on hover; inactive tabs and icons brighten on hover.
+- Everything respects `prefers-reduced-motion`.
 
 ## Languages
 
-English (default, unprefixed: `/work`), Czech (`/cs/work`), German (`/de/work`), Swedish (`/sv/work`) and Dutch (`/nl/work`).
+English (unprefixed), Czech, German, Swedish and Dutch. Copy lives in
+`src/i18n/dictionaries/` (`en.ts` is the source and defines the shape). Data that doesn't
+change between languages lives in `src/content/`. Every internal link goes through
+`href()`. Legal text: `src/content/legal/`; bump `company.legalUpdated` with every change.
 
-- **Copy lives in `src/i18n/dictionaries/`** (`en.ts` is the source; `cs.ts` and `de.ts` must match its shape or the build fails). `src/content/` only holds data that doesn't change between languages: slugs, clients, years, images, links, `sample` flags.
-- **Server Components** call `getI18n()` for `{ locale, dict, href }`; **Client Components** use `useI18n()` for the locale and the shared `ui` strings, and get page copy as props.
-- **Every internal link goes through `href()`** so it keeps the visitor's language.
-- **Tone**: Czech uses the formal "vy"; German uses the informal "du"; Legal pages use "Sie" in German; Swedish uses "du" and Dutch the informal "je" throughout, legal pages included, as is normal in both. Swedish writes `38 %` and `4,8`; Dutch writes `€ 10.000` and `4,8`. The motto keeps `#` where the typing word goes. Czech non-breaking spaces after one-letter words (v, k, s, z, o, u, a, i) are added automatically.
-- **Plurals** use `plural(locale, forms, count)` with `one / few / many / other` forms (Czech needs `few`).
-- **Switching**: a globe menu in the header, inline links in the footer and mobile menu. Visitors are never redirected by browser language; a small card in their language suggests the other version once, and stays away after they choose or dismiss it.
-- **Legal pages** (`/privacy`, `/terms`): text in `src/content/legal/{en,cs,de,sv,nl}.ts`, company details in `company` in `site.ts`. Bump `company.legalUpdated` with every change. If the site starts using cookies, analytics or new services, update the privacy policy first.
-- **Emails** (`src/emails/`, React Email, sent with Resend from `src/lib/email.tsx`): the same paper page, the pixel wordmark (a PNG in `public/email/`, since many clients don't show SVG), ink text, Hej Pixel uppercase labels (the font loads from `public/email/hej-pixel.otf`, which `pnpm font:build` writes; clients without web fonts, like Gmail, show a system monospace), the summary in a `surface` card and, in the confirmation, a closing cobalt card like the site's call to action with the paper pixel symbol on top (a PNG). Cards and the notification's reply button have the site's pixel corners, built from stacked inset strips (`PixelBox`), since email can't clip; Outlook on Windows shows square corners. No dividers, as on the site. Brand colors are repeated in `src/emails/layout.tsx`, because email clients can't read CSS variables, so change them in both places. The studio's copy is always in English; the sender's confirmation uses their language (`email` in the dictionaries). Mail goes out from `mail.hej.studio`, so Google Workspace keeps the root domain; open and click tracking are off.
-- **Cookie notice** (`cookie-notice.tsx`): the site sets no cookies, so the notice only informs ("Got it" + a link to `/privacy#cookies`) and asks for no consent. It waits until the language suggestion is gone, so the two cards never stack. Anything that needs consent (non-cookieless analytics, video or map embeds, pixels) turns it into a real consent banner with Accept and Reject of equal weight, and nothing may load before Accept.
-- **SEO**: every page has a canonical URL and `hreflang` alternates, and the sitemap lists all three languages.
+## Conversion
+
+- Say who it's for in the first sentence.
+- Never invent clients or results; show real outcomes once there are some.
+- Prices up front: every service shows "From €X" and a timeline.
+- One way in, one click: email. Add a booking link once there's a real booking page.
 
 ## Don'ts
 
-- Don't write user-facing text in components; add it to the dictionaries.
-  No gradients, glassmorphism, gradient text, three identical icon cards, centered-everything layouts or stock photography.
+- No gradients on text, no glassmorphism, no emoji icons, no dark sections.
+- No more than one accent colour; cobalt is never a background for large areas.
+- Don't add pages for things that fit in a sentence.

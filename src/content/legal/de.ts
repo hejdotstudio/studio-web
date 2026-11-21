@@ -9,7 +9,7 @@ export const de: LegalDocs = {
     description:
       "Wie Hej Studio auf dieser Website mit personenbezogenen Daten umgeht.",
     intro:
-      "Wir erheben so wenig wie möglich. Diese Website verwendet kein Tracking, keine Analyse-Tools und keine Werbung. Die einzigen personenbezogenen Daten, die wir erhalten, sind die, die Sie uns über das Kontaktformular oder per E-Mail senden.",
+      "Wir erheben so wenig wie möglich und zeigen keine Werbung. Google Analytics läuft nur, wenn Sie zustimmen; andernfalls erhalten wir nur die personenbezogenen Daten, die Sie uns per E-Mail senden.",
     sections: [
       {
         heading: "Wer wir sind",
@@ -21,9 +21,8 @@ export const de: LegalDocs = {
       {
         heading: "Was wir erheben und warum",
         blocks: [
-          "Wenn Sie uns über das Kontaktformular eine Anfrage senden, erhalten wir die Angaben, die Sie eintragen: Name, E-Mail-Adresse, Unternehmen (falls angegeben), die gewählten Leistungen, Budget und Zeitrahmen sowie Ihre Nachricht.",
+          "Wenn Sie uns eine E-Mail schreiben, erhalten wir Ihre E-Mail-Adresse, Ihren Namen, falls Sie ihn angeben, und alles, was Sie schreiben.",
           "Wir verwenden sie nur, um Ihnen zu antworten, ein Angebot zu erstellen und – falls wir zusammenarbeiten – das Projekt umzusetzen. Rechtsgrundlage sind vorvertragliche Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO) und unser berechtigtes Interesse, Anfragen zu beantworten (Art. 6 Abs. 1 lit. f DSGVO).",
-          "Dasselbe gilt, wenn Sie uns direkt per E-Mail schreiben.",
           "Wir verwenden Ihre Daten nie für Newsletter oder Marketing und verkaufen sie nie.",
         ],
       },
@@ -34,11 +33,21 @@ export const de: LegalDocs = {
         ],
       },
       {
+        id: "analytics",
+        heading: "Analyse",
+        blocks: [
+          "Wenn Sie im Cookie-Banner auf „Akzeptieren“ klicken, nutzen wir Google Analytics 4 der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland, um zu verstehen, wie die Website genutzt wird: welche Seiten aufgerufen werden, wie Besucher uns gefunden haben und welches Gerät und welchen Browser sie verwenden. Das hilft uns, die Website zu verbessern.",
+          "Google Analytics setzt Cookies (_ga und _ga_…) mit einer zufälligen Kennung, die nach spätestens zwei Jahren ablaufen. IP-Adressen werden weder protokolliert noch gespeichert. Wir bewahren die erhobenen Daten höchstens 14 Monate auf, Google-Signale und Werbefunktionen sind deaktiviert, und wir nutzen die Daten nicht, um Sie zu identifizieren.",
+          "Google kann die Daten in den Vereinigten Staaten verarbeiten. Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert, sodass die Übermittlung durch den Angemessenheitsbeschluss der Europäischen Kommission abgedeckt ist.",
+          "Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 89 Abs. 3 des tschechischen Gesetzes über elektronische Kommunikation). Ohne sie wird Google Analytics gar nicht geladen. Sie können Ihre Wahl jederzeit unter „Cookie-Einstellungen“ unten auf jeder Seite ändern; der Widerruf berührt nicht die Verarbeitung, die vorher stattgefunden hat.",
+        ],
+      },
+      {
         id: "cookies",
         heading: "Cookies und lokaler Speicher",
         blocks: [
-          "Diese Website verwendet keine Cookies.",
-          "Wenn Sie eine Sprache wählen den Hinweis zum Sprachwechsel oder den Hinweis zu Cookies schließen, merkt sich Ihr Browser diese Wahl im lokalen Speicher. Sie bleibt auf Ihrem Gerät, wird nie an uns übertragen und kann jederzeit in den Browsereinstellungen gelöscht werden.",
+          "Diese Website setzt Cookies nur, wenn Sie der Analyse zustimmen (siehe „Analyse“ oben). Ohne Ihre Einwilligung setzt sie keine.",
+          "Ihre Auswahl – die gewählte Sprache, ein geschlossener Sprachvorschlag und Ihre Antwort im Cookie-Banner – wird im lokalen Speicher Ihres Browsers gespeichert. Sie bleibt auf Ihrem Gerät, wird nie an uns gesendet und kann jederzeit in den Browsereinstellungen gelöscht werden.",
           "Unsere Schriften werden von unserer eigenen Domain geladen, sodass beim Aufruf einer Seite keine Verbindung zu Google oder anderen Dritten entsteht.",
         ],
       },
@@ -48,8 +57,9 @@ export const de: LegalDocs = {
           "Wir geben personenbezogene Daten nur an Dienstleister weiter, die uns beim Betrieb der Website und des Studios helfen, und nur soweit sie diese benötigen:",
           {
             list: [
-              "unseren Hosting-Anbieter, der die Website bereitstellt;",
-              "unseren E-Mail-Anbieter, der Anfragen aus dem Kontaktformular und unsere Antworten zustellt.",
+              "unser Hosting-Anbieter, der die Website bereitstellt;",
+              "unser E-Mail-Anbieter, der unsere E-Mails zustellt;",
+              "Google für die Analyse, nur wenn Sie zustimmen.",
             ],
           },
           "Sie verarbeiten die Daten in unserem Auftrag auf Grundlage von Auftragsverarbeitungsverträgen. Verarbeitet ein Anbieter Daten außerhalb des Europäischen Wirtschaftsraums, stützen wir uns auf einen Angemessenheitsbeschluss der Europäischen Kommission oder auf Standardvertragsklauseln.",
@@ -81,12 +91,11 @@ export const de: LegalDocs = {
       {
         heading: "Änderungen dieser Erklärung",
         blocks: [
-          "Ändert sich, was wir mit Daten tun – zum Beispiel, wenn wir ein Analyse-Tool einführen –, aktualisieren wir diese Seite und das Datum oben, bevor die Änderung wirksam wird.",
+          "Wenn sich ändert, was wir mit Daten tun, aktualisieren wir diese Seite und das Datum oben, bevor die Änderung wirksam wird.",
         ],
       },
     ],
   },
-
   terms: {
     title: "Nutzungsbedingungen",
     description: "Die Bedingungen für die Nutzung der Website von Hej Studio.",

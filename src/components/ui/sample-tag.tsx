@@ -2,7 +2,6 @@
 
 import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/cn";
-import { tagClasses } from "./tag";
 
 /** Marks placeholder content so it can't pass as real work. Remove `sample` in src/content to hide. */
 export function SampleTag({ className }: { className?: string }) {
@@ -12,8 +11,7 @@ export function SampleTag({ className }: { className?: string }) {
     <span
       title={ui.sampleHint}
       className={cn(
-        tagClasses,
-        "pixel-frame opacity-70 [--pixel-fill:transparent] [--pixel-line:currentColor] [--pixel-size:2px]",
+        "label inline-flex h-6 items-center rounded-full border border-current px-2.5 text-[0.6875rem] opacity-70",
         className,
       )}
     >

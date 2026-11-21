@@ -1,675 +1,162 @@
 @import "tailwindcss";
 
-/* Tokens mirror DESIGN.md — use names, never raw values. */
+/* Tokens mirror DESIGN.md — use names, never raw values. A white page, deep ink text, a
+   cool grey for secondary copy, and cobalt only as the accent. */
 @theme {
-  --color-paper: #f4f5f7;
-  --color-surface: #e9ebf0;
-  --color-surface-strong: #dfe2e9;
-  --color-line: #d6dae3;
+  --color-paper: #ffffff;
+  --color-surface: #f4f5f7;
+  --color-line: #e6e8ee;
   --color-ink: #0d1430;
-  --color-ink-muted: #565b70;
+  --color-ink-muted: #6a6f82;
   --color-cobalt: #2a47e8;
   --color-cobalt-hover: #1f38c4;
-  --color-cobalt-line: #4b63ee;
-  --color-cobalt-muted: #d6dcfc;
-  --color-error: #b42318;
-  --color-error-on-cobalt: #ffd4c7;
-  --color-success: #1d7044;
-  --color-warning: #b54708;
+  /* Panel tints for the work shelf: barely-there washes of the brand blue. */
+  --color-tint-1: #e8ecfd;
+  --color-tint-2: #eef0f5;
+  --color-tint-3: #e3eafa;
+  --color-tint-4: #edeafb;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  /* Personality: our own pixel face for labels, numbers and chips. */
-  --font-pixel: var(--font-hej-pixel), ui-monospace, monospace;
+  /* Navigation, small labels and meta details. */
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --text-display: clamp(3rem, 7.5vw, 7rem);
-  --text-display--line-height: 0.95;
+  /* The page's opening sentence. */
+  --text-display: clamp(2.375rem, 5.6vw, 5.25rem);
+  --text-display--line-height: 1.02;
   --text-display--letter-spacing: -0.045em;
-  --text-h1: clamp(2.5rem, 5vw, 4.5rem);
-  --text-h1--line-height: 1;
-  --text-h1--letter-spacing: -0.035em;
-  --text-h2: clamp(2rem, 3.5vw, 3rem);
-  --text-h2--line-height: 1.05;
-  --text-h2--letter-spacing: -0.03em;
-  --text-h3: 1.5rem;
-  --text-h3--line-height: 1.2;
-  --text-h3--letter-spacing: -0.015em;
-  --text-lead: 1.25rem;
-  --text-lead--line-height: 1.5;
-  /* Hej Pixel draws one pixel per 0.1em: at 15px each is 1.5px (3 device pixels on retina),
-     and 0.1em of tracking puts exactly one more pixel between letters. */
-  --text-label: 0.9375rem;
-  --text-label--line-height: 1.4;
-  --text-label--letter-spacing: 0.1em;
+  --text-title: clamp(1.875rem, 4vw, 3rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.035em;
+  --text-heading: clamp(1.375rem, 2.2vw, 1.75rem);
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.025em;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1;
+  --text-label--letter-spacing: 0.06em;
 
-  --radius-sm: 4px;
-  --radius-md: 6px;
-
-  --shadow-pop: 0 12px 32px -12px rgb(13 20 48 / 0.18);
+  --shadow-soft:
+    0 1px 2px rgb(13 20 48 / 0.05), 0 4px 14px -4px rgb(13 20 48 / 0.1);
+  --shadow-shot:
+    0 2px 6px rgb(13 20 48 / 0.06), 0 30px 60px -24px rgb(13 20 48 / 0.28);
 
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* The header's height (the bar plus its hairline), for pages whose first section runs up
-   behind it (the home hero, the full-bleed cobalt Contact page). Keep in step with
-   header.tsx. */
-:root {
-  --header-h: 65px;
-  @media (width >= 48rem) {
-    --header-h: 81px;
-  }
-}
-
-/* The home hero (hero.tsx): a full-screen panel that shrinks, as the page scrolls, to the
-   width of everything below it (the container's content edge, where the header bar sits).
-   --hero-shrink runs 0 (full bleed) → 1 (card). Without
-   scroll-driven animations, or with reduced motion, it simply stays a card. */
-@property --hero-shrink {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 1;
-}
-@keyframes hero-shrink {
-  from {
-    --hero-shrink: 0;
-  }
-  to {
-    --hero-shrink: 1;
-  }
-}
-.hero-panel {
-  --gutter: 1.25rem;
-  /* % is the panel's width, which is the page's. */
-  --cx: calc(
-    (max(0px, (100% - 1360px) / 2) + var(--gutter)) * var(--hero-shrink)
-  );
-  /* Square while it fills the screen; the corners appear as soon as it starts to shrink. */
-  --px: calc(6px * min(1, var(--hero-shrink) * 12));
-  @media (width >= 48rem) {
-    --gutter: 2.5rem;
-  }
-}
-
-/* A shape inset by --cx (sides) and --cy (top and bottom) with pixel-art corners of --px
-   pixels, matching the pixel-corners utilities: the hero panel shrinking, and the featured
-   image opening (.clip-reveal), keep their corners while they move. */
-.hero-panel,
-.clip-reveal {
-  clip-path: polygon(
-    var(--cx) calc(var(--cy) + var(--px) * 3),
-    calc(var(--cx) + var(--px)) calc(var(--cy) + var(--px) * 3),
-    calc(var(--cx) + var(--px)) calc(var(--cy) + var(--px)),
-    calc(var(--cx) + var(--px) * 3) calc(var(--cy) + var(--px)),
-    calc(var(--cx) + var(--px) * 3) var(--cy),
-    calc(100% - var(--cx) - var(--px) * 3) var(--cy),
-    calc(100% - var(--cx) - var(--px) * 3) calc(var(--cy) + var(--px)),
-    calc(100% - var(--cx) - var(--px)) calc(var(--cy) + var(--px)),
-    calc(100% - var(--cx) - var(--px)) calc(var(--cy) + var(--px) * 3),
-    calc(100% - var(--cx)) calc(var(--cy) + var(--px) * 3),
-    calc(100% - var(--cx)) calc(100% - var(--cy) - var(--px) * 3),
-    calc(100% - var(--cx) - var(--px)) calc(100% - var(--cy) - var(--px) * 3),
-    calc(100% - var(--cx) - var(--px)) calc(100% - var(--cy) - var(--px)),
-    calc(100% - var(--cx) - var(--px) * 3) calc(100% - var(--cy) - var(--px)),
-    calc(100% - var(--cx) - var(--px) * 3) calc(100% - var(--cy)),
-    calc(var(--cx) + var(--px) * 3) calc(100% - var(--cy)),
-    calc(var(--cx) + var(--px) * 3) calc(100% - var(--cy) - var(--px)),
-    calc(var(--cx) + var(--px)) calc(100% - var(--cy) - var(--px)),
-    calc(var(--cx) + var(--px)) calc(100% - var(--cy) - var(--px) * 3),
-    var(--cx) calc(100% - var(--cy) - var(--px) * 3)
-  );
-}
-.hero-panel {
-  --cy: 0px;
-}
-.clip-reveal {
-  --cx: calc(8% * (1 - var(--reveal)));
-  --cy: calc(10% * (1 - var(--reveal)));
-  --px: 4px;
-}
-
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-panel {
-      animation: hero-shrink linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 60svh;
-    }
-  }
-}
-
-/* Scroll reveal: CSS-only, progressive enhancement, off for reduced motion. */
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   Motion — small, soft touches. Everything below is off for reduced motion.
-   ------------------------------------------------------------------------ */
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.5em);
-  }
-}
-
-@keyframes rise-mask {
-  from {
-    transform: translateY(105%);
-  }
-}
-
-@keyframes float {
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes nudge {
-  50% {
-    transform: translateX(4px);
-  }
-}
-
-/* The cursor label fades; with motion allowed it springs instead (below). */
-.cursor-bubble {
-  opacity: 0;
-  transition: opacity 150ms ease-out;
-}
-.cursor-bubble[data-visible] {
-  opacity: 1;
-}
-
-@keyframes grow-y {
-  from {
-    transform: scaleY(0.15);
-  }
-}
-
-/* .clip-reveal opens from an inset to full size; its shape is drawn with the hero panel's. */
-@property --reveal {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 1;
-}
-@keyframes clip-reveal {
-  from {
-    --reveal: 0;
-  }
-  to {
-    --reveal: 1;
-  }
-}
-
-@keyframes fill-word {
-  from {
-    opacity: 0.18;
-  }
-}
-
-@keyframes progress {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /* Load-in: set --i on each element for a 70ms stagger. */
-  .intro {
-    animation: rise 900ms var(--ease-out-soft) both;
-    animation-delay: calc(var(--i, 0) * 70ms + 80ms);
-  }
-
-  /* The language suggestion card arrives once the page has settled. */
-  .suggestion {
-    animation: rise 600ms var(--ease-out-soft) 1.2s both;
-  }
-
-  /* Masked word rise for display headlines. Wrap each word: .word > .word-inner */
-  .word {
-    display: inline-block;
-    overflow: clip;
-    padding-bottom: 0.12em;
-    margin-bottom: -0.12em;
-    vertical-align: top;
-  }
-  .word-inner {
-    display: inline-block;
-    animation: rise-mask 1000ms var(--ease-out-soft) both;
-    animation-delay: calc(var(--i, 0) * 60ms + 80ms);
-  }
-
-  .float {
-    animation: float 6s ease-in-out infinite;
-    animation-delay: var(--delay, 0s);
-  }
-  .nudge {
-    animation: nudge 2.4s ease-in-out infinite;
-  }
-  /* The cursor label: springs out of its tail with a little overshoot, and shrinks back
-     into it faster and without it. */
-  .cursor-bubble {
-    opacity: 0;
-    scale: 0.3;
-    translate: -0.25rem -0.25rem;
-    transition:
-      opacity 160ms ease-in,
-      scale 220ms cubic-bezier(0.5, 0, 0.75, 0),
-      translate 220ms cubic-bezier(0.5, 0, 0.75, 0);
-  }
-  .cursor-bubble[data-visible] {
-    opacity: 1;
-    scale: 1;
-    translate: 0 0;
-    transition:
-      opacity 180ms ease-out,
-      scale 550ms cubic-bezier(0.3, 1.4, 0.5, 1),
-      translate 550ms cubic-bezier(0.3, 1.4, 0.5, 1);
-  }
-}
-
-/* TypedWord (typed-word.tsx): at headline size one-pixel strokes look light next to bold
-   Geist, so the pixels get a touch of extra weight. The cursor blinks in hard steps, like a
-   terminal. */
-.typed-word {
-  -webkit-text-stroke: 0.035em currentColor;
-}
-@keyframes typed-cursor {
-  50% {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .typed-cursor {
-    animation: typed-cursor 1s steps(1, end) infinite;
-  }
-}
-html[data-motion-paused] .typed-cursor {
-  animation: none;
-}
-
-/* QuoteRotator (quote-rotator.tsx): the current quote's bar fills from the left; when it
-   ends, the next quote comes in. Paused and resumed with animation-play-state. */
-@keyframes quote-progress {
-  from {
-    scale: 0 1;
-  }
-  to {
-    scale: 1 1;
-  }
-}
-.quote-progress {
-  animation: quote-progress linear both;
-}
-
-/* PopIn (pop-in.tsx): a one-time spring popup when the element comes into view.
-   Hidden beforehand only when JS runs and motion is allowed. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .pop-in {
-    transition:
-      opacity 450ms ease-out,
-      transform 900ms cubic-bezier(0.34, 1.35, 0.45, 1);
-  }
-  .pop-in:not([data-shown]) {
-    opacity: 0;
-    transform: translateY(72px) scale(0.92);
-  }
-  .pop-in [data-pop] {
-    transition:
-      opacity 500ms ease-out,
-      transform 700ms var(--ease-out-soft);
-    transition-delay: calc(250ms + var(--pop-i, 0) * 90ms);
-  }
-  .pop-in:not([data-shown]) [data-pop] {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-}
-
-/* Scroll-driven touches: progressive enhancement where supported. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .clip-reveal {
-      animation: clip-reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 50%;
-    }
-    .statement {
-      view-timeline: --statement block;
-    }
-    .fill-word {
-      animation: fill-word linear both;
-      animation-timeline: --statement;
-      animation-range: cover var(--from) cover var(--to);
-    }
-
-    /* Process steps: the cobalt line fills each step's hairline in turn. */
-    .timeline {
-      view-timeline: --timeline block;
-    }
-    /* Stacked (below lg): each line fills as it scrolls into view. */
-    .step-line {
-      animation: progress linear both;
-      animation-timeline: view();
-      animation-range: cover 5% cover 25%;
-    }
-    /* Side by side (lg+): one line runs across the four columns, left to right. */
-    @media (width >= 64rem) {
-      .step-line {
-        animation-timeline: --timeline;
-        animation-range: cover var(--from) cover var(--to);
-      }
-    }
-    .grow-y {
-      transform-origin: bottom;
-      animation: grow-y linear both;
-      animation-timeline: view();
-      animation-range: entry 30% cover 50%;
-    }
-    .rise-in-view {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 90%;
-    }
-  }
-}
-
-/* Page transitions (page-transition.tsx): hold page intros while the curtain covers
-   the page, so the new headline rises as the curtain lifts. */
-html[data-transitioning] .intro,
-html[data-transitioning] .word-inner {
-  animation-play-state: paused;
-}
-
-@media print {
-  .reveal,
-  .rise-in-view,
-  .grow-y,
-  .clip-reveal,
-  .fill-word,
-  .step-line {
-    animation: none !important;
-  }
-}
-
-@utility container-page {
-  margin-inline: auto;
-  width: 100%;
-  max-width: 1360px;
-  padding-inline: 1.25rem;
-  @media (width >= 48rem) {
-    padding-inline: 2.5rem;
-  }
-}
-
+/* Small uppercase mono, for navigation, labels and footer links. */
 @utility label {
-  font-family: var(--font-pixel);
+  font-family: var(--font-mono);
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
   letter-spacing: var(--text-label--letter-spacing);
   text-transform: uppercase;
 }
 
-/* Pixel-built shapes. Every box, button and chip is drawn as pixel art: a pixel-art rounded
-   corner (the first row misses three pixels, the next two miss one), with `--px` as the size
-   of one pixel. Built with calc(), so they fit any element size.
+/* The page column: full width with a 16px gutter on phones, 32px from tablets. */
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 1440px;
+  padding-inline: 1rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
 
-   pixel-corners(-md/-lg): clips the element itself. For filled shapes and anything whose
-     content must be cut to the shape (cards, images, filled buttons). 2px, 4px, 6px pixels.
-   pixel-frame: a pixel outline one pixel thick, plus an optional fill, drawn by
-     pseudo-elements behind the content, so the element can also carry a pixel shadow.
-     Colours: --pixel-line (default currentColor) and --pixel-fill (default none); pixel
-     size: --pixel-size (default 2px). The colours and size inherit, so a frame inside another
-     frame must set all three of its own. Use it for anything focusable: a clip-path would cut
-     off the focus ring.
-   pixel-shadow: a hard, offset pixel shadow that follows the shape (popups).
-   pixel-corners-tail: the cursor bubble, with a square top-left corner as its tail. */
-@utility pixel-corners {
-  --px: 2px;
-  clip-path: polygon(
-    0px calc(var(--px) * 3),
-    var(--px) calc(var(--px) * 3),
-    var(--px) var(--px),
-    calc(var(--px) * 3) var(--px),
-    calc(var(--px) * 3) 0px,
-    calc(100% - calc(var(--px) * 3)) 0px,
-    calc(100% - calc(var(--px) * 3)) var(--px),
-    calc(100% - var(--px)) var(--px),
-    calc(100% - var(--px)) calc(var(--px) * 3),
-    100% calc(var(--px) * 3),
-    100% calc(100% - calc(var(--px) * 3)),
-    calc(100% - var(--px)) calc(100% - calc(var(--px) * 3)),
-    calc(100% - var(--px)) calc(100% - var(--px)),
-    calc(100% - calc(var(--px) * 3)) calc(100% - var(--px)),
-    calc(100% - calc(var(--px) * 3)) 100%,
-    calc(var(--px) * 3) 100%,
-    calc(var(--px) * 3) calc(100% - var(--px)),
-    var(--px) calc(100% - var(--px)),
-    var(--px) calc(100% - calc(var(--px) * 3)),
-    0px calc(100% - calc(var(--px) * 3))
-  );
-}
-@utility pixel-corners-md {
-  --px: 4px;
-  clip-path: polygon(
-    0px calc(var(--px) * 3),
-    var(--px) calc(var(--px) * 3),
-    var(--px) var(--px),
-    calc(var(--px) * 3) var(--px),
-    calc(var(--px) * 3) 0px,
-    calc(100% - calc(var(--px) * 3)) 0px,
-    calc(100% - calc(var(--px) * 3)) var(--px),
-    calc(100% - var(--px)) var(--px),
-    calc(100% - var(--px)) calc(var(--px) * 3),
-    100% calc(var(--px) * 3),
-    100% calc(100% - calc(var(--px) * 3)),
-    calc(100% - var(--px)) calc(100% - calc(var(--px) * 3)),
-    calc(100% - var(--px)) calc(100% - var(--px)),
-    calc(100% - calc(var(--px) * 3)) calc(100% - var(--px)),
-    calc(100% - calc(var(--px) * 3)) 100%,
-    calc(var(--px) * 3) 100%,
-    calc(var(--px) * 3) calc(100% - var(--px)),
-    var(--px) calc(100% - var(--px)),
-    var(--px) calc(100% - calc(var(--px) * 3)),
-    0px calc(100% - calc(var(--px) * 3))
-  );
-}
-@utility pixel-corners-lg {
-  --px: 6px;
-  clip-path: polygon(
-    0px calc(var(--px) * 3),
-    var(--px) calc(var(--px) * 3),
-    var(--px) var(--px),
-    calc(var(--px) * 3) var(--px),
-    calc(var(--px) * 3) 0px,
-    calc(100% - calc(var(--px) * 3)) 0px,
-    calc(100% - calc(var(--px) * 3)) var(--px),
-    calc(100% - var(--px)) var(--px),
-    calc(100% - var(--px)) calc(var(--px) * 3),
-    100% calc(var(--px) * 3),
-    100% calc(100% - calc(var(--px) * 3)),
-    calc(100% - var(--px)) calc(100% - calc(var(--px) * 3)),
-    calc(100% - var(--px)) calc(100% - var(--px)),
-    calc(100% - calc(var(--px) * 3)) calc(100% - var(--px)),
-    calc(100% - calc(var(--px) * 3)) 100%,
-    calc(var(--px) * 3) 100%,
-    calc(var(--px) * 3) calc(100% - var(--px)),
-    var(--px) calc(100% - var(--px)),
-    var(--px) calc(100% - calc(var(--px) * 3)),
-    0px calc(100% - calc(var(--px) * 3))
-  );
-}
-@utility pixel-corners-tail {
-  --px: 2px;
-  clip-path: polygon(
-    0 0,
-    calc(100% - calc(var(--px) * 3)) 0px,
-    calc(100% - calc(var(--px) * 3)) var(--px),
-    calc(100% - var(--px)) var(--px),
-    calc(100% - var(--px)) calc(var(--px) * 3),
-    100% calc(var(--px) * 3),
-    100% calc(100% - calc(var(--px) * 3)),
-    calc(100% - var(--px)) calc(100% - calc(var(--px) * 3)),
-    calc(100% - var(--px)) calc(100% - var(--px)),
-    calc(100% - calc(var(--px) * 3)) calc(100% - var(--px)),
-    calc(100% - calc(var(--px) * 3)) 100%,
-    calc(var(--px) * 3) 100%,
-    calc(var(--px) * 3) calc(100% - var(--px)),
-    var(--px) calc(100% - var(--px)),
-    var(--px) calc(100% - calc(var(--px) * 3)),
-    0px calc(100% - calc(var(--px) * 3))
-  );
-}
-@utility pixel-frame {
-  --px: var(--pixel-size, 2px);
-  position: relative;
-  isolation: isolate;
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-  }
-  &::before {
-    background-color: var(--pixel-fill, transparent);
-    clip-path: polygon(
-      0px calc(var(--px) * 3),
-      var(--px) calc(var(--px) * 3),
-      var(--px) var(--px),
-      calc(var(--px) * 3) var(--px),
-      calc(var(--px) * 3) 0px,
-      calc(100% - calc(var(--px) * 3)) 0px,
-      calc(100% - calc(var(--px) * 3)) var(--px),
-      calc(100% - var(--px)) var(--px),
-      calc(100% - var(--px)) calc(var(--px) * 3),
-      100% calc(var(--px) * 3),
-      100% calc(100% - calc(var(--px) * 3)),
-      calc(100% - var(--px)) calc(100% - calc(var(--px) * 3)),
-      calc(100% - var(--px)) calc(100% - var(--px)),
-      calc(100% - calc(var(--px) * 3)) calc(100% - var(--px)),
-      calc(100% - calc(var(--px) * 3)) 100%,
-      calc(var(--px) * 3) 100%,
-      calc(var(--px) * 3) calc(100% - var(--px)),
-      var(--px) calc(100% - var(--px)),
-      var(--px) calc(100% - calc(var(--px) * 3)),
-      0px calc(100% - calc(var(--px) * 3))
-    );
-    transition: background-color 150ms var(--ease-out-soft);
-  }
-  /* The outline: the outer shape minus the shape one pixel in. Each contour closes on its
-     own first point, so the bridge between them is a single line with no area. */
-  &::after {
-    background-color: var(--pixel-line, currentColor);
-    clip-path: polygon(
-      evenodd,
-      0px calc(var(--px) * 3),
-      var(--px) calc(var(--px) * 3),
-      var(--px) var(--px),
-      calc(var(--px) * 3) var(--px),
-      calc(var(--px) * 3) 0px,
-      calc(100% - calc(var(--px) * 3)) 0px,
-      calc(100% - calc(var(--px) * 3)) var(--px),
-      calc(100% - var(--px)) var(--px),
-      calc(100% - var(--px)) calc(var(--px) * 3),
-      100% calc(var(--px) * 3),
-      100% calc(100% - calc(var(--px) * 3)),
-      calc(100% - var(--px)) calc(100% - calc(var(--px) * 3)),
-      calc(100% - var(--px)) calc(100% - var(--px)),
-      calc(100% - calc(var(--px) * 3)) calc(100% - var(--px)),
-      calc(100% - calc(var(--px) * 3)) 100%,
-      calc(var(--px) * 3) 100%,
-      calc(var(--px) * 3) calc(100% - var(--px)),
-      var(--px) calc(100% - var(--px)),
-      var(--px) calc(100% - calc(var(--px) * 3)),
-      0px calc(100% - calc(var(--px) * 3)),
-      0px calc(var(--px) * 3),
-      var(--px) calc(var(--px) * 4),
-      calc(var(--px) * 2) calc(var(--px) * 4),
-      calc(var(--px) * 2) calc(var(--px) * 2),
-      calc(var(--px) * 4) calc(var(--px) * 2),
-      calc(var(--px) * 4) var(--px),
-      calc(100% - calc(var(--px) * 4)) var(--px),
-      calc(100% - calc(var(--px) * 4)) calc(var(--px) * 2),
-      calc(100% - calc(var(--px) * 2)) calc(var(--px) * 2),
-      calc(100% - calc(var(--px) * 2)) calc(var(--px) * 4),
-      calc(100% - var(--px)) calc(var(--px) * 4),
-      calc(100% - var(--px)) calc(100% - calc(var(--px) * 4)),
-      calc(100% - calc(var(--px) * 2)) calc(100% - calc(var(--px) * 4)),
-      calc(100% - calc(var(--px) * 2)) calc(100% - calc(var(--px) * 2)),
-      calc(100% - calc(var(--px) * 4)) calc(100% - calc(var(--px) * 2)),
-      calc(100% - calc(var(--px) * 4)) calc(100% - var(--px)),
-      calc(var(--px) * 4) calc(100% - var(--px)),
-      calc(var(--px) * 4) calc(100% - calc(var(--px) * 2)),
-      calc(var(--px) * 2) calc(100% - calc(var(--px) * 2)),
-      calc(var(--px) * 2) calc(100% - calc(var(--px) * 4)),
-      var(--px) calc(100% - calc(var(--px) * 4)),
-      var(--px) calc(var(--px) * 4)
-    );
-    transition: background-color 150ms var(--ease-out-soft);
+/* The white pill: links that leave the page (a site, an email, the call booking). */
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: 2.75rem;
+  padding-inline: 1.125rem;
+  border-radius: 9999px;
+  background: var(--color-paper);
+  box-shadow: var(--shadow-soft);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  transition:
+    box-shadow 200ms var(--ease-out-soft),
+    translate 200ms var(--ease-out-soft);
+  &:hover {
+    box-shadow:
+      0 1px 2px rgb(13 20 48 / 0.06),
+      0 10px 24px -8px rgb(13 20 48 / 0.18);
+    translate: 0 -1px;
   }
 }
-@utility pixel-shadow {
-  filter: drop-shadow(4px 4px 0 rgb(13 20 48 / 0.12));
-}
+
 @layer base {
   html {
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
   }
-
   body {
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
   }
-
   ::selection {
     background: var(--color-cobalt);
     color: var(--color-paper);
   }
-
   :focus-visible {
     outline: 2px solid var(--color-cobalt);
-    outline-offset: 2px;
+    outline-offset: 3px;
+    border-radius: 4px;
   }
-
-  .on-cobalt :focus-visible {
-    outline-color: var(--color-paper);
-  }
-
-  h1,
-  h2,
-  h3 {
-    font-weight: 500;
-    text-wrap: balance;
-    overflow-wrap: break-word;
-  }
-
-  p {
-    text-wrap: pretty;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-/* Per-language typography. Outside @layer so it overrides utilities like .label and .text-h1. */
-/* German compounds ("Nutzungsbedingungen") can be wider than a phone at heading size. */
-:lang(de) :is(h1, h2, h3) {
-  hyphens: auto;
+/* The shelf (shelf.tsx): the chosen panel fades and lifts in; its picture follows. */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes shot-in {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+.panel-in {
+  animation: panel-in 400ms var(--ease-out-soft) both;
+}
+.panel-in .shot-in {
+  animation: shot-in 700ms var(--ease-out-soft) 80ms both;
+}
+
+/* The intro: the headline and shelf fade up once on load. */
+@keyframes intro {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+.intro {
+  animation: intro 800ms var(--ease-out-soft) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+/* Floating notices (cookie note, language suggestion) slide up into place. */
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+.suggestion {
+  animation: notice-in 500ms var(--ease-out-soft) 600ms both;
 }

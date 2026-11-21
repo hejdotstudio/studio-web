@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
-import localFont from "next/font/local";
+import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@/components/layout/analytics";
 import { CookieNotice } from "@/components/layout/cookie-notice";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { LanguageSuggestion } from "@/components/layout/language-suggestion";
-import { PageTransition } from "@/components/layout/page-transition";
-import { SmoothScroll } from "@/components/layout/smooth-scroll";
-import { CursorLabel } from "@/components/ui/cursor-label";
-import { ToastProvider } from "@/components/ui/toast";
 import { site } from "@/content/site";
 import { I18nProvider } from "@/i18n/client";
 import { localeTags, locales, type Locale } from "@/i18n/config";
@@ -22,14 +18,10 @@ const geistSans = Geist({
   subsets: ["latin", "latin-ext"],
 });
 
-// Two typefaces: Geist for text, and Hej Pixel, our own pixel face, for labels, numbers,
-// chips and the margin notes.
-const hejPixel = localFont({
-  // Our own pixel typeface, built from pixel grids: scripts/pixel-font (pnpm font:build).
-  src: "../fonts/hej-pixel.otf",
-  variable: "--font-hej-pixel",
-  // Next can't size a fallback for a custom face; it falls back to the system monospace.
-  adjustFontFallback: false,
+// One family in two cuts: Geist for text, Geist Mono for navigation and small labels.
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin", "latin-ext"],
 });
 
 export function generateStaticParams() {
@@ -72,29 +64,24 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${hejPixel.variable} antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only z-50 rounded-md bg-cobalt px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+          className="sr-only z-50 rounded-full bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
         >
           {dict.ui.skipToContent}
         </a>
         <I18nProvider locale={locale} ui={dict.ui}>
-          <SmoothScroll>
-            <ToastProvider>
-              <Header />
-              <main id="main" className="flex-1">
-                {children}
-              </main>
-              <Footer />
-              <LanguageSuggestion suggestions={suggestions} />
-              <CookieNotice />
-            </ToastProvider>
-            <CursorLabel />
-            <PageTransition />
-          </SmoothScroll>
+          <Header />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <LanguageSuggestion suggestions={suggestions} />
+          <CookieNotice />
+          <Analytics />
         </I18nProvider>
       </body>
     </html>

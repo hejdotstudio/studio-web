@@ -3,7 +3,6 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
-import { fill } from "@/i18n/format";
 
 export const alt = "Hej Studio";
 export const size = { width: 1200, height: 630 };
@@ -22,11 +21,11 @@ export default async function OpengraphImage({
 }) {
   const { lang } = await params;
   const dict = dictionaries[isLocale(lang) ? lang : defaultLocale];
-  const motto = fill(dict.meta.motto, dict.meta.mottoWords[0]);
+  const motto = dict.home.intro.replace(/,$/, ".");
   const [wordmark, symbol] = await Promise.all([
-    svgDataUri("wordmark - pixelated - negative - asset.svg"),
-    // Paper on cobalt; 192px wide is 8px per pixel.
-    svgDataUri("symbol - pixelated - asset.svg"),
+    svgDataUri("wordmark - negative - asset.svg"),
+    // Paper on cobalt.
+    svgDataUri("symbol - negative - asset.svg"),
   ]);
 
   return new ImageResponse(
@@ -42,7 +41,7 @@ export default async function OpengraphImage({
         color: "#f4f5f7",
       }}
     >
-      <img src={wordmark} width={300} height={54} alt="" />
+      <img src={wordmark} width={310} height={62} alt="" />
       <div
         style={{
           display: "flex",

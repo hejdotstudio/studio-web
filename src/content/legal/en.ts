@@ -1,14 +1,15 @@
 import type { LegalDocs } from "./types";
 
 // Draft — have a lawyer review before launch. Written to match what the site actually does:
-// no cookies, no analytics, self-hosted fonts, one localStorage key, and the contact form.
+// no cookies unless a visitor accepts Google Analytics, self-hosted fonts, a few
+// localStorage keys, and enquiries by email.
 
 export const en: LegalDocs = {
   privacy: {
     title: "Privacy policy",
     description: "How Hej Studio handles personal data on this website.",
     intro:
-      "We collect as little as we can. This site has no tracking, no analytics and no advertising. The only personal data we receive is what you send us through the contact form or by email.",
+      "We collect as little as we can and show no advertising. Google Analytics runs only if you agree to it; otherwise the only personal data we receive is what you send us by email.",
     sections: [
       {
         heading: "Who we are",
@@ -20,9 +21,8 @@ export const en: LegalDocs = {
       {
         heading: "What we collect, and why",
         blocks: [
-          "When you send an enquiry through the contact form, we receive the details you enter: your name, email address, company (if given), the services, budget and timeline you pick, and your message.",
+          "When you email us, we receive your email address, your name if you give it, and whatever you write.",
           "We use them only to reply to you, prepare a proposal and, if we work together, run the project. The legal basis is taking steps at your request before entering into a contract (Art. 6(1)(b) GDPR) and our legitimate interest in answering enquiries (Art. 6(1)(f) GDPR).",
-          "The same applies when you email us directly.",
           "We never use your details for newsletters or marketing, and we never sell them.",
         ],
       },
@@ -33,11 +33,21 @@ export const en: LegalDocs = {
         ],
       },
       {
+        id: "analytics",
+        heading: "Analytics",
+        blocks: [
+          "If you click “Accept” in the cookie banner, we use Google Analytics 4, provided by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland, to understand how the site is used: which pages are visited, how visitors found us, and which kind of device and browser they use. This helps us improve the site.",
+          "Google Analytics sets cookies (_ga and _ga_…) with a random identifier that expire after at most two years. It doesn’t log or store IP addresses. We keep the collected data for at most 14 months, Google signals and advertising features are turned off, and we don’t use the data to identify you.",
+          "Google may process the data in the United States. Google LLC is certified under the EU–US Data Privacy Framework, so the transfer is covered by the European Commission’s adequacy decision.",
+          "The legal basis is your consent (Art. 6(1)(a) GDPR and Section 89(3) of the Czech Electronic Communications Act). Without it, Google Analytics isn’t loaded at all. You can change your choice at any time under “Cookie settings” at the bottom of every page; withdrawing consent doesn’t affect processing that happened before.",
+        ],
+      },
+      {
         id: "cookies",
         heading: "Cookies and local storage",
         blocks: [
-          "This site doesn’t use cookies.",
-          "If you choose a language, dismiss the suggestion to switch language, or close the note about cookies, your browser remembers that choice in its local storage. It stays on your device, is never sent to us, and you can clear it at any time in your browser settings.",
+          "This site sets cookies only if you agree to analytics (see “Analytics” above). Without your consent it sets none.",
+          "Your choices — the language you pick, a dismissed language suggestion, and your answer in the cookie banner — are remembered in your browser’s local storage. They stay on your device, are never sent to us, and you can clear them at any time in your browser settings.",
           "Our fonts are served from our own domain, so loading a page doesn’t contact Google or any other third party.",
         ],
       },
@@ -48,7 +58,8 @@ export const en: LegalDocs = {
           {
             list: [
               "our hosting provider, which serves the website;",
-              "our email provider, which delivers contact-form enquiries and our replies.",
+              "our email provider, which delivers our email;",
+              "Google, for analytics, only if you agree to it.",
             ],
           },
           "They process data on our behalf under data processing agreements. If a provider processes data outside the European Economic Area, we rely on an adequacy decision of the European Commission or on Standard Contractual Clauses.",
@@ -80,12 +91,11 @@ export const en: LegalDocs = {
       {
         heading: "Changes to this policy",
         blocks: [
-          "If what we do with data changes, for example if we add analytics, we’ll update this page and the date above before the change takes effect.",
+          "If what we do with data changes, we’ll update this page and the date above before the change takes effect.",
         ],
       },
     ],
   },
-
   terms: {
     title: "Terms of use",
     description: "The terms for using the Hej Studio website.",

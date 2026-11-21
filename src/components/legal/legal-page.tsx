@@ -1,5 +1,4 @@
 import { SampleTag } from "@/components/ui/sample-tag";
-import { PageHeader } from "@/components/ui/section";
 import { fillLegal, getLegal, type LegalBlock } from "@/content/legal";
 import { company } from "@/content/site";
 import { localeTags } from "@/i18n/config";
@@ -19,13 +18,15 @@ export async function LegalPage({ doc }: { doc: "privacy" | "terms" }) {
 
   return (
     <>
-      <PageHeader
-        label={dict.legal.label}
-        title={title}
-        intro={fillLegal(intro)}
-      />
+      <header className="container-page mt-20 md:mt-28">
+        <p className="label text-ink-muted">{dict.legal.label}</p>
+        <h1 className="mt-4 text-title font-medium">{title}</h1>
+        <p className="mt-4 max-w-[60ch] text-lg text-ink-muted">
+          {fillLegal(intro)}
+        </p>
+      </header>
 
-      <div className="container-page pb-8 md:pb-16">
+      <div className="container-page mt-12">
         <p className="label flex flex-wrap items-center gap-3 text-ink-muted">
           {fill(dict.legal.updated, updated)}
           {company.sample && <SampleTag />}
@@ -63,8 +64,8 @@ export async function LegalPage({ doc }: { doc: "privacy" | "terms" }) {
                 id={section.id ?? `section-${i + 1}`}
                 className="scroll-mt-28"
               >
-                <h2 className="flex gap-4 text-h3">
-                  <span className="label w-6 shrink-0 pt-2 text-ink-muted">
+                <h2 className="flex gap-4 text-heading font-medium">
+                  <span className="label w-6 shrink-0 pt-1.5 text-ink-muted">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   {section.heading}

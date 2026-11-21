@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { quietButton, smallButton } from "@/components/ui/buttons";
-import { gaId } from "@/content/analytics";
+import { gtmId } from "@/content/analytics";
 import { useI18n } from "@/i18n/client";
 import { reopenConsent, setConsent, useConsentPrompt } from "@/lib/consent";
 import { useSuggestedLocale } from "./language-suggestion";
@@ -42,7 +42,7 @@ const card =
   "suggestion fixed bottom-4 left-4 z-40 flex w-[calc(100vw-2rem)] max-w-sm flex-col gap-4 rounded-3xl bg-paper p-5 text-ink shadow-shot sm:bottom-8 sm:left-8";
 
 /**
- * The cookie card. With Google Analytics configured it asks for consent: Accept and Reject
+ * The cookie card. With Tag Manager configured it asks for consent to Google Analytics: Accept and Reject
  * are equal buttons, nothing from Google loads before Accept, and "Cookie settings" in the
  * footer brings it back. Without analytics it only says the site sets no cookies.
  * Either way it waits until the language suggestion is gone so the two cards never stack.
@@ -50,7 +50,7 @@ const card =
 export function CookieNotice() {
   const suggesting = useSuggestedLocale() !== null;
   if (suggesting) return null;
-  return gaId ? <ConsentBanner /> : <NoCookiesNote />;
+  return gtmId ? <ConsentBanner /> : <NoCookiesNote />;
 }
 
 function ConsentBanner() {
@@ -114,7 +114,7 @@ function NoCookiesNote() {
 /** Reopens the consent banner; shown in the footer only when analytics is configured. */
 export function CookieSettings({ className }: { className?: string }) {
   const { ui } = useI18n();
-  if (!gaId) return null;
+  if (!gtmId) return null;
   return (
     <button
       type="button"

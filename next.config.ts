@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { gtmId } from "./src/content/analytics";
+import { gaId } from "./src/content/analytics";
 import { company } from "./src/content/site";
 
 // Placeholder content is tagged "Sample" on the site; flag it on every build too.
@@ -18,9 +18,9 @@ const isDev = process.env.NODE_ENV === "development";
 /** SITE_ENV=staging keeps a staging deploy out of search engines (see also robots.ts). */
 const isStaging = process.env.SITE_ENV === "staging";
 
-// Google Tag Manager and Google Analytics 4 origins, allowed only when a container is
-// configured (it still loads only after consent). Per Google's CSP guide for GTM and GA4.
-const ga = gtmId
+// Google Analytics 4 origins, allowed only when it's configured (it still loads only after
+// consent). Per Google's CSP guide for GA4.
+const ga = gaId
   ? {
       script: " https://www.googletagmanager.com",
       connect:
@@ -29,7 +29,7 @@ const ga = gtmId
     }
   : { script: "", connect: "", img: "" };
 
-// No third-party scripts, styles, fonts or images besides Tag Manager and Analytics:
+// No third-party scripts, styles, fonts or images besides Google Analytics:
 // everything else loads from the site itself.
 // 'unsafe-inline' is needed for Next's inline scripts on prerendered pages (nonces would make
 // every page dynamic); 'unsafe-eval' only in development, where React uses it for error stacks.

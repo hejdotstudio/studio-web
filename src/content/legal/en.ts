@@ -120,7 +120,7 @@ export const en: LegalDocs = {
       {
         heading: "Links to other sites",
         blocks: [
-          "We link to other websites, such as our products, clients and social profiles. We aren’t responsible for their content or privacy practices.",
+          "We link to other websites, such as our clients’ websites and our social profiles. We aren’t responsible for their content or privacy practices.",
         ],
       },
       {

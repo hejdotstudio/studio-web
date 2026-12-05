@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import {
   Body,
+  Button,
   Container,
   Head,
   Html,
@@ -43,10 +44,9 @@ const config = {
       colors,
       fontFamily: {
         sans: [...latin, "sans-serif"],
-        // Hej Pixel loads by URL (see EmailLayout) where the client allows web fonts (Apple
-        // Mail, iOS); elsewhere labels fall back to a system monospace.
-        pixel: [
-          "Hej Pixel",
+        // Geist Mono where installed; otherwise the system monospace.
+        mono: [
+          "Geist Mono",
           "SFMono-Regular",
           "Menlo",
           "Consolas",
@@ -57,10 +57,10 @@ const config = {
   },
 };
 
-/** Labels are Hej Pixel and uppercase, like `.label` on the site. */
+/** Labels are mono and uppercase, like `.label` on the site. */
 export function Label({ children }: { children: ReactNode }) {
   return (
-    <Text className="m-0 font-pixel text-[15px] leading-[20px] tracking-[0.1em] text-ink-muted uppercase">
+    <Text className="m-0 font-mono text-[12px] leading-[18px] tracking-[0.06em] text-ink-muted uppercase">
       {children}
     </Text>
   );
@@ -84,102 +84,37 @@ export function Row({
   );
 }
 
-/**
- * A box with the site's pixel-art corners, built for email: clip-path doesn't work there, so
- * the corners are two stacked strips above and below the body, each inset like the pixel
- * steps (the first row misses three pixels, the next two miss one). `px` is one pixel, as in
- * the `pixel-corners` utilities. Clients that ignore the margins (Outlook on Windows) show a
- * plain square box.
- */
-export function PixelBox({
-  px,
-  color,
-  inline,
-  className,
-  children,
-}: {
-  px: number;
-  color: string;
-  /** Hug the content (buttons) instead of taking the full width. */
-  inline?: boolean;
-  className?: string;
-  children: ReactNode;
-}) {
-  const strip = (inset: number, height: number) => (
-    <div
-      style={{
-        margin: `0 ${inset}px`,
-        height,
-        lineHeight: `${height}px`,
-        fontSize: 0,
-        backgroundColor: color,
-      }}
-    >
-      &nbsp;
-    </div>
-  );
-  return (
-    <table
-      role="presentation"
-      cellPadding={0}
-      cellSpacing={0}
-      border={0}
-      width={inline ? undefined : "100%"}
-    >
-      <tbody>
-        <tr>
-          <td>
-            {strip(px * 3, px)}
-            {strip(px, px * 2)}
-            <div className={className} style={{ backgroundColor: color }}>
-              {children}
-            </div>
-            {strip(px, px * 2)}
-            {strip(px * 3, px)}
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  );
-}
-
 /** A tinted card holding summary rows, like the product and review cards on the site. */
 export function Card({ children }: { children: ReactNode }) {
   return (
-    <PixelBox px={4} color={colors.surface} className="px-[24px] py-[4px]">
+    <Section className="rounded-[20px] bg-surface px-[24px] py-[12px]">
       {children}
-    </PixelBox>
+    </Section>
   );
 }
 
 /**
  * The closing card in cobalt with paper text, like the call to action at the end of each
- * page, with the pixel symbol on top.
+ * page, with the symbol on top.
  */
 export function CobaltCard({ children }: { children: ReactNode }) {
   return (
-    <Section className="mt-[40px]">
-      <PixelBox
-        px={6}
-        color={colors.cobalt}
-        className="px-[28px] py-[26px] text-paper"
-      >
-        {/* A PNG of the paper pixel symbol at 3×; 48px wide keeps its pixels whole. */}
-        <Img
-          src={`${site.url}/email/symbol.png`}
-          width="48"
-          height="30"
-          alt=""
-          className="mb-[24px] block border-0"
-        />
-        {children}
-      </PixelBox>
+    <Section className="mt-[40px] rounded-[28px] bg-cobalt px-[28px] py-[32px] text-paper">
+      {/* A PNG of the paper symbol at 3× (public/email): many clients don't show SVG. */}
+      <Img
+        src={`${site.url}/email/symbol.png`}
+        width="44"
+        height="28"
+        alt=""
+        className="mb-[24px] block border-0"
+      />
+      {children}
     </Section>
   );
 }
 
-/** A pixel-built cobalt button, like the site's primary button. */
-export function PixelButton({
+/** A cobalt pill button, like the site's primary button. */
+export function PillButton({
   href,
   children,
 }: {
@@ -187,14 +122,12 @@ export function PixelButton({
   children: ReactNode;
 }) {
   return (
-    <PixelBox px={2} color={colors.cobalt} inline>
-      <Link
-        href={href}
-        className="block px-[20px] py-[9px] text-[15px] leading-[18px] font-medium text-paper no-underline"
-      >
-        {children}
-      </Link>
-    </PixelBox>
+    <Button
+      href={href}
+      className="box-border rounded-full bg-cobalt px-[22px] py-[12px] text-[15px] leading-[18px] font-medium text-paper no-underline"
+    >
+      {children}
+    </Button>
   );
 }
 
@@ -219,20 +152,17 @@ export function EmailLayout({
         <Head>
           <meta name="color-scheme" content="light" />
           <meta name="supported-color-schemes" content="light" />
-          {/* Hej Pixel for labels, where the client loads web fonts (public/email, written
-              by `pnpm font:build`). */}
-          <style>{`@font-face{font-family:"Hej Pixel";src:url(${site.url}/email/hej-pixel.otf) format("opentype");font-weight:400;font-style:normal;font-display:swap}`}</style>
         </Head>
         <Body className="m-0 bg-paper px-[12px] py-[40px] font-sans text-ink">
           <Preview>{preview}</Preview>
           <Container className="mx-auto max-w-[560px]">
             <Link href={site.url} className="inline-block">
-              {/* A PNG of the pixel wordmark (public/brand), at 3×: many email clients don't
-                  show SVG. 100px wide keeps its pixels whole. */}
+              {/* A PNG of the wordmark (public/brand), at 3×: many email clients don't show
+                  SVG. */}
               <Img
                 src={`${site.url}/email/wordmark.png`}
-                width="100"
-                height="18"
+                width="116"
+                height="23"
                 alt="hej.studio"
                 className="block border-0 text-[20px] font-semibold text-cobalt"
               />

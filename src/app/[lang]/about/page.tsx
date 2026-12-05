@@ -1,104 +1,136 @@
 import type { Metadata } from "next";
-import { CtaBand } from "@/components/sections/cta-band";
-import { Accordion } from "@/components/ui/accordion";
-import { Placeholder } from "@/components/ui/placeholder";
-import { SampleTag } from "@/components/ui/sample-tag";
-import { PageHeader, Section } from "@/components/ui/section";
-import { team, teamEmail } from "@/content/studio";
+import Image from "next/image";
+import type { CSSProperties } from "react";
+import { Go } from "@/components/ui/go";
+import { Rich } from "@/components/ui/rich";
+import { SubHero } from "@/components/ui/sub-hero";
+import { founder } from "@/content/studio";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, dict } = await getI18n();
   return {
-    title: dict.about.label,
+    title: dict.nav.about,
     description: dict.about.metaDescription,
     alternates: alternates(locale, "/about"),
   };
 }
 
 export default async function AboutPage() {
-  const { dict } = await getI18n();
+  const { dict, href } = await getI18n();
+  const copy = dict.about;
 
   return (
     <>
-      <PageHeader label={dict.about.label} title={dict.about.title} />
+      <SubHero kicker={copy.eyebrow} title={copy.title} lede={copy.lede} />
 
-      <div className="container-page">
-        <Placeholder
-          caption={dict.about.photo}
-          art="plain"
-          ratio="21/9"
-          sizes="100vw"
-          className="aspect-[4/3] sm:aspect-[21/9]"
-        />
-      </div>
-
-      <Section
-        label={dict.about.principles.label}
-        title={dict.about.principles.title}
-      >
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {dict.principles.map((principle) => (
-            <li
-              key={principle.title}
-              className="reveal pixel-corners-md bg-surface p-6 md:p-10"
-            >
-              <h3 className="text-h3">{principle.title}</h3>
-              <p className="mt-3 max-w-[40ch] text-ink-muted">
-                {principle.description}
-              </p>
-            </li>
+      {/* The essentials, as a row of facts. */}
+      <section className="wrap">
+        <dl
+          className="n-facts rv"
+          style={{ "--cols": 4, marginTop: 0 } as CSSProperties}
+        >
+          {copy.facts.map((fact) => (
+            <div key={fact.title}>
+              <dt>{fact.title}</dt>
+              <dd>{fact.body}</dd>
+            </div>
           ))}
-        </ul>
-      </Section>
+        </dl>
+      </section>
 
-      <Section
-        label={dict.about.process.label}
-        title={dict.about.process.title}
-      >
-        <Accordion
-          numbered
-          items={dict.process.map((step) => ({
-            title: step.title,
-            meta: step.duration,
-            content: step.description,
-          }))}
-        />
-      </Section>
+      {/* The founder. */}
+      <section className="n-sec wrap">
+        <div className="inner-w">
+          <article className="n-card ab-founder rv">
+            {founder.photo ? (
+              <div className="n-vis photo">
+                <Image
+                  src={founder.photo}
+                  alt={founder.name}
+                  fill
+                  sizes="(min-width: 900px) 380px, 100vw"
+                />
+              </div>
+            ) : (
+              <div className="n-vis">
+                <span className="monogram" aria-hidden>
+                  {founder.initials}
+                </span>
+              </div>
+            )}
+            <div className="n-body">
+              <span className="eyebrow">{copy.founder.eyebrow}</span>
+              <h2 className="disp">{founder.name}</h2>
+              <p className="role">{copy.founder.role}</p>
+              {copy.founder.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <Go href={href("/contact")}>{copy.founder.cta}</Go>
+            </div>
+          </article>
+        </div>
+      </section>
 
-      <Section label={dict.about.team.label} title={dict.about.team.title}>
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4 lg:gap-x-10">
-          {team.map((member, index) => (
-            <li key={index} className="reveal">
-              <Placeholder
-                caption={member.name ?? dict.about.teammate}
-                art="portrait"
-                src={member.photo}
-                ratio="3/4"
-                sizes="(min-width: 768px) 25vw, 50vw"
-              />
-              <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
-                {member.name ?? dict.about.teammate}
-                {member.sample && <SampleTag className="text-ink-muted" />}
-              </p>
-              <p className="text-sm text-ink-muted">
-                {dict.roles[member.role]}
-              </p>
-              {member.name && !member.sample && (
-                <a
-                  href={`mailto:${teamEmail(member.name)}`}
-                  className="mt-1 block truncate text-sm text-cobalt underline decoration-cobalt/30 underline-offset-4 hover:decoration-cobalt"
-                >
-                  {teamEmail(member.name)}
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
-      </Section>
+      {/* How a partnership runs: four steps along a line. */}
+      <section className="wrap">
+        <div className="inner-w">
+          <header className="n-head left">
+            <span className="eyebrow">{copy.timeline.eyebrow}</span>
+            <h2 className="n-h2 disp rv">
+              <Rich text={copy.timeline.title} />
+            </h2>
+            <p className="n-sub rv">{copy.timeline.sub}</p>
+          </header>
+          <ol className="steps" style={{ "--n": 4 } as CSSProperties}>
+            {copy.timeline.steps.map((step, i) => (
+              <li
+                key={step.title}
+                className="rv"
+                style={{ "--i": i, "--dl": `${i * 80}ms` } as CSSProperties}
+              >
+                <h3 className="disp">{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-      <CtaBand />
+      {/* What we believe. */}
+      <section className="n-sec wrap">
+        <div className="inner-w">
+          <header className="n-head left">
+            <span className="eyebrow">{copy.beliefs.eyebrow}</span>
+            <h2 className="n-h2 disp rv">
+              <Rich text={copy.beliefs.title} />
+            </h2>
+          </header>
+          <div className="n-six four">
+            {copy.beliefs.items.map((item, i) => (
+              <div
+                key={item.title}
+                className="n-mini rv"
+                style={{ "--dl": `${i * 60}ms` } as CSSProperties}
+              >
+                <h3 className="disp">{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* The name. */}
+      <section className="ab-name wrap" style={{ paddingTop: 0 }}>
+        <div className="inner-w">
+          <span className="eyebrow">{copy.name.eyebrow}</span>
+          <p className="disp rv">
+            <Rich text={copy.name.text} />
+          </p>
+        </div>
+      </section>
     </>
   );
 }

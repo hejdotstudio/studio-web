@@ -10,6 +10,8 @@ export type Enquiry = {
   name: string;
   email: string;
   company: string;
+  /** Their current website, if they gave one. */
+  website: string;
   details: string;
   services: number[];
   budget: number | null;
@@ -35,6 +37,7 @@ export const sampleEnquiry: Enquiry = {
   name: "Jana Nováková",
   email: "jana@example.com",
   company: "Northwind Freight",
+  website: "northwind.example",
   details:
     "We need a dispatcher dashboard that replaces three spreadsheets.\nIdeally live before the spring season.",
   services: [0, 1],

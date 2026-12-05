@@ -1,6 +1,9 @@
 // English copy: the source every other language is translated from. The shape of this
 // object is the `Dictionary` type, so a missing or extra key in cs.ts / de.ts fails the build.
 // Plural strings use Intl.PluralRules categories (one, few, many, other); "#" is the count.
+//
+// Inline marks (see <Rich> in src/components/ui/rich.tsx): *soft second half* of a headline
+// (serif italic), **bold** words in running text.
 
 export type Plural = {
   one: string;
@@ -8,43 +11,33 @@ export type Plural = {
   many?: string;
   other: string;
 };
-/** A case-study figure. `from` turns it into a before → after pair (6 → 1). */
-type Result = { from?: string; value: string; label: string };
 
 export const en = {
   meta: {
-    title: "Hej Studio — Software studio",
+    title: "Hej Studio · Websites, online shops and marketing",
     description:
-      "Hej Studio is a small software studio. We design and build products for ambitious teams, and ship a few of our own.",
-    // "#" is the word that types itself in the hero; the first word stands in elsewhere.
-    motto: "We build # people keep open.",
-    mottoWords: ["products", "websites", "apps", "AI tools"],
+      "Hej Studio designs websites, builds online shops and runs marketing for startups and small businesses, as a long-term partner. Ostrava, Czech Republic.",
   },
 
   ui: {
     skipToContent: "Skip to content",
     mainNav: "Main",
+    mobileNav: "Mobile",
     menu: "Menu",
     close: "Close",
     home: "Home",
+    letsTalk: "Let’s talk",
     startProject: "Start a project",
-    pauseMotion: "Pause animation",
-    playMotion: "Play animation",
-    slideOf: "{current} of {total}",
-    seeOurWork: "See our work",
+    getAudit: "Get a free growth audit",
+    readCase: "Read the case study",
     allWork: "All work",
-    allProducts: "All products",
-    viewCase: "View case",
-    visit: "Visit",
-    soon: "Soon",
-    sample: "Sample",
-    sampleHint: "Placeholder content — replace in src/content",
-    placeholderImage: "placeholder image",
     notifications: "Notifications",
     dismiss: "Dismiss",
     optional: "optional",
     privacy: "Privacy policy",
     terms: "Terms of use",
+    privacyShort: "Privacy",
+    termsShort: "Terms",
     cookies: {
       label: "About cookies",
       message:
@@ -52,12 +45,11 @@ export const en = {
       ok: "Got it",
     },
     language: "Language",
-    to: "to",
   },
 
   nav: {
+    services: "Services",
     work: "Work",
-    products: "Products",
     about: "About",
     contact: "Contact",
   },
@@ -69,140 +61,355 @@ export const en = {
   },
 
   home: {
-    lead: "Hej Studio is a small, senior team designing and building web, mobile and AI products for ambitious companies — and a few of our own.",
-    featured: "Featured",
-    statement:
-      "One team, start to finish. A small, senior team that takes products from first sketch to running in production\u00a0— for ambitious companies, and for ourselves.",
-    clients: "Trusted by",
-    work: { label: "Selected work", title: "Recent projects." },
-    services: { label: "Services", title: "Four things we do well." },
-    process: {
-      label: "How we work",
-      title: "From hej to shipped in weeks, not quarters.",
+    announce: {
+      chip: "2027",
+      text: "Now booking long-term partners",
     },
-    products: {
-      label: "Our products",
-      title: "We build our own products, too.",
+    hero: {
+      // The last word of the headline rotates through `words`.
+      title: "Let’s get your brand",
+      words: ["known.", "found.", "chosen.", "loved."],
+      lede: "We design **websites**, build **online shops** and run the **marketing** that brings customers in. One senior team, by your side for six months and beyond.",
+      orAudit: "or get a free growth audit",
+      tools: "Tools we build with",
     },
-    reviews: { label: "Kind words", title: "What it’s like to work with us." },
+    journey: {
+      label: "From zero views to known",
+      count: "visitors a month",
+      lines: [
+        { kicker: "Day one", text: "Most brands launch into *silence.*" },
+        {
+          kicker: "Months 1–2 · Build",
+          text: "We build a site worth *finding.*",
+        },
+        {
+          kicker: "Months 3–4 · Launch",
+          text: "Then we bring the *right people.*",
+        },
+        { kicker: "Month 6 · Grow", text: "Now they *know your name.*" },
+      ],
+      events: [
+        {
+          title: "Your new website is live",
+          body: "Fast, clear, built to convert",
+        },
+        { title: "First enquiry", body: "From Google search · just now" },
+        { title: "New order", body: "From an Instagram ad · 2 min ago" },
+        {
+          title: "Top result on Google",
+          body: "For the search your customers use",
+        },
+      ],
+    },
+    services: {
+      eyebrow: "What we do",
+      title: "Everything it takes to *get you seen.*",
+      cards: [
+        {
+          title: "Websites",
+          body: "Custom-built or on WordPress. Fast, accessible and easy for you to update, built to turn visitors into enquiries.",
+        },
+        {
+          title: "Online shops",
+          body: "Shopify, WooCommerce or custom. Payments, shipping and product pages set up so buying feels effortless.",
+        },
+        {
+          title: "Marketing & ads",
+          body: "Google and Meta ads, social and email, aimed at the people most likely to buy, and a clear report every month.",
+        },
+        {
+          title: "SEO & care",
+          body: "Search optimisation, hosting, updates and small changes every month, so you keep showing up where customers look.",
+        },
+      ],
+      // The small product-style panels on the cards: example content, not real data.
+      scores: {
+        title: "yourbrand.com · launch check",
+        labels: ["Performance", "Accessibility", "SEO"],
+      },
+      checkout: {
+        product: "Everyday mug",
+        variant: "Sand · 1 ×",
+        price: "€24.00",
+        shipping: "Shipping",
+        free: "Free",
+        total: "Total",
+        methods: ["Card", "Apple Pay", "Google Pay"],
+        pay: "Pay €24.00",
+      },
+      campaigns: {
+        head: ["Campaign", "Channel", "Status"],
+        rows: [
+          "Spring collection",
+          "New customers",
+          "Welcome series",
+          "Retargeting",
+        ],
+        active: "Active",
+        scheduled: "Scheduled",
+      },
+      search: {
+        site: "yourbrand.com",
+        otherSite: "marketplace.com",
+        query: "handmade mugs ostrava",
+        title: "Handmade mugs from Ostrava | Your Brand",
+        snippet: "Free delivery over €50. Made by hand, shipped in 2 days.",
+        other: "Mugs – thousands of results",
+      },
+    },
+    work: {
+      eyebrow: "Our work",
+      title: "Real shops. *Real customers.*",
+      sub: "For Koutek Beth we designed and built a shop where parents find the right card set in seconds, and buy it as an instant PDF or a printed pack.",
+    },
+    why: {
+      eyebrow: "Why a partner",
+      title: "A partner, *not a supplier.*",
+      sub: "We work with a few businesses at a time, for six months or more, and stay accountable for the results.",
+      items: [
+        {
+          title: "Senior people only",
+          body: "The people on your first call do the work.",
+        },
+        {
+          title: "One point of contact",
+          body: "A founder who knows your business.",
+        },
+        {
+          title: "Monthly reports",
+          body: "Visitors, enquiries and sales, in plain words.",
+        },
+        {
+          title: "Fixed-price builds",
+          body: "Agreed before we start. No surprises.",
+        },
+        {
+          title: "Brand, web, marketing",
+          body: "One team, so nothing gets lost between agencies.",
+        },
+        {
+          title: "You own everything",
+          body: "Your site, your accounts, your data.",
+        },
+      ],
+    },
   },
 
   cta: {
-    title: "Got something worth building? Say hej.",
-    body: "Tell us what you’re working on. You’ll hear back from a founder within two working days.",
+    eyebrow: "Let’s talk",
+    title: "Ready when *you are.*",
+    body: "Tell us where you want to be in six months. A founder replies within two working days.",
   },
 
   footer: {
-    status: {
-      label: "Status",
-      operational: "All systems operational",
-      maintenance: "Maintenance in progress",
-      degraded: "Degraded performance",
-      partial: "Partial outage",
-      major: "Major outage",
-    },
-    general: "General",
-    newProjects: "New projects",
+    about:
+      "Websites, online shops and marketing for startups and small businesses. From Ostrava, for anywhere.",
     studio: "Studio",
-    services: "Services",
-    elsewhere: "Elsewhere",
+    contact: "Contact",
+    audit: "Free growth audit",
     imprint:
-      "Hej Studio is the trade name of {company}, sole trader registered in the Czech Trade Register · IČ {companyId} · {address} · Not a VAT payer",
+      "Hej Studio is the trade name of {company}, sole trader registered in the Czech Trade Register · IČ {companyId} · {address} · Not a VAT payer",
   },
 
   work: {
-    metaDescription: "Selected client projects and products by Hej Studio.",
-    label: "Work",
-    title: "Selected projects and products.",
-    intro:
-      "A few things we’ve designed and built recently — for clients, and for ourselves.",
-    filterLabel: "Filter projects",
-    all: "All",
-    showing: {
-      one: "Showing # project",
-      other: "Showing # projects",
-    } as Plural,
+    metaDescription:
+      "Websites, online shops and marketing by Hej Studio, and how we work with our partners.",
+    eyebrow: "Our work",
+    title: "Real shops. *Real customers.*",
+    lede: "A few projects, done properly. We’d rather show one thing we’re proud of than ten we’re not.",
+    featured: "Featured case",
+    process: {
+      eyebrow: "How we work",
+      title: "Every partnership, *three stages.*",
+      sub: "Most partners stay with us for six months or more.",
+      steps: [
+        {
+          title: "Build",
+          body: "Strategy, brand and a website or shop that converts.",
+        },
+        {
+          title: "Launch",
+          body: "Campaigns, SEO and content go live. First real data.",
+        },
+        {
+          title: "Grow",
+          body: "We double down on what works and report every month.",
+        },
+      ],
+    },
+    next: {
+      title: "Your brand *could be next.*",
+      body: "We take on a few partners at a time. Tell us where you want to be in six months.",
+    },
   },
 
   caseStudy: {
-    client: "Client",
-    year: "Year",
-    services: "Services",
-    challenge: "Challenge",
-    approach: "Approach",
-    outcome: "Outcome",
-    hero: "hero",
-    detail: "Detail",
-    nextProject: "Next project",
-  },
-
-  productsPage: {
-    metaDescription: "Products designed, built and run by Hej Studio.",
-    label: "Products",
-    title: "Things we build for ourselves.",
-    intro:
-      "Between client projects we ship our own products. They start as patterns we kept rebuilding — and end up making our client work better.",
-    visit: "Visit #",
-    notify: "Get notified at launch",
+    facts: {
+      client: "Client",
+      year: "Year",
+      services: "Services",
+      platform: "Platform",
+      live: "Live site",
+    },
+    challenge: "The challenge",
+    approach: "What we did",
+    outcome: "What changed",
+    gallery: "The shop",
+    next: "Next project",
   },
 
   about: {
     metaDescription:
-      "Hej Studio is a small, senior software studio. Meet the team and how we work.",
-    label: "About",
-    title: "A small studio with a soft spot for well-made software.",
-    photo: "Studio — team photo",
-    principles: {
-      label: "Principles",
-      title: "What we believe, in four lines.",
+      "Hej Studio is a small studio from Ostrava for websites, online shops and marketing. Meet the founder and see how we work.",
+    eyebrow: "About our studio",
+    title: "A small studio for the *long run.*",
+    lede: "Hej Studio is a studio from Ostrava for websites, online shops and marketing. We work with startups and small businesses, and we stay long after launch.",
+    facts: [
+      {
+        title: "Founder-led",
+        body: "You work with the founder from the first call.",
+      },
+      {
+        title: "Few partners",
+        body: "A handful at a time, so each gets real attention.",
+      },
+      { title: "One team", body: "Brand, web and marketing under one roof." },
+      { title: "Ostrava, CZ", body: "Working with clients across Europe." },
+    ],
+    founder: {
+      eyebrow: "Founder",
+      role: "Founder, design and strategy",
+      body: [
+        "I started Hej Studio because most small brands get a website and are then left alone with it. I wanted to do it differently: fewer clients, one senior team, and staying until the work actually brings people in.",
+        "Every enquiry is read by me, and every project gets my full attention.",
+      ],
+      cta: "Talk to Viktor",
     },
-    process: { label: "Process", title: "How a project runs." },
-    team: { label: "Team", title: "The people you’ll work with." },
-    teammate: "Teammate",
+    timeline: {
+      eyebrow: "How a partnership runs",
+      title: "Six months, *step by step.*",
+      sub: "A clear plan from the first call, and a report every month after launch.",
+      steps: [
+        {
+          title: "A short call",
+          body: "Your goals, your customers, and where you want to be.",
+        },
+        {
+          title: "Build",
+          body: "Strategy, brand and a website or shop that converts.",
+        },
+        {
+          title: "Launch",
+          body: "Campaigns, SEO and content go live.",
+        },
+        {
+          title: "Grow",
+          body: "Monthly reports, and more of what works.",
+        },
+      ],
+    },
+    beliefs: {
+      eyebrow: "What we believe",
+      title: "Four things we *won’t compromise on.*",
+      items: [
+        {
+          title: "Fewer clients, deeper work",
+          body: "We take on a few partners at a time, so each one gets real attention.",
+        },
+        {
+          title: "Senior people only",
+          body: "The people you meet are the people who do the work. No hand-offs.",
+        },
+        {
+          title: "Honest numbers",
+          body: "Monthly reports that show what worked, and what didn’t.",
+        },
+        {
+          title: "Built to last",
+          body: "Fast, accessible sites you can update yourself, on tools that won’t trap you.",
+        },
+      ],
+    },
+    name: {
+      eyebrow: "The name",
+      text: "“Hej” is how you say hi in Swedish, and how you catch someone’s attention in Czech. *That’s the job.*",
+    },
   },
 
   contact: {
     metaDescription:
-      "Tell us about your project. We reply within two working days.",
-    label: "Start a project",
-    title: "Tell us what you’re building.",
-    intro: "A few details help us come prepared. Prefer email? Write to",
-    faqLabel: "FAQ",
-    faqTitle: "Questions, answered",
+      "Tell us where you want to be in six months. A founder replies within two working days.",
+    eyebrow: "Contact",
+    title: "Let’s *talk.*",
+    lede: "Tell us where you want to be in six months. You’ll hear back from a founder within two working days.",
+    copyEmail: "Copy email address",
+    copied: "Copied",
+    faqLabel: "Good to know",
+    faq: [
+      {
+        question: "How much does it cost?",
+        answer:
+          "We agree on a plan and price after a short call. Websites and shops are a fixed price; marketing and SEO are a monthly fee.",
+      },
+      {
+        question: "Do I have to commit to six months?",
+        answer:
+          "For a growth partnership, yes: that’s how long ads, SEO and content need to pay off. A website or shop on its own can be a one-off.",
+      },
+      {
+        question: "Can you work with my existing website?",
+        answer:
+          "Often, yes. We start with a review and tell you honestly whether to improve it or start fresh.",
+      },
+      {
+        question: "How quickly can we start?",
+        answer:
+          "Usually within two to four weeks. We take on a few partners at a time, so get in touch early.",
+      },
+      {
+        question: "What’s in the free growth audit?",
+        answer:
+          "Send us your site. Within five working days you get three to five concrete changes that will bring you more visitors and customers.",
+      },
+    ],
+    available: "Booking new partners for 2027",
+    reply: "A founder replies within two working days",
     fields: {
       services: "What do you need?",
-      budget: "Budget",
-      timeline: "Timeline",
       name: "Your name",
       email: "Email",
       company: "Company",
-      details: "Project details",
+      website: "Website",
+      details: "Where do you want to be in six months?",
+      // Not asked on the form any more; still used to label older enquiries in emails.
+      budget: "Budget",
+      timeline: "Timeline",
     },
-    detailsPlaceholder:
-      "What are you building, and what would make it a success?",
-    privacyNote: "How we handle your details:",
-    send: "Send enquiry",
+    privacyNote: "We only use your details to reply.",
+    send: "Send message",
     sending: "Sending…",
-    toastTitle: "Thanks — message received.",
-    toastBody: "We’ll get back to you within two working days.",
+    done: {
+      title: "Thank you. *Message sent.*",
+      body: "You’ll hear back from a founder within two working days.",
+    },
     errors: {
       services: "Pick at least one.",
       name: "Please tell us your name.",
       email: "Please enter a valid email address.",
-      detailsShort: "A sentence or two helps us prepare.",
+      detailsShort: "Tell us a little about your goals.",
       detailsLong: "Please keep it under 5,000 characters.",
       send: "We couldn’t send your message. Please try again, or email us at #.",
     },
     options: {
+      // The last one is the free growth audit (?service=audit picks it).
       services: [
-        "Product design",
-        "Web app",
-        "Mobile app",
-        "AI & automation",
-        "Ongoing partnership",
-        "Not sure yet",
+        "Website",
+        "Online shop",
+        "Marketing & ads",
+        "SEO & care",
+        "Free growth audit",
       ],
-      budgets: ["< €10k", "€10k – €30k", "€30k – €60k", "€60k +"],
+      budgets: ["< €3k", "€3k – €8k", "€8k – €20k", "€20k +"],
       timelines: [
         "As soon as possible",
         "Within 3 months",
@@ -235,235 +442,78 @@ export const en = {
   },
 
   notFound: {
-    title: "Hej — this page doesn’t exist.",
+    title: "Hej, this page *doesn’t exist.*",
     body: "It may have moved, or the link might be wrong.",
     back: "Back to home",
   },
 
-  categories: {
-    client: "Client work",
-    product: "Our products",
-    ai: "AI",
-  },
-
-  status: {
-    live: "Live",
-    beta: "Beta",
-    soon: "Coming soon",
-  },
-
-  roles: {
-    founder: "Founder & Engineer",
-    design: "Product Design",
-    fullstack: "Full-stack Engineer",
-    ai: "AI Engineer",
-  },
-
-  services: [
-    {
-      title: "Product design",
-      description:
-        "Research, flows and interfaces for products people use every day — not just on launch day.",
-      items: ["Discovery", "UX & UI", "Prototyping", "Design systems"],
-    },
-    {
-      title: "Web & mobile apps",
-      description:
-        "Fast, accessible web apps and native-feeling mobile apps, built to be handed over and kept alive.",
-      items: [
-        "Next.js & React",
-        "React Native",
-        "APIs & backends",
-        "Infrastructure",
-      ],
-    },
-    {
-      title: "AI & automation",
-      description:
-        "Practical AI that removes busywork: extraction, assistants and agents with humans in the loop.",
-      items: [
-        "LLM features",
-        "Agents & workflows",
-        "Evaluation",
-        "Integrations",
-      ],
-    },
-    {
-      title: "Ongoing partnership",
-      description:
-        "A small senior team that joins yours — shipping, mentoring and keeping the product moving.",
-      items: ["Embedded team", "Product strategy", "Code reviews", "Support"],
-    },
-  ],
-
-  process: [
-    {
-      title: "Say hej",
-      duration: "Week 0",
-      description:
-        "A 30-minute call to understand the problem, the people and the constraints. You get an honest take, even if it’s “you don’t need us”.",
-      deliverables: ["Intro call", "Honest first take", "Rough estimate"],
-    },
-    {
-      title: "Shape",
-      duration: "1–2 weeks",
-      description:
-        "We dig into users, data and the existing system, then agree on scope, a plan and a fixed price for the first release.",
-      deliverables: [
-        "Research & workshops",
-        "Scope & roadmap",
-        "Fixed-price proposal",
-      ],
-    },
-    {
-      title: "Build",
-      duration: "6–12 weeks",
-      description:
-        "Weekly demos of working software, not slide decks. You see progress, give feedback and can change course early.",
-      deliverables: ["Weekly demos", "Shared channel", "Staging from week one"],
-    },
-    {
-      title: "Ship & grow",
-      duration: "Ongoing",
-      description:
-        "We launch, measure and hand over clean code and docs — or stay on as your product team.",
-      deliverables: [
-        "Launch & monitoring",
-        "Docs & handover",
-        "Optional retainer",
-      ],
-    },
-  ],
-
-  principles: [
-    {
-      title: "Small on purpose",
-      description:
-        "Senior people only. The people you meet are the people who do the work.",
-    },
-    {
-      title: "Software, not slides",
-      description:
-        "We show working builds every week. Decisions get made on real things.",
-    },
-    {
-      title: "Built to hand over",
-      description:
-        "Readable code, written-down decisions and no lock-in. You own everything.",
-    },
-    {
-      title: "We make our own, too",
-      description:
-        "Running our own products keeps us honest about what it takes to ship and maintain.",
-    },
-  ],
-
-  faq: [
-    {
-      question: "What does a typical project cost?",
-      answer:
-        "Smaller projects, like a website, a prototype or an automation, start from about €8k. Most first product releases land between €25k and €80k. After a short shaping phase we agree on a fixed price, so there are no surprises.",
-    },
-    {
-      question: "How quickly can you start?",
-      answer:
-        "Usually within two to four weeks. We take on a small number of projects at a time so each one gets our full attention.",
-    },
-    {
-      question: "Do you work with early-stage startups?",
-      answer:
-        "Yes. We like helping founders get from idea to a first version real users can pay for — and we’re honest about what to build first.",
-    },
-    {
-      question: "Who owns the code?",
-      answer:
-        "You do, from day one. Everything lives in your repositories and accounts, documented well enough for your own team to take over.",
-    },
-  ],
-
-  products: {
-    "hej-forms": {
-      tagline: "Forms that feel like a conversation.",
-      description:
-        "Hosted forms with a 4 kB embed, smart defaults and answers that land straight in your tools.",
-    },
-    standup: {
-      tagline: "Async check-ins for small teams.",
-      description:
-        "A two-minute daily note instead of a fifteen-minute meeting. Summaries land in Slack every morning.",
-    },
-    ledgerline: {
-      tagline: "Invoice extraction as an API.",
-      description:
-        "The engine behind our accounting work, packaged for developers. Send a PDF, get clean JSON back.",
-    },
-  },
-
   projects: {
-    "northwind-fleet": {
-      title: "A fleet dashboard dispatchers actually keep open",
-      summary: "Replacing six spreadsheets with one live view of 1,400 trucks.",
-      services: ["Product design", "Web app", "Data"],
-      challenge:
-        "Dispatchers were juggling six spreadsheets and a phone to know where trucks were. Delays surfaced hours after they happened, and every handover between shifts lost context.",
-      approach:
-        "We spent two weeks sitting next to the dispatch team before drawing a single screen. The result is a dense, keyboard-first web app with a live map, an exceptions queue and shift notes that travel with each load.",
-      outcome:
-        "The dashboard went live to all regional hubs in eleven weeks. It is now the first tab dispatchers open in the morning and the last one they close.",
-      results: [
-        { value: "−38%", label: "Time to resolve a delay" },
-        { from: "6", value: "1", label: "Tools per dispatcher" },
-        { value: "11 wks", label: "Kickoff to rollout" },
-      ] as Result[],
-    },
-    "fika-booking": {
-      title: "Booking that feels like texting a friend",
-      summary: "A calm iOS and Android app for a chain of 40 physio clinics.",
-      services: ["Mobile app", "Design system", "Backend"],
-      challenge:
-        "Patients dropped off halfway through booking. The old flow asked for twelve fields before showing a single available time.",
-      approach:
-        "We flipped the flow: times first, details later. A shared React Native codebase and a small design system let the clinic’s own team keep shipping after handover.",
-      outcome:
-        "Completed bookings rose sharply in the first month, and support calls about appointments roughly halved.",
-      results: [
-        { value: "+52%", label: "Completed bookings" },
-        { value: "4.8", label: "App Store rating" },
-        { value: "−47%", label: "Booking support calls" },
-      ] as Result[],
-    },
-    "ledger-assistant": {
-      title: "An AI assistant that reads invoices so accountants don’t have to",
-      summary: "Extraction, matching and review for 200k invoices a month.",
-      services: ["AI & automation", "Product design", "Integrations"],
-      challenge:
-        "Accountants spent most of their week copying numbers from PDFs into a ledger, then checking each other’s work.",
-      approach:
-        "We built an extraction pipeline with a human review step designed in from day one: every suggestion shows its source, confidence and a one-key accept.",
-      outcome:
-        "Reviewers now approve instead of type. The team handles twice the volume without new hires.",
-      results: [
-        { value: "2×", label: "Invoices per accountant" },
-        { value: "96%", label: "Fields accepted as-is" },
-        { value: "< 3s", label: "Per document" },
-      ] as Result[],
-    },
-    "hej-forms": {
-      title: "Hej Forms — forms that feel like a conversation",
+    "koutek-beth": {
+      title: "Koutek *Beth.*",
       summary:
-        "Our own product, built from the patterns we kept rebuilding for clients.",
-      services: ["Product", "Design", "Engineering"],
-      challenge:
-        "Almost every client project needed the same thing: a form that doesn’t feel like paperwork. We kept building it from scratch.",
-      approach:
-        "We extracted what worked into a hosted product with a tiny embed, sensible defaults and a builder that non-designers can’t make ugly.",
-      outcome:
-        "Hej Forms is now in public beta and powers intake for several of our clients.",
-      results: [
-        { value: "Beta", label: "Status" },
-        { value: "4 kB", label: "Embed size" },
-        { value: "12", label: "Teams onboard" },
-      ] as Result[],
+        "An online shop for children’s activity cards, sold as instant PDFs and printed, laminated packs.",
+      lede: "An online shop for children’s activity cards, for parents who want less time on screens and more time playing together.",
+      services: ["E-commerce", "Web design", "SEO"],
+      platform: "WordPress & WooCommerce",
+      // The three short facts under the shot on the home page.
+      facts: [
+        {
+          title: "2 ways to buy",
+          body: "Instant PDF or a printed, laminated pack",
+        },
+        {
+          title: "From age 2",
+          body: "Card sets sorted by age, found in seconds",
+        },
+        {
+          title: "Run by the client",
+          body: "New sets and posts go live without us",
+        },
+      ],
+      challenge: {
+        title: "A shop that feels like the *cards themselves.*",
+        body: "Koutek Beth makes activity cards that turn ordinary moments into small adventures, on trips, outdoors or at home. They needed a shop as warm and playful as the cards, that made buying simple for busy parents, and that they could run on their own.",
+      },
+      approach: {
+        title: "Built for parents *in a hurry.*",
+        body: "Every card set sells two ways: as an instant PDF to print at home, or as a printed, laminated pack sent by PPL. Sets are sorted by age, so parents find the right one in seconds, and free cards let new visitors try before they buy.",
+        deliverables: [
+          "Brand-led design",
+          "WooCommerce shop",
+          "Instant PDF downloads",
+          "PPL shipping",
+          "Sets sorted by age",
+          "Free cards to download",
+          "Blog",
+          "SEO foundations",
+        ],
+      },
+      outcome: {
+        title: "A shop that *runs itself.*",
+        items: [
+          {
+            title: "Orders and downloads are automatic",
+            body: "A PDF arrives the moment a parent pays; printed packs go straight to shipping.",
+          },
+          {
+            title: "The right set in seconds",
+            body: "Sorting by age replaced long product lists.",
+          },
+          {
+            title: "New sets go live in minutes",
+            body: "The client adds products and blog posts without us.",
+          },
+        ],
+      },
+      // Alt text for the screenshots.
+      alts: {
+        cover: "The Koutek Beth online shop",
+        // One per gallery screenshot in projects.ts, in the same order.
+        gallery: [
+          "Koutek Beth: the shop, sorted by age",
+          "Koutek Beth: favourite card sets",
+        ],
+      },
     },
   },
 };

@@ -5,7 +5,7 @@ import type { LegalDocs } from "./types";
 
 export const de: LegalDocs = {
   privacy: {
-    title: "Datenschutzerklärung",
+    title: "Datenschutz",
     description:
       "Wie Hej Studio auf dieser Website mit personenbezogenen Daten umgeht.",
     intro:
@@ -88,7 +88,7 @@ export const de: LegalDocs = {
   },
 
   terms: {
-    title: "Nutzungsbedingungen",
+    title: "Bedingungen",
     description: "Die Bedingungen für die Nutzung der Website von Hej Studio.",
     intro:
       "Diese Bedingungen regeln die Nutzung dieser Website. Sie gelten nicht für Projekte, die wir für Kunden umsetzen – diese werden immer in einem separaten schriftlichen Vertrag vereinbart.",
@@ -121,7 +121,7 @@ export const de: LegalDocs = {
       {
         heading: "Links zu anderen Websites",
         blocks: [
-          "Wir verlinken auf andere Websites, etwa auf unsere Produkte, Kunden und Social-Media-Profile. Für deren Inhalte und Datenschutz sind wir nicht verantwortlich.",
+          "Wir verlinken auf andere Websites, etwa auf die Websites unserer Kunden und unsere Social-Media-Profile. Für deren Inhalte und Datenschutz sind wir nicht verantwortlich.",
         ],
       },
       {

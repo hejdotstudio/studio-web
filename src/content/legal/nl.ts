@@ -86,7 +86,7 @@ export const nl: LegalDocs = {
   },
 
   terms: {
-    title: "Gebruiksvoorwaarden",
+    title: "Voorwaarden",
     description:
       "De voorwaarden voor het gebruik van de website van Hej Studio.",
     intro:
@@ -120,7 +120,7 @@ export const nl: LegalDocs = {
       {
         heading: "Links naar andere sites",
         blocks: [
-          "We linken naar andere websites, zoals onze producten, klanten en sociale profielen. We zijn niet verantwoordelijk voor hun inhoud of hun privacybeleid.",
+          "We linken naar andere websites, zoals de websites van onze klanten en onze sociale profielen. We zijn niet verantwoordelijk voor hun inhoud of hun privacybeleid.",
         ],
       },
       {

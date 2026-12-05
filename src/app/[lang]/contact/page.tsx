@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-import { Accordion } from "@/components/ui/accordion";
-import { PixelDissolve } from "@/components/ui/pixel-dissolve";
+import { Dots } from "@/components/ui/dots";
+import { Rich } from "@/components/ui/rich";
+import { Mail } from "@/components/ui/icons";
 import { site } from "@/content/site";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
 import { ContactForm } from "./contact-form";
+import { CopyEmail } from "./copy-email";
+import { FaqItem } from "./faq";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, dict } = await getI18n();
@@ -17,46 +20,60 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ContactPage() {
   const { dict } = await getI18n();
+  const copy = dict.contact;
 
   return (
-    <>
-      {/* The blue runs up behind the floating header, so no paper strip shows above it. */}
-      <div className="on-cobalt -mt-(--header-h) bg-cobalt pt-(--header-h) text-paper">
-        <div className="container-page pt-16 pb-24 md:pt-28 md:pb-36">
-          <p className="label text-cobalt-muted">{dict.contact.label}</p>
-          <h1 className="mt-6 max-w-[16ch] text-h1">{dict.contact.title}</h1>
-          <p className="mt-8 max-w-[52ch] text-lead text-cobalt-muted">
-            {dict.contact.intro}{" "}
-            <a
-              href={`mailto:${site.email.sales}`}
-              className="text-paper underline decoration-paper/40 underline-offset-4 hover:decoration-paper"
-            >
+    <section className="c-page wrap">
+      <Dots level={0.24} tone="light" cx={0.25} cy={0} className="hero-dots" />
+      <div className="inner-w c-grid">
+        <div>
+          <span className="eyebrow intro">{copy.eyebrow}</span>
+          <h1
+            className="c-h1 disp intro"
+            style={{ "--dl": "120ms" } as React.CSSProperties}
+          >
+            <Rich text={copy.title} />
+          </h1>
+          <p
+            className="c-lede intro"
+            style={{ "--dl": "240ms" } as React.CSSProperties}
+          >
+            {copy.lede}
+          </p>
+          <div
+            className="mail-pill intro"
+            style={{ "--dl": "320ms" } as React.CSSProperties}
+          >
+            <a className="mp-main" href={`mailto:${site.email.sales}`}>
+              <span className="mp-ic" aria-hidden>
+                <Mail />
+              </span>
               {site.email.sales}
             </a>
-            .
-          </p>
-
-          <div className="mt-16 md:mt-24">
-            <ContactForm copy={dict.contact} />
-          </div>
-
-          <section className="mt-24 md:mt-36">
-            <p className="label text-cobalt-muted">{dict.contact.faqLabel}</p>
-            <h2 className="reveal mt-5 max-w-[18ch] text-h2">
-              {dict.contact.faqTitle}
-            </h2>
-            <Accordion
-              tone="cobalt"
-              className="mt-12 md:mt-16"
-              items={dict.faq.map((item) => ({
-                title: item.question,
-                content: item.answer,
-              }))}
+            <CopyEmail
+              email={site.email.sales}
+              label={copy.copyEmail}
+              done={copy.copied}
             />
-          </section>
+          </div>
+        </div>
+        <div
+          className="intro c-side"
+          style={{ "--dl": "200ms" } as React.CSSProperties}
+        >
+          <ContactForm copy={copy} />
+        </div>
+        <div className="c-faq rv">
+          <span className="eyebrow">{copy.faqLabel}</span>
+          {copy.faq.map((item) => (
+            <FaqItem
+              key={item.question}
+              question={item.question}
+              answer={item.answer}
+            />
+          ))}
         </div>
       </div>
-      <PixelDissolve />
-    </>
+    </section>
   );
 }

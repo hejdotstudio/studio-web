@@ -1,29 +1,17 @@
 import type { NextConfig } from "next";
-import { clients } from "./src/content/clients";
-import { productMeta } from "./src/content/products";
-import { projectMeta } from "./src/content/projects";
 import { company } from "./src/content/site";
-import { team } from "./src/content/studio";
-import { testimonials } from "./src/content/testimonials";
+import { founder } from "./src/content/studio";
 
-// Placeholder content is tagged "Sample" on the site; flag it on every build too.
+// Flag anything still missing before launch on every build.
 const samples = [
-  ...projectMeta.filter((p) => p.sample).map((p) => `project "${p.client}"`),
-  ...productMeta.filter((p) => p.sample).map((p) => `product "${p.name}"`),
-  ...team.filter((m) => m.sample).map((m) => `team member "${m.role}"`),
-  ...clients
-    .filter((c) => c.sample)
-    .map((c) => `client logo "${c.name}" (dev and staging only)`),
-  ...testimonials
-    .filter((t) => t.sample)
-    .map((t) => `review from "${t.company}"`),
+  ...(founder.photo ? [] : ["founder portrait (studio.ts)"]),
   ...(company.sample
     ? ["company details for the privacy policy and terms (site.ts)"]
     : []),
 ];
 if (samples.length > 0) {
   console.warn(
-    `\n⚠ Sample content still on the site (src/content): ${samples.join(", ")}\n`,
+    `\n⚠ Still to add before launch (src/content): ${samples.join(", ")}\n`,
   );
 }
 
@@ -45,7 +33,8 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+  // No upgrade-insecure-requests: every resource is same-origin, HSTS (below) keeps the live
+  // site on https, and Safari would apply it to http://localhost and break local previews.
 ].join("; ");
 
 const securityHeaders = [

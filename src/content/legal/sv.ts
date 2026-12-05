@@ -120,7 +120,7 @@ export const sv: LegalDocs = {
       {
         heading: "Länkar till andra webbplatser",
         blocks: [
-          "Vi länkar till andra webbplatser, till exempel våra produkter, kunder och profiler i sociala medier. Vi ansvarar inte för deras innehåll eller hur de hanterar personuppgifter.",
+          "Vi länkar till andra webbplatser, till exempel våra kunders webbplatser och våra profiler i sociala medier. Vi ansvarar inte för deras innehåll eller hur de hanterar personuppgifter.",
         ],
       },
       {

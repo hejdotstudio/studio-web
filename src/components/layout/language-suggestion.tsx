@@ -2,8 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
-import { Close } from "@/components/ui/icons";
-import { buttonClasses } from "@/components/ui/button";
+import { GoArrow } from "@/components/ui/go";
 import { useI18n } from "@/i18n/client";
 import {
   isLocale,
@@ -85,35 +84,25 @@ export function LanguageSuggestion({
   const href = localizePath(suggested, splitLocale(pathname).path);
 
   return (
-    <aside
-      lang={suggested}
-      aria-label={copy.message}
-      className="suggestion fixed bottom-4 left-4 z-40 flex w-[calc(100vw-2rem)] max-w-sm flex-col gap-4 pixel-frame pixel-shadow p-4 text-ink [--pixel-fill:var(--color-paper)] [--pixel-line:var(--color-line)] sm:bottom-8 sm:left-8"
-    >
-      <div className="flex items-start justify-between gap-4">
-        <p className="font-medium">{copy.message}</p>
-        <button
-          type="button"
-          aria-label={copy.dismiss}
-          onClick={() => saveChoice(locale)}
-          className="-m-1 cursor-pointer rounded-sm p-1 text-ink-muted hover:text-ink"
-        >
-          <Close aria-hidden className="size-3.5" />
-        </button>
-      </div>
-      <div className="flex items-center gap-5">
+    <aside lang={suggested} aria-label={copy.message} className="note">
+      <p>
+        <b>{copy.message}</b>
+      </p>
+      <div className="acts">
         <a
           href={href}
           hrefLang={suggested}
           onClick={() => saveChoice(suggested)}
-          className={buttonClasses({ size: "sm" })}
+          className="go"
         >
           {copy.action}
+          <GoArrow />
         </a>
         <button
           type="button"
           onClick={() => saveChoice(locale)}
-          className={buttonClasses({ variant: "quiet", size: "sm" })}
+          className="tl"
+          style={{ background: "none", border: 0, cursor: "pointer" }}
         >
           {copy.dismiss}
         </button>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
-import { buttonClasses } from "@/components/ui/button";
+import { GoArrow } from "@/components/ui/go";
 import { useI18n } from "@/i18n/client";
 import { useSuggestedLocale } from "./language-suggestion";
 
@@ -49,24 +49,14 @@ export function CookieNotice() {
   if (seen || suggesting) return null;
 
   return (
-    <aside
-      aria-label={ui.cookies.label}
-      className="suggestion fixed bottom-4 left-4 z-40 flex w-[calc(100vw-2rem)] max-w-sm flex-col gap-4 pixel-frame p-4 text-ink [--pixel-fill:var(--color-paper)] [--pixel-line:var(--color-line)] sm:bottom-8 sm:left-8"
-    >
-      <p className="text-[0.9375rem]">{ui.cookies.message}</p>
-      <div className="flex items-center gap-5">
-        <button
-          type="button"
-          onClick={dismiss}
-          className={buttonClasses({ size: "sm" })}
-        >
+    <aside aria-label={ui.cookies.label} className="note">
+      <p>{ui.cookies.message}</p>
+      <div className="acts">
+        <button type="button" onClick={dismiss} className="go">
           {ui.cookies.ok}
+          <GoArrow />
         </button>
-        <Link
-          href={href("/privacy#cookies")}
-          onClick={dismiss}
-          className={buttonClasses({ variant: "quiet", size: "sm" })}
-        >
+        <Link href={href("/privacy")} onClick={dismiss} className="tl">
           {ui.privacy}
         </Link>
       </div>

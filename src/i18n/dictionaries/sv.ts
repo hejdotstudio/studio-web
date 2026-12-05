@@ -1,42 +1,33 @@
-// Swedish copy. Draft translation — proofread before launch. Uses the informal "du", which
-// is the norm in Swedish for studios and companies alike. "Hej" is simply "hi" in Swedish.
+// Swedish copy. Draft translation — proofread before launch.
 
 import type { Dictionary } from "./en";
 
 export const sv: Dictionary = {
   meta: {
-    title: "Hej Studio — Mjukvarustudio",
+    title: "Hej Studio · Webbplatser, webbutiker och marknadsföring",
     description:
-      "Hej Studio är en liten mjukvarustudio. Vi designar och bygger produkter för ambitiösa team – och driver några egna.",
-    // "#" is the word that types itself in the hero; the first word stands in elsewhere.
-    motto: "Vi bygger # som folk håller öppna.",
-    mottoWords: ["produkter", "webbplatser", "appar", "AI-verktyg"],
+      "Hej Studio designar webbplatser, bygger webbutiker och sköter marknadsföring för startups och små företag, som en långsiktig partner. Ostrava, Tjeckien.",
   },
 
   ui: {
     skipToContent: "Hoppa till innehållet",
     mainNav: "Huvudmeny",
+    mobileNav: "Mobilmeny",
     menu: "Meny",
     close: "Stäng",
-    home: "Hem",
+    home: "Start",
+    letsTalk: "Hör av dig",
     startProject: "Starta ett projekt",
-    pauseMotion: "Pausa animationen",
-    playMotion: "Spela animationen",
-    slideOf: "{current} av {total}",
-    seeOurWork: "Se vårt arbete",
-    allWork: "Allt arbete",
-    allProducts: "Alla produkter",
-    viewCase: "Se case",
-    visit: "Besök",
-    soon: "Snart",
-    sample: "Exempel",
-    sampleHint: "Platshållarinnehåll — ersätt i src/content",
-    placeholderImage: "platshållarbild",
+    getAudit: "Gratis tillväxtgenomgång",
+    readCase: "Läs fallstudien",
+    allWork: "Alla projekt",
     notifications: "Aviseringar",
     dismiss: "Stäng",
     optional: "valfritt",
     privacy: "Integritetspolicy",
     terms: "Användarvillkor",
+    privacyShort: "Integritet",
+    termsShort: "Villkor",
     cookies: {
       label: "Om cookies",
       message:
@@ -44,12 +35,11 @@ export const sv: Dictionary = {
       ok: "Uppfattat",
     },
     language: "Språk",
-    to: "till",
   },
 
   nav: {
-    work: "Arbete",
-    products: "Produkter",
+    services: "Tjänster",
+    work: "Projekt",
     about: "Om oss",
     contact: "Kontakt",
   },
@@ -61,143 +51,360 @@ export const sv: Dictionary = {
   },
 
   home: {
-    lead: "Hej Studio är ett litet, erfaret team som designar och bygger webb-, mobil- och AI-produkter för ambitiösa företag – och några egna.",
-    featured: "Utvalt",
-    statement:
-      "Ett team, från start till mål. Ett litet, erfaret team som tar produkter från första skiss till drift i produktion – för ambitiösa företag och för oss själva.",
-    clients: "De litar på oss",
-    work: { label: "Utvalt arbete", title: "Senaste projekten." },
-    services: { label: "Tjänster", title: "Fyra saker vi gör bra." },
-    process: {
-      label: "Så jobbar vi",
-      title: "Från hej till lansering på veckor, inte kvartal.",
+    announce: {
+      chip: "2027",
+      text: "Vi tar nu emot långsiktiga partner",
     },
-    products: {
-      label: "Våra produkter",
-      title: "Vi bygger egna produkter också.",
+    hero: {
+      title: "Vi gör ditt varumärke",
+      words: ["känt.", "hittat.", "valt.", "älskat."],
+      lede: "Vi designar **webbplatser**, bygger **webbutiker** och sköter **marknadsföringen** som ger kunder. Ett erfaret team vid din sida i sex månader och längre.",
+      orAudit: "eller få en gratis tillväxtgenomgång",
+      tools: "Verktyg vi bygger med",
     },
-    reviews: {
-      label: "Fina ord",
-      title: "Så är det att jobba med oss.",
+    journey: {
+      label: "Från noll besök till känd",
+      count: "besök i månaden",
+      lines: [
+        {
+          kicker: "Dag ett",
+          text: "De flesta varumärken lanseras i *tystnad.*",
+        },
+        {
+          kicker: "Månad 1–2 · Bygga",
+          text: "Vi bygger en sajt som är värd att *hitta.*",
+        },
+        {
+          kicker: "Månad 3–4 · Lansera",
+          text: "Sedan tar vi dit *rätt människor.*",
+        },
+        { kicker: "Månad 6 · Växa", text: "Nu *kan de ditt namn.*" },
+      ],
+      events: [
+        {
+          title: "Din nya webbplats är live",
+          body: "Snabb, tydlig, byggd för att konvertera",
+        },
+        { title: "Första förfrågan", body: "Från Google-sökning · nyss" },
+        {
+          title: "Ny beställning",
+          body: "Från en Instagram-annons · för 2 min sedan",
+        },
+        {
+          title: "Toppresultat på Google",
+          body: "För sökningen dina kunder gör",
+        },
+      ],
+    },
+    services: {
+      eyebrow: "Vad vi gör",
+      title: "Allt som krävs för att *du ska synas.*",
+      cards: [
+        {
+          title: "Webbplatser",
+          body: "Skräddarsydda eller i WordPress. Snabba, tillgängliga och lätta att uppdatera själv, byggda för att göra besökare till förfrågningar.",
+        },
+        {
+          title: "Webbutiker",
+          body: "Shopify, WooCommerce eller skräddarsytt. Betalning, frakt och produktsidor upplagda så att det känns enkelt att handla.",
+        },
+        {
+          title: "Marknadsföring & annonser",
+          body: "Google- och Meta-annonser, sociala medier och e-post, riktade mot dem som mest troligt köper, och en tydlig rapport varje månad.",
+        },
+        {
+          title: "SEO & skötsel",
+          body: "Sökmotoroptimering, hosting, uppdateringar och små ändringar varje månad, så att du syns där kunderna letar.",
+        },
+      ],
+      scores: {
+        title: "dittvarumarke.se · lanseringskontroll",
+        labels: ["Prestanda", "Tillgänglighet", "SEO"],
+      },
+      checkout: {
+        product: "Vardagsmugg",
+        variant: "Sand · 1 ×",
+        price: "249 kr",
+        shipping: "Frakt",
+        free: "Gratis",
+        total: "Totalt",
+        methods: ["Kort", "Apple Pay", "Google Pay"],
+        pay: "Betala 249 kr",
+      },
+      campaigns: {
+        head: ["Kampanj", "Kanal", "Status"],
+        rows: ["Vårkollektionen", "Nya kunder", "Välkomstserie", "Retargeting"],
+        active: "Aktiv",
+        scheduled: "Schemalagd",
+      },
+      search: {
+        site: "dittvarumarke.se",
+        otherSite: "marknadsplats.se",
+        query: "handgjorda muggar",
+        title: "Handgjorda muggar från Ostrava | Ditt varumärke",
+        snippet:
+          "Fri frakt över 500 kr. Gjorda för hand, skickas inom 2 dagar.",
+        other: "Muggar – tusentals resultat",
+      },
+    },
+    work: {
+      eyebrow: "Vårt arbete",
+      title: "Äkta butiker. *Äkta kunder.*",
+      sub: "För Koutek Beth designade och byggde vi en butik där föräldrar hittar rätt kortset på sekunder och köper det som direkt-pdf eller tryckt paket.",
+    },
+    why: {
+      eyebrow: "Varför en partner",
+      title: "Partner, *inte leverantör.*",
+      sub: "Vi arbetar med ett fåtal företag åt gången, i sex månader eller längre, och står för resultaten.",
+      items: [
+        {
+          title: "Bara seniora personer",
+          body: "De som är med på första samtalet gör jobbet.",
+        },
+        {
+          title: "En kontaktperson",
+          body: "En grundare som känner din verksamhet.",
+        },
+        {
+          title: "Månadsrapporter",
+          body: "Besök, förfrågningar och försäljning, på vanlig svenska.",
+        },
+        {
+          title: "Fast pris",
+          body: "Överenskommet innan vi börjar. Inga överraskningar.",
+        },
+        {
+          title: "Varumärke, webb, marknadsföring",
+          body: "Ett team, så att inget faller mellan byråer.",
+        },
+        {
+          title: "Allt är ditt",
+          body: "Din sajt, dina konton, din data.",
+        },
+      ],
     },
   },
 
   cta: {
-    title: "Har du något värt att bygga? Säg hej.",
-    body: "Berätta vad du jobbar med. En av grundarna hör av sig inom två arbetsdagar.",
+    eyebrow: "Hör av dig",
+    title: "Redo när *du är det.*",
+    body: "Berätta var du vill vara om sex månader. En grundare svarar inom två arbetsdagar.",
   },
 
   footer: {
-    status: {
-      label: "Status",
-      operational: "Alla system fungerar",
-      maintenance: "Underhåll pågår",
-      degraded: "Försämrad prestanda",
-      partial: "Delvis avbrott",
-      major: "Större avbrott",
-    },
-    general: "Allmänt",
-    newProjects: "Nya projekt",
+    about:
+      "Webbplatser, webbutiker och marknadsföring för startups och små företag. Från Ostrava, för var som helst.",
     studio: "Studio",
-    services: "Tjänster",
-    elsewhere: "På andra ställen",
+    contact: "Kontakt",
+    audit: "Gratis genomgång",
     imprint:
       "Hej Studio är firmanamnet för {company}, enskild näringsidkare registrerad i det tjeckiska näringsregistret · IČ {companyId} · {address} · Ej momsregistrerad",
   },
 
   work: {
-    metaDescription: "Utvalda kundprojekt och produkter av Hej Studio.",
-    label: "Arbete",
-    title: "Utvalda projekt och produkter.",
-    intro:
-      "Några saker vi har designat och byggt nyligen – för kunder och för oss själva.",
-    filterLabel: "Filtrera projekt",
-    all: "Alla",
-    showing: { one: "Visar # projekt", other: "Visar # projekt" },
+    metaDescription:
+      "Webbplatser, webbutiker och marknadsföring av Hej Studio, och hur vi arbetar med våra partner.",
+    eyebrow: "Vårt arbete",
+    title: "Äkta butiker. *Äkta kunder.*",
+    lede: "Ett fåtal projekt, gjorda ordentligt. Vi visar hellre en sak vi är stolta över än tio vi inte är.",
+    featured: "Utvalt projekt",
+    process: {
+      eyebrow: "Så arbetar vi",
+      title: "Varje partnerskap, *tre steg.*",
+      sub: "De flesta partner stannar hos oss i sex månader eller längre.",
+      steps: [
+        {
+          title: "Bygga",
+          body: "Strategi, varumärke och en webbplats eller butik som säljer.",
+        },
+        {
+          title: "Lansera",
+          body: "Kampanjer, SEO och innehåll går live. Första riktiga datan.",
+        },
+        {
+          title: "Växa",
+          body: "Vi satsar mer på det som fungerar och rapporterar varje månad.",
+        },
+      ],
+    },
+    next: {
+      title: "Du kan *bli nästa.*",
+      body: "Vi tar bara ett fåtal partner åt gången. Berätta var du vill vara om sex månader.",
+    },
   },
 
   caseStudy: {
-    client: "Kund",
-    year: "År",
-    services: "Tjänster",
-    challenge: "Utmaning",
-    approach: "Angreppssätt",
-    outcome: "Resultat",
-    hero: "huvudbild",
-    detail: "Detalj",
-    nextProject: "Nästa projekt",
-  },
-
-  productsPage: {
-    metaDescription: "Produkter som Hej Studio designar, bygger och driver.",
-    label: "Produkter",
-    title: "Saker vi bygger åt oss själva.",
-    intro:
-      "Mellan kundprojekten lanserar vi egna produkter. De börjar som mönster vi byggde om och om igen – och gör till slut vårt kundarbete bättre.",
-    visit: "Besök #",
-    notify: "Få besked vid lansering",
+    facts: {
+      client: "Kund",
+      year: "År",
+      services: "Tjänster",
+      platform: "Plattform",
+      live: "Webbplats",
+    },
+    challenge: "Utmaningen",
+    approach: "Vad vi gjorde",
+    outcome: "Vad som förändrades",
+    gallery: "Butiken",
+    next: "Nästa projekt",
   },
 
   about: {
     metaDescription:
-      "Hej Studio är en liten, erfaren mjukvarustudio. Möt teamet och se hur vi jobbar.",
-    label: "Om oss",
-    title: "En liten studio med en svaghet för välgjord mjukvara.",
-    photo: "Studio — teamfoto",
-    principles: {
-      label: "Principer",
-      title: "Vad vi tror på, på fyra rader.",
+      "Hej Studio är en liten studio från Ostrava för webbplatser, webbutiker och marknadsföring. Möt grundaren och se hur vi arbetar.",
+    eyebrow: "Om vår studio",
+    title: "En liten studio *för det långa loppet.*",
+    lede: "Hej Studio är en studio från Ostrava för webbplatser, webbutiker och marknadsföring. Vi arbetar med startups och små företag, och vi stannar kvar långt efter lanseringen.",
+    facts: [
+      {
+        title: "Grundarledd",
+        body: "Du arbetar med grundaren från första samtalet.",
+      },
+      {
+        title: "Få partner",
+        body: "En handfull åt gången, så att alla får verklig uppmärksamhet.",
+      },
+      {
+        title: "Ett team",
+        body: "Varumärke, webb och marknadsföring under ett tak.",
+      },
+      { title: "Ostrava, CZ", body: "Vi arbetar med kunder i hela Europa." },
+    ],
+    founder: {
+      eyebrow: "Grundare",
+      role: "Grundare, design och strategi",
+      body: [
+        "Jag startade Hej Studio för att de flesta små varumärken får en webbplats och sedan lämnas ensamma med den. Jag ville göra det annorlunda: färre kunder, ett erfaret team, och att stanna tills arbetet faktiskt ger kunder.",
+        "Jag läser varje förfrågan själv, och varje projekt får min fulla uppmärksamhet.",
+      ],
+      cta: "Prata med Viktor",
     },
-    process: { label: "Process", title: "Så går ett projekt till." },
-    team: { label: "Team", title: "Människorna du kommer att jobba med." },
-    teammate: "Teammedlem",
+    timeline: {
+      eyebrow: "Så går ett partnerskap till",
+      title: "Sex månader, *steg för steg.*",
+      sub: "En tydlig plan från första samtalet, och en rapport varje månad efter lanseringen.",
+      steps: [
+        {
+          title: "Ett kort samtal",
+          body: "Dina mål, dina kunder och vart du vill komma.",
+        },
+        {
+          title: "Bygga",
+          body: "Strategi, varumärke och en webbplats eller butik som säljer.",
+        },
+        {
+          title: "Lansera",
+          body: "Kampanjer, SEO och innehåll går live.",
+        },
+        {
+          title: "Växa",
+          body: "Månadsrapporter, och mer av det som fungerar.",
+        },
+      ],
+    },
+    beliefs: {
+      eyebrow: "Vad vi tror på",
+      title: "Fyra saker vi *aldrig kompromissar med.*",
+      items: [
+        {
+          title: "Färre kunder, djupare arbete",
+          body: "Vi tar bara ett fåtal partner åt gången, så att alla får verklig uppmärksamhet.",
+        },
+        {
+          title: "Bara seniora personer",
+          body: "De du träffar är de som gör jobbet. Inga överlämningar.",
+        },
+        {
+          title: "Ärliga siffror",
+          body: "Månadsrapporter som visar vad som fungerade, och vad som inte gjorde det.",
+        },
+        {
+          title: "Byggt för att hålla",
+          body: "Snabba, tillgängliga webbplatser du kan uppdatera själv, på verktyg som inte låser in dig.",
+        },
+      ],
+    },
+    name: {
+      eyebrow: "Namnet",
+      text: "”Hej” är hur man säger hej på svenska, och hur man fångar någons uppmärksamhet på tjeckiska. *Det är jobbet.*",
+    },
   },
 
   contact: {
-    metaDescription: "Berätta om ditt projekt. Vi svarar inom två arbetsdagar.",
-    label: "Starta ett projekt",
-    title: "Berätta vad du bygger.",
-    intro:
-      "Några detaljer hjälper oss att komma förberedda. Hellre mejl? Skriv till",
-    faqLabel: "FAQ",
-    faqTitle: "Vanliga frågor",
+    metaDescription:
+      "Berätta var du vill vara om sex månader. En grundare svarar inom två arbetsdagar.",
+    eyebrow: "Kontakt",
+    title: "Hör *av dig.*",
+    lede: "Berätta var du vill vara om sex månader. Du hör av en grundare inom två arbetsdagar.",
+    copyEmail: "Kopiera e-postadressen",
+    copied: "Kopierad",
+    faqLabel: "Bra att veta",
+    faq: [
+      {
+        question: "Vad kostar det?",
+        answer:
+          "Vi kommer överens om plan och pris efter ett kort samtal. Webbplatser och butiker har fast pris; marknadsföring och SEO en månadsavgift.",
+      },
+      {
+        question: "Måste jag binda mig i sex månader?",
+        answer:
+          "För ett tillväxtpartnerskap, ja: så lång tid behöver annonser, SEO och innehåll för att löna sig. En webbplats eller butik kan vara ett enskilt projekt.",
+      },
+      {
+        question: "Kan ni jobba med min befintliga sajt?",
+        answer:
+          "Ofta, ja. Vi börjar med en genomgång och säger ärligt om den ska förbättras eller göras om.",
+      },
+      {
+        question: "Hur snabbt kan vi börja?",
+        answer:
+          "Oftast inom två till fyra veckor. Vi tar bara ett fåtal partner åt gången, så hör av dig i god tid.",
+      },
+      {
+        question: "Vad ingår i den gratis tillväxtgenomgången?",
+        answer:
+          "Skicka oss din sajt. Inom fem arbetsdagar får du tre till fem konkreta ändringar som ger dig fler besökare och kunder.",
+      },
+    ],
+    available: "Vi tar emot nya partner för 2027",
+    reply: "En grundare svarar inom två arbetsdagar",
     fields: {
       services: "Vad behöver du?",
-      budget: "Budget",
-      timeline: "Tidsplan",
       name: "Ditt namn",
       email: "E-post",
       company: "Företag",
-      details: "Om projektet",
+      website: "Webbplats",
+      details: "Var vill du vara om sex månader?",
+      budget: "Budget",
+      timeline: "Tidsram",
     },
-    detailsPlaceholder: "Vad bygger du, och vad skulle göra det till en succé?",
-    privacyNote: "Så hanterar vi dina uppgifter:",
-    send: "Skicka förfrågan",
+    privacyNote: "Vi använder dina uppgifter bara för att svara.",
+    send: "Skicka meddelande",
     sending: "Skickar…",
-    toastTitle: "Tack — meddelandet har kommit fram.",
-    toastBody: "Vi återkommer inom två arbetsdagar.",
+    done: {
+      title: "Tack. *Meddelandet är skickat.*",
+      body: "Du hör av en grundare inom två arbetsdagar.",
+    },
     errors: {
       services: "Välj minst ett alternativ.",
       name: "Berätta vad du heter.",
       email: "Ange en giltig e-postadress.",
-      detailsShort: "En mening eller två hjälper oss att förbereda oss.",
+      detailsShort: "Berätta lite om dina mål.",
       detailsLong: "Håll det under 5 000 tecken.",
       send: "Vi kunde inte skicka ditt meddelande. Försök igen eller mejla oss på #.",
     },
     options: {
       services: [
-        "Produktdesign",
-        "Webbapp",
-        "Mobilapp",
-        "AI & automation",
-        "Löpande samarbete",
-        "Vet inte än",
+        "Webbplats",
+        "Webbutik",
+        "Marknadsföring & annonser",
+        "SEO & skötsel",
+        "Gratis tillväxtgenomgång",
       ],
       budgets: [
-        "< 10 000 €",
-        "10 000 – 30 000 €",
-        "30 000 – 60 000 €",
-        "60 000 € +",
+        "< 3 000 €",
+        "3 000 – 8 000 €",
+        "8 000 – 20 000 €",
+        "20 000 € +",
       ],
       timelines: [
         "Så snart som möjligt",
@@ -229,245 +436,77 @@ export const sv: Dictionary = {
   },
 
   notFound: {
-    title: "Hej — den här sidan finns inte.",
+    title: "Hej, den här sidan *finns inte.*",
     body: "Den kan ha flyttats, eller så är länken fel.",
     back: "Tillbaka till start",
   },
 
-  categories: {
-    client: "Kundprojekt",
-    product: "Våra produkter",
-    ai: "AI",
-  },
-
-  status: {
-    live: "Live",
-    beta: "Beta",
-    soon: "Kommer snart",
-  },
-
-  roles: {
-    founder: "Grundare & utvecklare",
-    design: "Produktdesign",
-    fullstack: "Fullstackutvecklare",
-    ai: "AI-utvecklare",
-  },
-
-  services: [
-    {
-      title: "Produktdesign",
-      description:
-        "Research, flöden och gränssnitt för produkter som används varje dag – inte bara på lanseringsdagen.",
-      items: ["Discovery", "UX & UI", "Prototyper", "Designsystem"],
-    },
-    {
-      title: "Webb- & mobilappar",
-      description:
-        "Snabba, tillgängliga webbappar och mobilappar som känns native, byggda för att lämnas över och hållas vid liv.",
-      items: [
-        "Next.js & React",
-        "React Native",
-        "API:er & backend",
-        "Infrastruktur",
-      ],
-    },
-    {
-      title: "AI & automation",
-      description:
-        "Praktisk AI som tar bort rutinarbete: dataextraktion, assistenter och agenter med människor i loopen.",
-      items: [
-        "LLM-funktioner",
-        "Agenter & arbetsflöden",
-        "Utvärdering",
-        "Integrationer",
-      ],
-    },
-    {
-      title: "Löpande samarbete",
-      description:
-        "Ett litet, erfaret team som ansluter till ert – levererar, coachar och håller produkten i rörelse.",
-      items: ["Inbäddat team", "Produktstrategi", "Kodgranskning", "Support"],
-    },
-  ],
-
-  process: [
-    {
-      title: "Säg hej",
-      duration: "Vecka 0",
-      description:
-        "Ett 30 minuters samtal för att förstå problemet, människorna och begränsningarna. Du får en ärlig bedömning, även om den är ”ni behöver inte oss”.",
-      deliverables: [
-        "Introsamtal",
-        "Ärlig första bedömning",
-        "Grov uppskattning",
-      ],
-    },
-    {
-      title: "Forma",
-      duration: "1–2 veckor",
-      description:
-        "Vi går på djupet i användare, data och befintliga system och kommer sedan överens om omfattning, plan och ett fast pris för första versionen.",
-      deliverables: [
-        "Research & workshops",
-        "Omfattning & roadmap",
-        "Offert till fast pris",
-      ],
-    },
-    {
-      title: "Bygga",
-      duration: "6–12 veckor",
-      description:
-        "Demos av fungerande mjukvara varje vecka, inga bildspel. Du ser framstegen, ger feedback och kan byta kurs tidigt.",
-      deliverables: [
-        "Demo varje vecka",
-        "Gemensam kanal",
-        "Staging från vecka ett",
-      ],
-    },
-    {
-      title: "Lansera & växa",
-      duration: "Löpande",
-      description:
-        "Vi lanserar, mäter och lämnar över ren kod och dokumentation – eller stannar kvar som ert produktteam.",
-      deliverables: [
-        "Lansering & övervakning",
-        "Dokumentation & överlämning",
-        "Valfritt löpande avtal",
-      ],
-    },
-  ],
-
-  principles: [
-    {
-      title: "Små med flit",
-      description:
-        "Bara erfarna människor. De du träffar är de som gör jobbet.",
-    },
-    {
-      title: "Mjukvara, inte bildspel",
-      description:
-        "Vi visar fungerande versioner varje vecka. Besluten fattas på riktiga saker.",
-    },
-    {
-      title: "Byggt för att lämnas över",
-      description:
-        "Läsbar kod, nedskrivna beslut och ingen inlåsning. Allt är ditt.",
-    },
-    {
-      title: "Vi bygger egna också",
-      description:
-        "Att driva egna produkter håller oss ärliga om vad som krävs för att lansera och underhålla.",
-    },
-  ],
-
-  faq: [
-    {
-      question: "Vad kostar ett typiskt projekt?",
-      answer:
-        "Mindre projekt, som en webbplats, en prototyp eller en automation, börjar på cirka 8 000 €. De flesta första produktversioner landar mellan 25 000 och 80 000 €. Efter en kort formningsfas kommer vi överens om ett fast pris, så det blir inga överraskningar.",
-    },
-    {
-      question: "Hur snabbt kan ni börja?",
-      answer:
-        "Oftast inom två till fyra veckor. Vi tar bara några projekt åt gången så att vart och ett får vår fulla uppmärksamhet.",
-    },
-    {
-      question: "Jobbar ni med startups i tidig fas?",
-      answer:
-        "Ja. Vi hjälper gärna grundare från idé till en första version som riktiga användare kan betala för – och vi är ärliga om vad som ska byggas först.",
-    },
-    {
-      question: "Vem äger koden?",
-      answer:
-        "Du gör det, från dag ett. Allt ligger i dina repon och konton, dokumenterat så väl att ditt eget team kan ta över.",
-    },
-  ],
-
-  products: {
-    "hej-forms": {
-      tagline: "Formulär som känns som ett samtal.",
-      description:
-        "Hostade formulär med en inbäddning på 4 kB, smarta standardval och svar som hamnar direkt i dina verktyg.",
-    },
-    standup: {
-      tagline: "Asynkrona avstämningar för små team.",
-      description:
-        "En daglig anteckning på två minuter i stället för ett möte på en kvart. Sammanfattningarna landar i Slack varje morgon.",
-    },
-    ledgerline: {
-      tagline: "Fakturaextraktion som API.",
-      description:
-        "Motorn bakom vårt redovisningsarbete, paketerad för utvecklare. Skicka en PDF, få ren JSON tillbaka.",
-    },
-  },
-
   projects: {
-    "northwind-fleet": {
-      title: "En flottpanel som trafikledarna faktiskt håller öppen",
-      summary: "Sex kalkylark ersatta av en livevy över 1 400 lastbilar.",
-      services: ["Produktdesign", "Webbapp", "Data"],
-      challenge:
-        "Trafikledarna jonglerade sex kalkylark och en telefon för att veta var lastbilarna var. Förseningar upptäcktes timmar efteråt, och vid varje skiftbyte gick sammanhang förlorat.",
-      approach:
-        "Vi satt två veckor bredvid trafikledningen innan vi ritade en enda skärm. Resultatet är en tät webbapp byggd för tangentbordet, med en livekarta, en kö för avvikelser och skiftanteckningar som följer varje last.",
-      outcome:
-        "Panelen rullades ut till alla regionala nav på elva veckor. Nu är den den första fliken trafikledarna öppnar på morgonen och den sista de stänger.",
-      results: [
-        { value: "−38 %", label: "Tid att lösa en försening" },
-        { from: "6", value: "1", label: "Verktyg per trafikledare" },
-        { value: "11 v.", label: "Från kickoff till utrullning" },
-      ],
-    },
-    "fika-booking": {
-      title: "Bokning som känns som att sms:a en vän",
+    "koutek-beth": {
+      title: "Koutek *Beth.*",
       summary:
-        "En lugn app för iOS och Android för en kedja med 40 fysioterapikliniker.",
-      services: ["Mobilapp", "Designsystem", "Backend"],
-      challenge:
-        "Patienterna föll bort mitt i bokningen. Det gamla flödet bad om tolv fält innan det visade en enda ledig tid.",
-      approach:
-        "Vi vände på flödet: tider först, uppgifter sedan. En gemensam React Native-kodbas och ett litet designsystem låter klinikens eget team fortsätta leverera efter överlämningen.",
-      outcome:
-        "Antalet slutförda bokningar steg kraftigt den första månaden, och supportsamtalen om bokningar ungefär halverades.",
-      results: [
-        { value: "+52 %", label: "Slutförda bokningar" },
-        { value: "4,8", label: "Betyg i App Store" },
-        { value: "−47 %", label: "Supportsamtal om bokningar" },
+        "En webbutik för aktivitetskort för barn, som säljs som direkt-pdf och som tryckta, laminerade paket.",
+      lede: "En webbutik för aktivitetskort för barn, för föräldrar som vill ha mindre skärmtid och mer tid att leka tillsammans.",
+      services: ["E-handel", "Webbdesign", "SEO"],
+      platform: "WordPress & WooCommerce",
+      facts: [
+        {
+          title: "2 sätt att köpa",
+          body: "Direkt-pdf eller ett tryckt, laminerat paket",
+        },
+        {
+          title: "Från 2 år",
+          body: "Kortset sorterade efter ålder, hittade på sekunder",
+        },
+        {
+          title: "Sköts av kunden",
+          body: "Nya set och inlägg publiceras utan oss",
+        },
       ],
-    },
-    "ledger-assistant": {
-      title: "En AI-assistent som läser fakturor så att revisorerna slipper",
-      summary:
-        "Extraktion, matchning och granskning av 200 000 fakturor i månaden.",
-      services: ["AI & automation", "Produktdesign", "Integrationer"],
-      challenge:
-        "Revisorerna ägnade större delen av veckan åt att kopiera siffror från PDF:er till en huvudbok och sedan kontrollera varandras arbete.",
-      approach:
-        "Vi byggde en extraktionspipeline där mänsklig granskning fanns med från dag ett: varje förslag visar sin källa, sin säkerhet och kan godkännas med en tangent.",
-      outcome:
-        "Granskarna godkänner nu i stället för att skriva. Teamet hanterar dubbla volymen utan nyanställningar.",
-      results: [
-        { value: "2×", label: "Fakturor per revisor" },
-        { value: "96 %", label: "Fält godkända som de är" },
-        { value: "< 3 s", label: "Per dokument" },
-      ],
-    },
-    "hej-forms": {
-      title: "Hej Forms — formulär som känns som ett samtal",
-      summary:
-        "Vår egen produkt, byggd av mönstren vi gång på gång byggde om åt kunder.",
-      services: ["Produkt", "Design", "Utveckling"],
-      challenge:
-        "Nästan varje kundprojekt behövde samma sak: ett formulär som inte känns som byråkrati. Vi byggde det från grunden varje gång.",
-      approach:
-        "Vi lyfte ut det som fungerade till en hostad produkt med en liten inbäddning, vettiga standardval och en byggare som icke-designer inte kan göra ful.",
-      outcome:
-        "Hej Forms är nu i öppen beta och tar emot förfrågningar åt flera av våra kunder.",
-      results: [
-        { value: "Beta", label: "Status" },
-        { value: "4 kB", label: "Inbäddningens storlek" },
-        { value: "12", label: "Team ombord" },
-      ],
+      challenge: {
+        title: "En butik som känns som *korten själva.*",
+        body: "Koutek Beth gör aktivitetskort som förvandlar vardagliga stunder till små äventyr, på utflykter, utomhus eller hemma. De behövde en butik lika varm och lekfull som korten, som gjorde det enkelt för upptagna föräldrar att handla, och som de kunde sköta själva.",
+      },
+      approach: {
+        title: "För föräldrar *med bråttom.*",
+        body: "Varje kortset säljs på två sätt: som direkt-pdf att skriva ut hemma, eller som ett tryckt, laminerat paket som skickas med PPL. Seten är sorterade efter ålder, så föräldrar hittar rätt på sekunder, och gratiskort låter nya besökare prova innan de köper.",
+        deliverables: [
+          "Varumärkesdriven design",
+          "WooCommerce-butik",
+          "Direkt-pdf",
+          "Frakt med PPL",
+          "Set efter ålder",
+          "Gratiskort",
+          "Blogg",
+          "SEO-grund",
+        ],
+      },
+      outcome: {
+        title: "En butik *på autopilot.*",
+        items: [
+          {
+            title: "Order och pdf sker automatiskt",
+            body: "Pdf:en kommer så fort en förälder betalar; tryckta paket går direkt till frakt.",
+          },
+          {
+            title: "Rätt set på sekunder",
+            body: "Sortering efter ålder ersatte långa produktlistor.",
+          },
+          {
+            title: "Nya set live på minuter",
+            body: "Kunden lägger till produkter och blogginlägg utan oss.",
+          },
+        ],
+      },
+      // Alt text for the screenshots.
+      alts: {
+        cover: "Webbutiken Koutek Beth",
+        // One per gallery screenshot in projects.ts, in the same order.
+        gallery: [
+          "Koutek Beth: butiken, sorterad efter ålder",
+          "Koutek Beth: populära kortset",
+        ],
+      },
     },
   },
 };

@@ -1,15 +1,14 @@
-import type { Metadata } from "next";
-import { Geist } from "next/font/google";
-import localFont from "next/font/local";
+import type { Metadata, Viewport } from "next";
+import { Archivo, Instrument_Serif, Inter } from "next/font/google";
 import { CookieNotice } from "@/components/layout/cookie-notice";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { LanguageSuggestion } from "@/components/layout/language-suggestion";
 import { PageTransition } from "@/components/layout/page-transition";
+import { Reveal } from "@/components/layout/reveal";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
-import { CursorLabel } from "@/components/ui/cursor-label";
-import { ToastProvider } from "@/components/ui/toast";
-import { site } from "@/content/site";
+import { StackedPage } from "@/components/layout/stacked-page";
+import { nav, site } from "@/content/site";
 import { I18nProvider } from "@/i18n/client";
 import { localeTags, locales, type Locale } from "@/i18n/config";
 import { dictionaries, type Dictionary } from "@/i18n/dictionaries";
@@ -17,24 +16,32 @@ import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
 import "../globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Three faces, all served from our own domain by next/font: Instrument Serif for headlines,
+// Inter for text, and Archivo (expanded, black) for the wordmark.
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
+  weight: "400",
+  style: ["normal", "italic"],
   subsets: ["latin", "latin-ext"],
 });
-
-// Two typefaces: Geist for text, and Hej Pixel, our own pixel face, for labels, numbers,
-// chips and the margin notes.
-const hejPixel = localFont({
-  // Our own pixel typeface, built from pixel grids: scripts/pixel-font (pnpm font:build).
-  src: "../fonts/hej-pixel.otf",
-  variable: "--font-hej-pixel",
-  // Next can't size a fallback for a custom face; it falls back to the system monospace.
-  adjustFontFallback: false,
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "latin-ext"],
+});
+const archivo = Archivo({
+  variable: "--font-archivo",
+  axes: ["wdth"],
+  subsets: ["latin", "latin-ext"],
 });
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
+
+export const viewport: Viewport = {
+  themeColor: "#f5f4f0",
+  viewportFit: "cover",
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, dict } = await getI18n();
@@ -42,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(site.url),
     title: {
       default: dict.meta.title,
-      template: `%s — ${site.name}`,
+      template: `%s · ${site.name}`,
     },
     description: dict.meta.description,
     alternates: alternates(locale, "/"),
@@ -63,36 +70,52 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
-  const { locale, dict } = await getI18n();
+  const { locale, dict, href } = await getI18n();
   // The suggestion is shown in the visitor's preferred language, so it needs every language's copy.
   const suggestions = Object.fromEntries(
     locales.map((l) => [l, dictionaries[l].suggestion]),
   ) as Record<Locale, Dictionary["suggestion"]>;
 
+  const links = nav.map((item) => ({
+    href: href(item.path),
+    path: item.path,
+    label: dict.nav[item.key],
+  }));
+  const mobileLinks = [
+    { href: href("/"), path: "/", label: dict.ui.home },
+    ...links,
+    { href: href("/contact"), path: "/contact", label: dict.nav.contact },
+  ];
+
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${hejPixel.variable} antialiased`}
+      className={`${instrument.variable} ${inter.variable} ${archivo.variable}`}
+      // The script below adds a class before React hydrates.
+      suppressHydrationWarning
     >
-      <body className="flex min-h-dvh flex-col">
-        <a
-          href="#main"
-          className="sr-only z-50 rounded-md bg-cobalt px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
-        >
+      <head>
+        {/* Marks that scripts run, before first paint, so scroll reveals start hidden
+            (without JS everything simply shows). A static string, no user input. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: 'document.documentElement.classList.add("js")',
+          }}
+        />
+      </head>
+      <body>
+        <a href="#main" className="skip">
           {dict.ui.skipToContent}
         </a>
         <I18nProvider locale={locale} ui={dict.ui}>
           <SmoothScroll>
-            <ToastProvider>
-              <Header />
-              <main id="main" className="flex-1">
-                {children}
-              </main>
-              <Footer />
-              <LanguageSuggestion suggestions={suggestions} />
-              <CookieNotice />
-            </ToastProvider>
-            <CursorLabel />
+            <Header links={links} mobileLinks={mobileLinks} />
+            <main id="main">{children}</main>
+            <Footer />
+            <LanguageSuggestion suggestions={suggestions} />
+            <CookieNotice />
+            <Reveal />
+            <StackedPage />
             <PageTransition />
           </SmoothScroll>
         </I18nProvider>

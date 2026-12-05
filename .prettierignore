@@ -3,6 +3,8 @@
 pnpm-lock.yaml
 next-env.d.ts
 *.tsbuildinfo
+# Cache written by the design-review editor plugin.
+.impeccable/
 # Rewritten by `next dev` (see the note inside); formatting it would only cause churn.
 AGENTS.md
 # Static assets (logos, icons, manifest) are kept as exported.

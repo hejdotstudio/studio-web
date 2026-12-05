@@ -70,6 +70,7 @@ export async function submitContact(
     name: line(formData.get("name"), 200),
     email: line(formData.get("email"), 254),
     company: line(formData.get("company"), 200),
+    website: line(formData.get("site"), 300),
     details: String(formData.get("details") ?? "").trim(),
     submittedAt: new Date(),
   };

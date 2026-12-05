@@ -1,52 +1,141 @@
-import { nav, site } from "@/content/site";
-import { ButtonLink } from "@/components/ui/button";
-import { getI18n } from "@/i18n/server";
-import { LanguageMenu } from "./language-switcher";
-import { Logo } from "./logo";
-import { MobileNav } from "./mobile-nav";
-import { NavLink } from "./nav-link";
+"use client";
 
-export async function Header() {
-  const { dict, href } = await getI18n();
-  const links = nav.map((item) => ({
-    href: href(item.path),
-    label: dict.nav[item.key],
-  }));
-  const logoLabel = `${site.name}, ${dict.ui.home}`;
+import { useLenis } from "lenis/react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Go } from "@/components/ui/go";
+import { site } from "@/content/site";
+import { useI18n } from "@/i18n/client";
+import { splitLocale } from "@/i18n/config";
+import { LanguageLinks, LanguageMenu } from "./language-switcher";
 
-  // A clean, full-width bar: paper with one hairline underneath, sticky at the top. Links
-  // and language are plain; the pixel symbol and the pixel-built action are the only pixel
-  // elements. The
-  // full nav needs about 1024px in the longest language (German); below that the bar holds
-  // the menu button.
+type NavItem = { href: string; label: string; path: string };
+
+type HeaderProps = {
+  links: NavItem[];
+  /** The mobile menu also lists Home and Contact. */
+  mobileLinks: NavItem[];
+};
+
+/**
+ * A floating glass bar. It turns dark over dark sections (anything marked `data-dark`),
+ * and below 860px holds a Menu button that opens a full-screen dark menu.
+ */
+export function Header({ links, mobileLinks }: HeaderProps) {
+  const { ui, href } = useI18n();
+  const pathname = usePathname();
+  const { path } = splitLocale(pathname);
+  const lenis = useLenis();
+  const [dark, setDark] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  // Dark over dark sections: checked on scroll, once per frame.
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      // What's really under the bar's middle, skipping the bar itself: a dark section
+      // can be covered by a light one (the home page's sheet over the journey).
+      const under = document
+        .elementsFromPoint(innerWidth / 2, 40)
+        .find((el) => !el.closest(".bar, .mmenu"));
+      setDark(Boolean(under?.closest("[data-dark]")));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => {
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
+
+  // The menu closes on navigation; while open, the page behind can't scroll.
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- close on route change
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("menu-open", open);
+    if (open) lenis?.stop();
+    else lenis?.start();
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [open, lenis]);
+
+  const current = (item: NavItem) =>
+    item.path === path ||
+    (item.path !== "/" && path.startsWith(item.path + "/"))
+      ? "page"
+      : undefined;
+
   return (
-    // Height: h-16 + the 1px hairline = 65px, md: h-20 + 1px = 81px (--header-h in globals.css).
-    <header className="sticky top-0 z-40 border-b border-line bg-paper">
-      <div className="container-page flex h-16 items-center justify-between gap-6 md:h-20">
-        <Logo href={href("/")} label={logoLabel} />
-        <nav
-          aria-label={dict.ui.mainNav}
-          className="hidden items-center gap-8 lg:flex"
+    <>
+      <header className={dark && !open ? "bar dark" : "bar"}>
+        <Link
+          className="logo"
+          href={href("/")}
+          aria-label={`${site.name}, ${ui.home}`}
         >
-          <ul className="flex items-center gap-7">
-            {links.map((item) => (
-              <li key={item.href}>
-                <NavLink href={item.href}>{item.label}</NavLink>
-              </li>
-            ))}
-          </ul>
-          <LanguageMenu className="label text-ink-muted hover:text-cobalt data-popup-open:text-cobalt" />
-          <ButtonLink href={href("/contact")} size="sm">
-            {dict.ui.startProject}
-          </ButtonLink>
+          hej.studio
+        </Link>
+        <nav className="navl" aria-label={ui.mainNav}>
+          {links.map((item) => (
+            <Link
+              key={item.href}
+              className="tl"
+              href={item.href}
+              aria-current={current(item)}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
-        <MobileNav
-          home={{ href: href("/"), label: dict.ui.home }}
-          links={links}
-          contactHref={href("/contact")}
-          logoLabel={logoLabel}
-        />
+        <div className="bar-r">
+          <LanguageMenu />
+          <button
+            className="menu-btn"
+            type="button"
+            aria-expanded={open}
+            aria-controls="mmenu"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? ui.close : ui.menu} <i />
+          </button>
+          <Go href={href("/contact")}>{ui.letsTalk}</Go>
+        </div>
+      </header>
+
+      <div className="mmenu" id="mmenu" inert={!open}>
+        <nav aria-label={ui.mobileNav}>
+          {mobileLinks.map((item, i) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              style={{ "--i": i } as React.CSSProperties}
+              aria-current={item.path.includes("#") ? undefined : current(item)}
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="m-foot">
+          <Go href={href("/contact")} light>
+            {ui.startProject}
+          </Go>
+          <LanguageLinks />
+          <a href={`mailto:${site.email.sales}`}>{site.email.sales}</a>
+        </div>
       </div>
-    </header>
+    </>
   );
 }

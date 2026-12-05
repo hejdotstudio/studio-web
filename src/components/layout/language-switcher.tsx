@@ -1,8 +1,8 @@
 "use client";
 
-import { Menu } from "@base-ui/react/menu";
 import { usePathname } from "next/navigation";
-import { CaretDown, Check } from "@/components/ui/icons";
+import { useEffect, useRef, useState } from "react";
+import { CaretDown, Globe } from "@/components/ui/icons";
 import { useI18n } from "@/i18n/client";
 import {
   localeNames,
@@ -11,23 +11,17 @@ import {
   splitLocale,
   type Locale,
 } from "@/i18n/config";
-import { cn } from "@/lib/cn";
 
 export const LOCALE_CHOICE_KEY = "hej-locale";
 
-/** The current page in every language, e.g. on /cs/work: { en: "/work", cs: "/cs/work", de: "/de/work" }. */
+/** The current page in every language, e.g. on /cs/work: en → /work, cs → /cs/work, … */
 function useAlternates() {
-  const pathname = usePathname();
-  const { path } = splitLocale(pathname);
+  const { path } = splitLocale(usePathname());
   return locales.map((locale) => ({
     locale,
     href: localizePath(locale, path),
   }));
 }
-
-// Language links are plain <a>, not next/link: each language has its own root layout, so
-// switching is always a full page load, and prefetching the other language's URL made the
-// router re-request it in an endless loop in production builds.
 
 /** Remembers an explicit choice, so the language suggestion doesn't come back. */
 function rememberChoice(locale: Locale) {
@@ -38,111 +32,86 @@ function rememberChoice(locale: Locale) {
   }
 }
 
-/**
- * Language dropdown: the current language code and a caret, opening a plain list (a hairline
- * box with slightly rounded corners and the soft popup shadow). A highlighted row turns its
- * text cobalt; the current language is cobalt with a check. The trigger shows the code in whatever type it's given: the
- * label style (Hej Pixel) in the header and the footer.
- */
-export function LanguageMenu({ className }: { className?: string }) {
+// Language links are plain <a>, not next/link: each language has its own root layout, so
+// switching is always a full page load.
+
+/** The header's language dropdown: a globe, the code, and a small card of languages. */
+export function LanguageMenu() {
   const { locale, ui } = useI18n();
   const alternates = useAlternates();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onClick = (event: MouseEvent) => {
+      if (!box.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
-    <Menu.Root modal={false}>
-      <Menu.Trigger
+    <div ref={box} className={open ? "lang open" : "lang"}>
+      <button
+        type="button"
+        className="lang-btn"
+        aria-expanded={open}
+        aria-haspopup="true"
         aria-label={`${ui.language}: ${localeNames[locale]}`}
-        className={cn(
-          "group inline-flex cursor-pointer items-center gap-1.5 py-1 uppercase transition-colors duration-150 hover:text-ink data-popup-open:text-ink",
-          className,
-        )}
+        onClick={() => setOpen((value) => !value)}
       >
-        {locale}
-        <CaretDown
-          aria-hidden
-          className="size-3.5 transition-transform duration-200 ease-out-soft group-data-popup-open:rotate-180"
-        />
-      </Menu.Trigger>
-      <Menu.Portal>
-        <Menu.Positioner
-          sideOffset={10}
-          align="end"
-          className="z-50 outline-none"
-        >
-          <Menu.Popup className="min-w-48 origin-(--transform-origin) rounded-md border border-line bg-paper p-1 text-ink shadow-pop outline-none transition-[opacity,translate] duration-150 ease-out-soft data-ending-style:-translate-y-1 data-ending-style:opacity-0 data-starting-style:-translate-y-1 data-starting-style:opacity-0 motion-reduce:transition-none">
-            {alternates.map((item) => {
-              const current = item.locale === locale;
-              return (
-                <Menu.LinkItem
-                  key={item.locale}
-                  closeOnClick
-                  render={
-                    <a
-                      href={item.href}
-                      hrefLang={item.locale}
-                      lang={item.locale}
-                      aria-current={current ? "true" : undefined}
-                      onClick={() => rememberChoice(item.locale)}
-                    />
-                  }
-                  className={cn(
-                    "flex h-10 cursor-pointer items-center justify-between gap-6 rounded-sm px-3 text-[0.9375rem] transition-colors duration-150 outline-none select-none data-highlighted:text-cobalt",
-                    current ? "text-cobalt" : "text-ink-muted",
-                  )}
-                >
-                  {localeNames[item.locale]}
-                  {current && (
-                    <Check aria-hidden className="size-3.5 text-cobalt" />
-                  )}
-                </Menu.LinkItem>
-              );
-            })}
-          </Menu.Popup>
-        </Menu.Positioner>
-      </Menu.Portal>
-    </Menu.Root>
+        <Globe />
+        <span>{locale.toUpperCase()}</span>
+        <CaretDown className="chev" />
+      </button>
+      <ul>
+        {alternates.map((item) => (
+          <li key={item.locale}>
+            <a
+              href={item.href}
+              hrefLang={item.locale}
+              lang={item.locale}
+              tabIndex={open ? 0 : -1}
+              aria-current={item.locale === locale ? "true" : undefined}
+              onClick={() => rememberChoice(item.locale)}
+            >
+              {localeNames[item.locale]}
+              <small>{item.locale.toUpperCase()}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
-/** Inline language links, for the footer and the mobile menu. */
-export function LanguageLinks({
-  tone = "paper",
-  className,
-}: {
-  tone?: "paper" | "cobalt";
-  className?: string;
-}) {
+/** Language codes as pills, for the mobile menu. */
+export function LanguageLinks() {
   const { locale, ui } = useI18n();
   const alternates = useAlternates();
-
   return (
-    <nav aria-label={ui.language} className={className}>
-      <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        {alternates.map((item) => {
-          const current = item.locale === locale;
-          return (
-            <li key={item.locale}>
-              <a
-                href={item.href}
-                hrefLang={item.locale}
-                lang={item.locale}
-                aria-current={current ? "true" : undefined}
-                onClick={() => rememberChoice(item.locale)}
-                className={cn(
-                  "transition-colors",
-                  tone === "cobalt"
-                    ? "text-cobalt-muted hover:text-paper"
-                    : "text-ink-muted hover:text-ink",
-                  current && (tone === "cobalt" ? "text-paper" : "text-ink"),
-                  current && "underline decoration-1 underline-offset-4",
-                )}
-              >
-                {localeNames[item.locale]}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+    <nav aria-label={ui.language} className="m-langs">
+      {alternates.map((item) => (
+        <a
+          key={item.locale}
+          href={item.href}
+          hrefLang={item.locale}
+          lang={item.locale}
+          aria-current={item.locale === locale ? "true" : undefined}
+          aria-label={localeNames[item.locale]}
+          onClick={() => rememberChoice(item.locale)}
+        >
+          {item.locale}
+        </a>
+      ))}
     </nav>
   );
 }

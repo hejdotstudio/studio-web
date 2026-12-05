@@ -58,6 +58,7 @@ export default function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
           <Row label={fields.timeline}>{choices.timeline}</Row>
         )}
         {enquiry.company && <Row label={fields.company}>{enquiry.company}</Row>}
+        {enquiry.website && <Row label={fields.website}>{enquiry.website}</Row>}
         <Row label={fields.details}>{enquiry.details}</Row>
       </Card>
 

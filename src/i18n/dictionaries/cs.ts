@@ -6,38 +6,30 @@ import type { Dictionary } from "./en";
 
 export const cs: Dictionary = {
   meta: {
-    title: "Hej Studio — softwarové studio",
+    title: "Hej Studio · Weby, e-shopy a marketing",
     description:
-      "Hej Studio je malé softwarové studio. Navrhujeme a vyvíjíme produkty pro ambiciózní týmy a pár vlastních provozujeme sami.",
-    // "#" is the word that types itself in the hero; the first word stands in elsewhere.
-    motto: "Děláme #, které lidé nechávají otevřené.",
-    mottoWords: ["produkty", "weby", "aplikace", "AI nástroje"],
+      "Hej Studio navrhuje weby, staví e-shopy a dělá marketing pro startupy a malé firmy, jako dlouhodobý partner. Ostrava.",
   },
 
   ui: {
     skipToContent: "Přeskočit na obsah",
     mainNav: "Hlavní",
+    mobileNav: "Mobilní",
     menu: "Menu",
     close: "Zavřít",
     home: "Úvod",
+    letsTalk: "Ozvěte se",
     startProject: "Začít projekt",
-    pauseMotion: "Pozastavit animaci",
-    playMotion: "Spustit animaci",
-    slideOf: "{current} z {total}",
-    seeOurWork: "Naše práce",
+    getAudit: "Růstový audit zdarma",
+    readCase: "Přečíst případovou studii",
     allWork: "Všechny projekty",
-    allProducts: "Všechny produkty",
-    viewCase: "Zobrazit projekt",
-    visit: "Navštívit",
-    soon: "Brzy",
-    sample: "Ukázka",
-    sampleHint: "Zástupný obsah — nahraďte v src/content",
-    placeholderImage: "zástupný obrázek",
     notifications: "Oznámení",
     dismiss: "Zavřít",
     optional: "nepovinné",
     privacy: "Ochrana osobních údajů",
     terms: "Podmínky užívání",
+    privacyShort: "Soukromí",
+    termsShort: "Podmínky",
     cookies: {
       label: "Informace o cookies",
       message:
@@ -45,12 +37,11 @@ export const cs: Dictionary = {
       ok: "Rozumím",
     },
     language: "Jazyk",
-    to: "na",
   },
 
   nav: {
+    services: "Služby",
     work: "Práce",
-    products: "Produkty",
     about: "O nás",
     contact: "Kontakt",
   },
@@ -62,139 +53,362 @@ export const cs: Dictionary = {
   },
 
   home: {
-    lead: "Hej Studio je malý tým zkušených lidí, který navrhuje a vyvíjí webové, mobilní a AI produkty pro ambiciózní firmy — a pár vlastních.",
-    featured: "Vybraný projekt",
-    statement:
-      "Jeden tým od začátku do konce. Malý tým zkušených lidí, který produkty dovede od prvního náčrtu až po provoz\u00a0— pro ambiciózní firmy i pro sebe.",
-    clients: "Důvěřují nám",
-    work: { label: "Vybrané projekty", title: "Poslední projekty." },
-    services: { label: "Služby", title: "Čtyři věci, které umíme dobře." },
-    process: {
-      label: "Jak pracujeme",
-      title: "Od hej k hotovému produktu za týdny, ne čtvrtletí.",
+    announce: {
+      chip: "2027",
+      text: "Hledáme dlouhodobé partnery",
     },
-    products: { label: "Naše produkty", title: "Vyvíjíme i vlastní produkty." },
-    reviews: { label: "Reference", title: "Jaké je to s námi pracovat." },
+    hero: {
+      title: "Ať vaši značku",
+      words: ["znají.", "najdou.", "vyberou.", "milují."],
+      lede: "Navrhujeme **weby**, stavíme **e-shopy** a děláme **marketing**, který přivádí zákazníky. Jeden zkušený tým po vašem boku půl roku i déle.",
+      orAudit: "nebo si řekněte o růstový audit zdarma",
+      tools: "Nástroje, se kterými pracujeme",
+    },
+    journey: {
+      label: "Od nuly návštěv k tomu, že vás znají",
+      count: "návštěv měsíčně",
+      lines: [
+        { kicker: "Den první", text: "Většina značek startuje do *ticha.*" },
+        {
+          kicker: "Měsíc 1–2 · Stavíme",
+          text: "Postavíme web, který stojí za *nalezení.*",
+        },
+        {
+          kicker: "Měsíc 3–4 · Spouštíme",
+          text: "Pak přivedeme *ty správné lidi.*",
+        },
+        { kicker: "Měsíc 6 · Rosteme", text: "Teď už *znají vaše jméno.*" },
+      ],
+      events: [
+        {
+          title: "Váš nový web je venku",
+          body: "Rychlý, srozumitelný, stavěný na prodej",
+        },
+        { title: "První poptávka", body: "Z vyhledávání Google · právě teď" },
+        {
+          title: "Nová objednávka",
+          body: "Z reklamy na Instagramu · před 2 min",
+        },
+        {
+          title: "První výsledek na Googlu",
+          body: "Na to, co hledají vaši zákazníci",
+        },
+      ],
+    },
+    services: {
+      eyebrow: "Co děláme",
+      title: "Všechno, co potřebujete, abyste *byli vidět.*",
+      cards: [
+        {
+          title: "Weby",
+          body: "Na míru nebo na WordPressu. Rychlé, přístupné a snadno upravitelné, postavené tak, aby z návštěvníků byly poptávky.",
+        },
+        {
+          title: "E-shopy",
+          body: "Shopify, WooCommerce nebo na míru. Platby, doprava a produktové stránky nastavené tak, aby nakupování šlo samo.",
+        },
+        {
+          title: "Marketing a reklama",
+          body: "Reklamy na Googlu a Metě, sociální sítě a e-maily, mířené na lidi, kteří nejspíš nakoupí, a každý měsíc jasný report.",
+        },
+        {
+          title: "SEO a péče",
+          body: "Optimalizace pro vyhledávače, hosting, aktualizace a drobné úpravy každý měsíc, abyste byli vidět tam, kde zákazníci hledají.",
+        },
+      ],
+      scores: {
+        title: "vaseznacka.cz · kontrola před spuštěním",
+        labels: ["Výkon", "Přístupnost", "SEO"],
+      },
+      checkout: {
+        product: "Hrnek na každý den",
+        variant: "Písková · 1 ×",
+        price: "590 Kč",
+        shipping: "Doprava",
+        free: "Zdarma",
+        total: "Celkem",
+        methods: ["Karta", "Apple Pay", "Google Pay"],
+        pay: "Zaplatit 590 Kč",
+      },
+      campaigns: {
+        head: ["Kampaň", "Kanál", "Stav"],
+        rows: [
+          "Jarní kolekce",
+          "Noví zákazníci",
+          "Uvítací série",
+          "Retargeting",
+        ],
+        active: "Aktivní",
+        scheduled: "Naplánováno",
+      },
+      search: {
+        site: "vaseznacka.cz",
+        otherSite: "trziste.cz",
+        query: "ručně dělané hrnky ostrava",
+        title: "Ručně dělané hrnky z Ostravy | Vaše značka",
+        snippet:
+          "Doprava zdarma nad 1 500 Kč. Dělané ručně, odesíláme do 2 dnů.",
+        other: "Hrnky – tisíce výsledků",
+      },
+    },
+    work: {
+      eyebrow: "Naše práce",
+      title: "Reálné e-shopy. *Reální lidé.*",
+      sub: "Pro Koutek Beth jsme navrhli a postavili e-shop, kde rodiče najdou správnou sadu kartiček za pár vteřin a koupí ji jako PDF nebo v tištěné podobě.",
+    },
+    why: {
+      eyebrow: "Proč partner",
+      title: "Partner, *ne dodavatel.*",
+      sub: "Pracujeme s několika firmami najednou, půl roku i déle, a za výsledky ručíme.",
+      items: [
+        {
+          title: "Jen zkušení lidé",
+          body: "Kdo je s vámi na prvním hovoru, ten na projektu pracuje.",
+        },
+        {
+          title: "Jeden kontakt",
+          body: "Zakladatel, který zná vaše podnikání.",
+        },
+        {
+          title: "Měsíční reporty",
+          body: "Návštěvy, poptávky a prodeje, srozumitelně.",
+        },
+        {
+          title: "Weby za pevnou cenu",
+          body: "Dohodnutou před začátkem. Žádná překvapení.",
+        },
+        {
+          title: "Značka, web, marketing",
+          body: "Jeden tým, takže se nic neztratí mezi agenturami.",
+        },
+        {
+          title: "Všechno je vaše",
+          body: "Váš web, vaše účty, vaše data.",
+        },
+      ],
+    },
   },
 
   cta: {
-    title: "Chcete něco postavit? Řekněte hej.",
-    body: "Napište nám, na čem pracujete. Do dvou pracovních dnů se vám ozve jeden ze zakladatelů.",
+    eyebrow: "Ozvěte se",
+    title: "Jsme připraveni, *až budete vy.*",
+    body: "Napište nám, kde chcete být za půl roku. Zakladatel vám odpoví do dvou pracovních dnů.",
   },
 
   footer: {
-    status: {
-      label: "Stav",
-      operational: "Všechny systémy v provozu",
-      maintenance: "Probíhá údržba",
-      degraded: "Snížený výkon",
-      partial: "Částečný výpadek",
-      major: "Rozsáhlý výpadek",
-    },
-    general: "Obecné dotazy",
-    newProjects: "Nové projekty",
+    about:
+      "Weby, e-shopy a marketing pro startupy a malé firmy. Z Ostravy, pro kohokoli.",
     studio: "Studio",
-    services: "Služby",
-    elsewhere: "Jinde",
+    contact: "Kontakt",
+    audit: "Audit zdarma",
     imprint:
-      "Hej Studio je obchodní označení, pod kterým podniká {company}, fyzická osoba zapsaná v živnostenském rejstříku · IČ {companyId} · {address} · Neplátce DPH",
+      "Hej Studio je obchodní označení, pod kterým podniká {company}, fyzická osoba zapsaná v živnostenském rejstříku · IČ {companyId} · {address} · Neplátce DPH",
   },
 
   work: {
-    metaDescription: "Vybrané klientské projekty a produkty od Hej Studia.",
-    label: "Práce",
-    title: "Vybrané projekty a produkty.",
-    intro:
-      "Pár věcí, které jsme nedávno navrhli a postavili — pro klienty i pro sebe.",
-    filterLabel: "Filtrovat projekty",
-    all: "Vše",
-    showing: {
-      one: "Zobrazen # projekt",
-      few: "Zobrazeny # projekty",
-      many: "Zobrazeno # projektu",
-      other: "Zobrazeno # projektů",
+    metaDescription:
+      "Weby, e-shopy a marketing od Hej Studio a to, jak s partnery pracujeme.",
+    eyebrow: "Naše práce",
+    title: "Reálné e-shopy. *Reální lidé.*",
+    lede: "Pár projektů, udělaných pořádně. Raději ukážeme jednu věc, na kterou jsme hrdí, než deset, na které ne.",
+    featured: "Vybraný projekt",
+    process: {
+      eyebrow: "Jak pracujeme",
+      title: "Každé partnerství, *tři fáze.*",
+      sub: "Většina partnerů s námi zůstává půl roku i déle.",
+      steps: [
+        {
+          title: "Stavíme",
+          body: "Strategie, značka a web nebo e-shop, který prodává.",
+        },
+        {
+          title: "Spouštíme",
+          body: "Kampaně, SEO a obsah jdou ven. První skutečná data.",
+        },
+        {
+          title: "Rosteme",
+          body: "Přidáme tam, kde to funguje, a každý měsíc reportujeme.",
+        },
+      ],
+    },
+    next: {
+      title: "Další můžete *být vy.*",
+      body: "Bereme jen několik partnerů najednou. Napište nám, kde chcete být za půl roku.",
     },
   },
 
   caseStudy: {
-    client: "Klient",
-    year: "Rok",
-    services: "Služby",
-    challenge: "Výzva",
-    approach: "Přístup",
-    outcome: "Výsledek",
-    hero: "hlavní obrázek",
-    detail: "Detail",
-    nextProject: "Další projekt",
-  },
-
-  productsPage: {
-    metaDescription: "Produkty, které Hej Studio navrhuje, vyvíjí a provozuje.",
-    label: "Produkty",
-    title: "Věci, které stavíme pro sebe.",
-    intro:
-      "Mezi klientskými projekty vydáváme vlastní produkty. Vznikají z řešení, která jsme stavěli pořád znovu — a nakonec zlepšují i naši práci pro klienty.",
-    visit: "Navštívit #",
-    notify: "Dejte mi vědět při spuštění",
+    facts: {
+      client: "Klient",
+      year: "Rok",
+      services: "Služby",
+      platform: "Platforma",
+      live: "Web",
+    },
+    challenge: "Zadání",
+    approach: "Co jsme udělali",
+    outcome: "Co se změnilo",
+    gallery: "E-shop",
+    next: "Další projekt",
   },
 
   about: {
     metaDescription:
-      "Hej Studio je malé softwarové studio zkušených lidí. Poznejte tým a to, jak pracujeme.",
-    label: "O nás",
-    title: "Malé studio se slabostí pro dobře udělaný software.",
-    photo: "Studio — foto týmu",
-    principles: { label: "Zásady", title: "Čemu věříme, ve čtyřech větách." },
-    process: { label: "Postup", title: "Jak probíhá projekt." },
-    team: { label: "Tým", title: "Lidé, se kterými budete pracovat." },
-    teammate: "Kolega",
+      "Hej Studio je malé studio z Ostravy pro weby, e-shopy a marketing. Poznejte zakladatele a to, jak pracujeme.",
+    eyebrow: "O našem studiu",
+    title: "Malé studio *na dlouhou trať.*",
+    lede: "Hej Studio je studio z Ostravy pro weby, e-shopy a marketing. Pracujeme se startupy a malými firmami a zůstáváme i dlouho po spuštění.",
+    facts: [
+      {
+        title: "Přímo zakladatel",
+        body: "Se zakladatelem mluvíte od prvního hovoru.",
+      },
+      {
+        title: "Pár partnerů",
+        body: "Jen několik najednou, aby každý dostal skutečnou pozornost.",
+      },
+      {
+        title: "Jeden tým",
+        body: "Značka, web a marketing pod jednou střechou.",
+      },
+      { title: "Ostrava", body: "Pracujeme s klienty po celé Evropě." },
+    ],
+    founder: {
+      eyebrow: "Zakladatel",
+      role: "Zakladatel, design a strategie",
+      body: [
+        "Hej Studio jsem založil, protože většina malých značek dostane web a pak na něj zůstane sama. Chtěl jsem to dělat jinak: méně klientů, jeden zkušený tým a zůstat, dokud práce opravdu nepřivádí lidi.",
+        "Každou poptávku čtu sám a každý projekt má moji plnou pozornost.",
+      ],
+      cta: "Napište Viktorovi",
+    },
+    timeline: {
+      eyebrow: "Jak probíhá partnerství",
+      title: "Půl roku, *krok za krokem.*",
+      sub: "Jasný plán od prvního hovoru a po spuštění report každý měsíc.",
+      steps: [
+        {
+          title: "Krátký hovor",
+          body: "Vaše cíle, vaši zákazníci a kam se chcete dostat.",
+        },
+        {
+          title: "Stavíme",
+          body: "Strategie, značka a web nebo e-shop, který prodává.",
+        },
+        {
+          title: "Spouštíme",
+          body: "Kampaně, SEO a obsah jdou ven.",
+        },
+        {
+          title: "Rosteme",
+          body: "Měsíční reporty a víc toho, co funguje.",
+        },
+      ],
+    },
+    beliefs: {
+      eyebrow: "Čemu věříme",
+      title: "Čtyři věci, ve kterých *neděláme kompromisy.*",
+      items: [
+        {
+          title: "Méně klientů, hlubší práce",
+          body: "Bereme jen pár partnerů najednou, aby každý dostal skutečnou pozornost.",
+        },
+        {
+          title: "Jen zkušení lidé",
+          body: "Lidé, se kterými se potkáte, na projektu opravdu pracují. Nic nepředáváme dál.",
+        },
+        {
+          title: "Poctivá čísla",
+          body: "Měsíční reporty, které ukážou, co fungovalo a co ne.",
+        },
+        {
+          title: "Postavené, aby vydrželo",
+          body: "Rychlé, přístupné weby, které si upravíte sami, na nástrojích, které vás nesvážou.",
+        },
+      ],
+    },
+    name: {
+      eyebrow: "Jméno",
+      text: "„Hej“ je švédsky ahoj a česky tak upoutáte něčí pozornost. *To je naše práce.*",
+    },
   },
 
   contact: {
     metaDescription:
-      "Řekněte nám o svém projektu. Odpovídáme do dvou pracovních dnů.",
-    label: "Začít projekt",
-    title: "Řekněte nám, co stavíte.",
-    intro: "Pár detailů nám pomůže se připravit. Raději e-mailem? Napište na",
-    faqLabel: "FAQ",
-    faqTitle: "Časté otázky",
+      "Napište nám, kde chcete být za půl roku. Zakladatel vám odpoví do dvou pracovních dnů.",
+    eyebrow: "Kontakt",
+    title: "Napište *nám.*",
+    lede: "Napište nám, kde chcete být za půl roku. Zakladatel vám odpoví do dvou pracovních dnů.",
+    copyEmail: "Zkopírovat e-mail",
+    copied: "Zkopírováno",
+    faqLabel: "Dobré vědět",
+    faq: [
+      {
+        question: "Kolik to stojí?",
+        answer:
+          "Plán a cenu domluvíme po krátkém hovoru. Weby a e-shopy jsou za pevnou cenu, marketing a SEO za měsíční poplatek.",
+      },
+      {
+        question: "Musím se zavázat na půl roku?",
+        answer:
+          "U růstového partnerství ano: tak dlouho trvá, než se reklamy, SEO a obsah vyplatí. Samotný web nebo e-shop může být jednorázový.",
+      },
+      {
+        question: "Umíte pracovat s mým stávajícím webem?",
+        answer:
+          "Často ano. Začneme revizí a upřímně vám řekneme, jestli ho vylepšit, nebo začít znovu.",
+      },
+      {
+        question: "Jak rychle můžeme začít?",
+        answer:
+          "Obvykle do dvou až čtyř týdnů. Bereme jen pár partnerů najednou, takže se ozvěte včas.",
+      },
+      {
+        question: "Co obsahuje růstový audit zdarma?",
+        answer:
+          "Pošlete nám svůj web. Do pěti pracovních dnů dostanete tři až pět konkrétních změn, které vám přinesou víc návštěvníků a zákazníků.",
+      },
+    ],
+    available: "Bereme nové partnery na rok 2027",
+    reply: "Zakladatel odpoví do dvou pracovních dnů",
     fields: {
-      services: "S čím potřebujete pomoct?",
-      budget: "Rozpočet",
-      timeline: "Termín",
+      services: "Co potřebujete?",
       name: "Vaše jméno",
       email: "E-mail",
       company: "Firma",
-      details: "Detaily projektu",
+      website: "Web",
+      details: "Kde chcete být za půl roku?",
+      budget: "Rozpočet",
+      timeline: "Termín",
     },
-    detailsPlaceholder: "Co stavíte a co by z toho udělalo úspěch?",
-    privacyNote: "Jak zacházíme s vašimi údaji:",
-    send: "Odeslat poptávku",
-    sending: "Odesílám…",
-    toastTitle: "Díky — zpráva dorazila.",
-    toastBody: "Ozveme se vám do dvou pracovních dnů.",
+    privacyNote: "Vaše údaje použijeme jen k odpovědi.",
+    send: "Odeslat zprávu",
+    sending: "Odesíláme…",
+    done: {
+      title: "Děkujeme. *Zpráva je odeslaná.*",
+      body: "Zakladatel vám odpoví do dvou pracovních dnů.",
+    },
     errors: {
       services: "Vyberte alespoň jednu možnost.",
       name: "Napište nám prosím své jméno.",
       email: "Zadejte prosím platnou e-mailovou adresu.",
-      detailsShort: "Věta nebo dvě nám pomůžou se připravit.",
+      detailsShort: "Napište nám pár slov o svých cílech.",
       detailsLong: "Vejděte se prosím do 5 000 znaků.",
       send: "Zprávu se nepodařilo odeslat. Zkuste to prosím znovu, nebo nám napište na #.",
     },
     options: {
       services: [
-        "Produktový design",
-        "Webová aplikace",
-        "Mobilní aplikace",
-        "AI a automatizace",
-        "Dlouhodobá spolupráce",
-        "Zatím nevím",
+        "Web",
+        "E-shop",
+        "Marketing a reklama",
+        "SEO a péče",
+        "Růstový audit zdarma",
       ],
       budgets: [
-        "< 10 000 €",
-        "10 000 – 30 000 €",
-        "30 000 – 60 000 €",
-        "60 000 € +",
+        "< 3 000 €",
+        "3 000 – 8 000 €",
+        "8 000 – 20 000 €",
+        "20 000 € +",
       ],
       timelines: [
         "Co nejdřív",
@@ -226,235 +440,77 @@ export const cs: Dictionary = {
   },
 
   notFound: {
-    title: "Hej — tahle stránka neexistuje.",
+    title: "Hej, tahle stránka *neexistuje.*",
     body: "Možná se přesunula, nebo je odkaz špatně.",
     back: "Zpět na úvod",
   },
 
-  categories: {
-    client: "Pro klienty",
-    product: "Naše produkty",
-    ai: "AI",
-  },
-
-  status: {
-    live: "Spuštěno",
-    beta: "Beta",
-    soon: "Již brzy",
-  },
-
-  roles: {
-    founder: "Zakladatel a vývojář",
-    design: "Produktový design",
-    fullstack: "Full-stack vývojář",
-    ai: "AI vývojář",
-  },
-
-  services: [
-    {
-      title: "Produktový design",
-      description:
-        "Výzkum, uživatelské toky a rozhraní pro produkty, které lidé používají každý den — nejen v den spuštění.",
-      items: ["Discovery", "UX a UI", "Prototypy", "Design systémy"],
-    },
-    {
-      title: "Webové a mobilní aplikace",
-      description:
-        "Rychlé, přístupné webové aplikace a mobilní aplikace s nativním pocitem, postavené tak, aby se daly předat a dál rozvíjet.",
-      items: [
-        "Next.js a React",
-        "React Native",
-        "API a backend",
-        "Infrastruktura",
-      ],
-    },
-    {
-      title: "AI a automatizace",
-      description:
-        "Praktická AI, která odstraní rutinu: vytěžování dat, asistenti a agenti s člověkem ve smyčce.",
-      items: ["Funkce s LLM", "Agenti a workflow", "Evaluace", "Integrace"],
-    },
-    {
-      title: "Dlouhodobá spolupráce",
-      description:
-        "Malý tým zkušených lidí, který se přidá k tomu vašemu — vyvíjí, učí a udržuje produkt v pohybu.",
-      items: ["Tým u vás", "Produktová strategie", "Code review", "Podpora"],
-    },
-  ],
-
-  process: [
-    {
-      title: "Řekněte hej",
-      duration: "Týden 0",
-      description:
-        "Třicetiminutový hovor, ve kterém pochopíme problém, lidi a omezení. Dostanete upřímný názor, i kdyby zněl „nás nepotřebujete“.",
-      deliverables: ["Úvodní hovor", "Upřímný první názor", "Hrubý odhad"],
-    },
-    {
-      title: "Ujasnění",
-      duration: "1–2 týdny",
-      description:
-        "Projdeme uživatele, data a stávající systém. Pak se dohodneme na rozsahu, plánu a pevné ceně za první verzi.",
-      deliverables: [
-        "Výzkum a workshopy",
-        "Rozsah a roadmapa",
-        "Nabídka za pevnou cenu",
-      ],
-    },
-    {
-      title: "Vývoj",
-      duration: "6–12 týdnů",
-      description:
-        "Každý týden ukázka fungujícího softwaru, ne prezentace. Vidíte pokrok, dáváte zpětnou vazbu a můžete včas změnit směr.",
-      deliverables: [
-        "Týdenní ukázky",
-        "Sdílený kanál",
-        "Testovací prostředí od prvního týdne",
-      ],
-    },
-    {
-      title: "Spuštění a růst",
-      duration: "Průběžně",
-      description:
-        "Spustíme, měříme a předáme čistý kód i dokumentaci — nebo zůstaneme jako váš produktový tým.",
-      deliverables: [
-        "Spuštění a monitoring",
-        "Dokumentace a předání",
-        "Volitelná podpora",
-      ],
-    },
-  ],
-
-  principles: [
-    {
-      title: "Malí schválně",
-      description:
-        "Jen zkušení lidé. Ti, které poznáte, jsou ti, kdo dělají samotnou práci.",
-    },
-    {
-      title: "Software, ne prezentace",
-      description:
-        "Každý týden ukazujeme fungující verzi. Rozhoduje se nad skutečnými věcmi.",
-    },
-    {
-      title: "Stavěno k předání",
-      description:
-        "Čitelný kód, sepsaná rozhodnutí a žádná závislost na nás. Všechno patří vám.",
-    },
-    {
-      title: "Děláme i vlastní",
-      description:
-        "Provoz vlastních produktů nás drží při zemi v tom, co obnáší software vydat a udržovat.",
-    },
-  ],
-
-  faq: [
-    {
-      question: "Kolik stojí běžný projekt?",
-      answer:
-        "Menší projekty, jako je web, prototyp nebo automatizace, začínají zhruba na 8 000 €. Většina prvních verzí produktu vyjde na 25 000 až 80 000 €. Po krátké úvodní fázi se dohodneme na pevné ceně, takže vás nic nepřekvapí.",
-    },
-    {
-      question: "Jak rychle můžete začít?",
-      answer:
-        "Obvykle do dvou až čtyř týdnů. Bereme jen pár projektů najednou, aby každý dostal naši plnou pozornost.",
-    },
-    {
-      question: "Pracujete i se začínajícími startupy?",
-      answer:
-        "Ano. Rádi pomáháme zakladatelům dostat se od nápadu k první verzi, za kterou skuteční uživatelé zaplatí — a upřímně řekneme, co postavit nejdřív.",
-    },
-    {
-      question: "Komu patří kód?",
-      answer:
-        "Vám, od prvního dne. Všechno žije ve vašich repozitářích a účtech a je zdokumentované tak, aby to váš tým mohl převzít.",
-    },
-  ],
-
-  products: {
-    "hej-forms": {
-      tagline: "Formuláře, které působí jako rozhovor.",
-      description:
-        "Hostované formuláře se 4 kB vložením, chytrými výchozími nastaveními a odpověďmi rovnou ve vašich nástrojích.",
-    },
-    standup: {
-      tagline: "Asynchronní check-iny pro malé týmy.",
-      description:
-        "Dvouminutová denní poznámka místo patnáctiminutové porady. Shrnutí dorazí každé ráno do Slacku.",
-    },
-    ledgerline: {
-      tagline: "Vytěžování faktur jako API.",
-      description:
-        "Engine za naší prací pro účetní, zabalený pro vývojáře. Pošlete PDF, dostanete čistý JSON.",
-    },
-  },
-
   projects: {
-    "northwind-fleet": {
-      title: "Dispečink vozového parku, který mají dispečeři opravdu otevřený",
-      summary: "Šest tabulek nahrazených jedním živým přehledem 1 400 kamionů.",
-      services: ["Produktový design", "Webová aplikace", "Data"],
-      challenge:
-        "Dispečeři žonglovali se šesti tabulkami a telefonem, aby věděli, kde jsou kamiony. Zpoždění se ukázala až hodiny poté, co nastala, a při každém předání směny se ztrácely souvislosti.",
-      approach:
-        "Než jsme nakreslili první obrazovku, strávili jsme dva týdny vedle dispečerů. Výsledkem je hutná webová aplikace ovládaná hlavně klávesnicí, s živou mapou, frontou výjimek a poznámkami ke směně, které putují s každým nákladem.",
-      outcome:
-        "Dispečink jsme spustili na všech regionálních pobočkách za jedenáct týdnů. Dnes je to první záložka, kterou dispečeři ráno otevřou, a poslední, kterou zavřou.",
-      results: [
-        { value: "−38 %", label: "Čas na vyřešení zpoždění" },
-        { from: "6", value: "1", label: "Nástrojů na dispečera" },
-        { value: "11 týdnů", label: "Od startu po nasazení" },
-      ],
-    },
-    "fika-booking": {
-      title: "Rezervace, které působí jako zpráva kamarádovi",
+    "koutek-beth": {
+      title: "Koutek *Beth.*",
       summary:
-        "Klidná aplikace pro iOS a Android pro síť 40 fyzioterapeutických klinik.",
-      services: ["Mobilní aplikace", "Design systém", "Backend"],
-      challenge:
-        "Pacienti odcházeli v půlce rezervace. Starý postup chtěl dvanáct údajů, než ukázal jediný volný termín.",
-      approach:
-        "Postup jsme otočili: nejdřív termíny, údaje až potom. Sdílený kód v React Native a malý design systém umožnily týmu kliniky pokračovat ve vývoji i po předání.",
-      outcome:
-        "Dokončených rezervací v prvním měsíci výrazně přibylo a telefonátů na podporu kvůli termínům ubylo zhruba na polovinu.",
-      results: [
-        { value: "+52 %", label: "Dokončené rezervace" },
-        { value: "4,8", label: "Hodnocení v App Storu" },
-        { value: "−47 %", label: "Dotazy na podporu k rezervacím" },
+        "E-shop s aktivitními kartičkami pro děti, jako PDF ke stažení i tištěné laminované balíčky.",
+      lede: "E-shop s aktivitními kartičkami pro děti, pro rodiče, kteří chtějí méně času u obrazovek a víc času spolu.",
+      services: ["E-shop", "Webdesign", "SEO"],
+      platform: "WordPress a WooCommerce",
+      facts: [
+        {
+          title: "2 způsoby nákupu",
+          body: "PDF hned ke stažení, nebo tištěný laminovaný balíček",
+        },
+        {
+          title: "Od 2 let",
+          body: "Sady seřazené podle věku, najdete je za pár vteřin",
+        },
+        {
+          title: "Spravuje si ho klient",
+          body: "Nové sady a články zveřejní bez nás",
+        },
       ],
-    },
-    "ledger-assistant": {
-      title: "AI asistent, který čte faktury, aby nemuseli účetní",
-      summary: "Vytěžování, párování a kontrola 200 tisíc faktur měsíčně.",
-      services: ["AI a automatizace", "Produktový design", "Integrace"],
-      challenge:
-        "Účetní trávili většinu týdne přepisováním čísel z PDF do účetnictví a pak si navzájem kontrolovali práci.",
-      approach:
-        "Postavili jsme vytěžovací pipeline s lidskou kontrolou navrženou od prvního dne: každý návrh ukazuje svůj zdroj, míru jistoty a potvrzení jedinou klávesou.",
-      outcome:
-        "Kontroloři teď schvalují místo přepisování. Tým zvládne dvojnásobný objem bez nových lidí.",
-      results: [
-        { value: "2×", label: "Faktur na účetního" },
-        { value: "96 %", label: "Polí přijatých beze změny" },
-        { value: "< 3 s", label: "Na dokument" },
-      ],
-    },
-    "hej-forms": {
-      title: "Hej Forms — formuláře, které působí jako rozhovor",
-      summary:
-        "Náš vlastní produkt, postavený z řešení, která jsme pro klienty stavěli pořád znovu.",
-      services: ["Produkt", "Design", "Vývoj"],
-      challenge:
-        "Skoro každý klientský projekt potřeboval totéž: formulář, který nepůsobí jako úřední papír. Pořád jsme ho stavěli od nuly.",
-      approach:
-        "Co fungovalo, jsme převedli do hostovaného produktu s malým vložením, rozumnými výchozími nastaveními a editorem, ve kterém ani nedesignér nevytvoří nic ošklivého.",
-      outcome:
-        "Hej Forms je teď ve veřejné betě a sbírá poptávky pro několik našich klientů.",
-      results: [
-        { value: "Beta", label: "Stav" },
-        { value: "4 kB", label: "Velikost vložení" },
-        { value: "12", label: "Týmů na palubě" },
-      ],
+      challenge: {
+        title: "E-shop, který působí jako *kartičky samotné.*",
+        body: "Koutek Beth dělá kartičky s aktivitami, které z obyčejných chvil dělají malá dobrodružství, na výletech, venku i doma. Potřebovali e-shop stejně hřejivý a hravý jako kartičky, ve kterém zaneprázdnění rodiče snadno nakoupí a který si zvládnou spravovat sami.",
+      },
+      approach: {
+        title: "Pro rodiče, kteří *spěchají.*",
+        body: "Každá sada se prodává dvěma způsoby: jako PDF k vytištění doma, nebo jako tištěný laminovaný balíček poslaný přes PPL. Sady jsou seřazené podle věku, takže rodiče najdou tu pravou za pár vteřin, a kartičky zdarma nechají nové návštěvníky vyzkoušet, než nakoupí.",
+        deliverables: [
+          "Design podle značky",
+          "E-shop na WooCommerce",
+          "PDF ihned ke stažení",
+          "Doprava přes PPL",
+          "Sady podle věku",
+          "Kartičky zdarma",
+          "Blog",
+          "Základy SEO",
+        ],
+      },
+      outcome: {
+        title: "E-shop, který *běží sám.*",
+        items: [
+          {
+            title: "Objednávky i stahování běží samy",
+            body: "PDF dorazí ve chvíli, kdy rodič zaplatí; tištěné balíčky jdou rovnou k odeslání.",
+          },
+          {
+            title: "Správná sada za vteřinu",
+            body: "Řazení podle věku nahradilo dlouhé seznamy produktů.",
+          },
+          {
+            title: "Nové sady jsou venku za pár minut",
+            body: "Klient přidává produkty i články na blog bez nás.",
+          },
+        ],
+      },
+      // Alt text for the screenshots.
+      alts: {
+        cover: "E-shop Koutek Beth",
+        // One per gallery screenshot in projects.ts, in the same order.
+        gallery: [
+          "Koutek Beth: e-shop seřazený podle věku",
+          "Koutek Beth: oblíbené sady kartiček",
+        ],
+      },
     },
   },
 };

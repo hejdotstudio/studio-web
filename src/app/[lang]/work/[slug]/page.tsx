@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CtaBand } from "@/components/sections/cta-band";
-import { ArrowLeft, ArrowRight } from "@/components/ui/icons";
-import { Placeholder } from "@/components/ui/placeholder";
-import { SampleTag } from "@/components/ui/sample-tag";
-import { getProject, getProjects, projectMeta } from "@/content/projects";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { GoArrow } from "@/components/ui/go";
+import { Bag, Chart, Search, Zap } from "@/components/ui/icons";
+import { Rich, plain } from "@/components/ui/rich";
+import { Shot } from "@/components/ui/shot";
+import { SubHero } from "@/components/ui/sub-hero";
+import { getNextProject, getProject, projectMeta } from "@/content/projects";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
 
@@ -24,145 +26,186 @@ export async function generateMetadata({
   const project = getProject(dict, slug);
   if (!project) return {};
   return {
-    title: project.client,
+    title: plain(project.title),
     description: project.summary,
     alternates: alternates(locale, `/work/${slug}`),
   };
 }
+
+// Icons for the "What changed" items, in order (they repeat after four).
+const OUTCOME_ICONS = [Zap, Search, Bag, Chart];
 
 export default async function CaseStudyPage({
   params,
 }: PageProps<"/[lang]/work/[slug]">) {
   const { slug } = await params;
   const { dict, href } = await getI18n();
-  const projects = getProjects(dict);
-  const project = projects.find((p) => p.slug === slug);
+  const project = getProject(dict, slug);
   if (!project) notFound();
+  const next = getNextProject(dict, slug);
+  const labels = dict.caseStudy;
+  const domain = project.url.replace("https://", "");
 
-  const index = projects.indexOf(project);
-  const next = projects[(index + 1) % projects.length];
-
-  const meta = [
-    { label: dict.caseStudy.client, value: project.client },
-    { label: dict.caseStudy.year, value: project.year },
-    { label: dict.caseStudy.services, value: project.services.join(", ") },
-  ];
-
-  const story = [
-    { label: dict.caseStudy.challenge, body: project.challenge },
-    { label: dict.caseStudy.approach, body: project.approach },
-    { label: dict.caseStudy.outcome, body: project.outcome },
+  const facts = [
+    { label: labels.facts.client, value: project.client },
+    { label: labels.facts.year, value: project.year },
+    { label: labels.facts.services, value: project.services.join(", ") },
+    { label: labels.facts.platform, value: project.platform },
   ];
 
   return (
-    <article>
-      <header className="container-page pt-12 md:pt-20">
-        <div className="flex items-center justify-between gap-4">
-          <Link
-            href={href("/work")}
-            className="group label inline-flex items-center gap-1.5 text-ink-muted transition-colors hover:text-ink"
-          >
-            <ArrowLeft
-              aria-hidden
-              className="size-3.5 transition-transform duration-300 ease-out-soft group-hover:-translate-x-1"
-            />
-            {dict.ui.allWork}
-          </Link>
-          {project.sample && <SampleTag className="text-ink-muted" />}
-        </div>
-        <h1 className="mt-8 max-w-[20ch] text-h1">{project.title}</h1>
-        <dl className="mt-12 grid gap-6 sm:grid-cols-3 md:mt-16">
-          {meta.map((item) => (
-            <div key={item.label}>
-              <dt className="label text-ink-muted">{item.label}</dt>
-              <dd className="mt-2">{item.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </header>
+    <>
+      <SubHero
+        back={{ href: href("/work"), label: dict.ui.allWork }}
+        title={project.title}
+        lede={project.lede}
+      />
 
-      <div className="container-page mt-12 md:mt-16">
-        <Placeholder
-          caption={`${project.client} — ${dict.caseStudy.hero}`}
-          art={project.art}
-          src={project.image}
-          ratio="16/10"
-          sizes="100vw"
-        />
-      </div>
-
-      <div className="container-page py-24 md:py-36">
-        <div className="flex flex-col gap-16 md:gap-24">
-          {story.map((block) => (
-            <section
-              key={block.label}
-              className="reveal grid gap-6 md:grid-cols-12 md:gap-x-10"
-            >
-              <h2 className="label text-ink-muted md:col-span-3">
-                {block.label}
-              </h2>
-              <p className="max-w-[40ch] text-[1.375rem] leading-snug tracking-[-0.01em] md:col-span-9 md:text-[1.75rem]">
-                {block.body}
-              </p>
-            </section>
-          ))}
-        </div>
-
-        <div className="mt-24 grid gap-6 md:mt-36 md:grid-cols-2">
-          <Placeholder
-            caption={dict.caseStudy.detail}
-            ratio="4/3"
-            art={project.art === "phone" ? "phone" : "split"}
-          />
-          <Placeholder
-            caption={dict.caseStudy.detail}
-            ratio="4/3"
-            art={project.art === "document" ? "document" : "browser"}
-            variant="cobalt"
-          />
-        </div>
-
-        <dl className="mt-24 grid gap-3 sm:grid-cols-3 md:mt-36">
-          {project.results.map((result) => (
-            <div
-              key={result.label}
-              className="flex flex-col-reverse pixel-corners-md bg-surface p-6 md:p-8"
-            >
-              <dt className="label mt-3 text-ink-muted">{result.label}</dt>
-              <dd className="flex items-center gap-[0.25em] font-pixel text-h2 text-cobalt">
-                {result.from && (
-                  <>
-                    {result.from}
-                    <ArrowRight aria-hidden className="size-[0.75em]" />
-                    <span className="sr-only">{dict.ui.to}</span>
-                  </>
-                )}
-                {result.value}
+      <section className="wrap">
+        <div className="inner-w">
+          <dl className="cs-facts rv">
+            {facts.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+            <div>
+              <dt>{labels.facts.live}</dt>
+              <dd>
+                <a
+                  className="tl"
+                  href={project.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {domain} ↗
+                </a>
               </dd>
             </div>
-          ))}
-        </dl>
-
-        <Link
-          href={href(`/work/${next.slug}`)}
-          className="group mt-24 flex flex-col gap-3 md:mt-36"
-        >
-          <span className="label text-ink-muted">
-            {dict.caseStudy.nextProject}
-          </span>
-          <span className="flex items-baseline justify-between gap-6 text-h2">
-            <span className="decoration-2 underline-offset-[6px] group-hover:underline">
-              {next.client}
-            </span>
-            <ArrowRight
-              aria-hidden
-              className="size-[0.9em] shrink-0 text-cobalt transition-transform duration-300 ease-out-soft motion-safe:group-hover:translate-x-2"
+          </dl>
+          <div className="n-shot rv">
+            <span className="halo" aria-hidden />
+            <Shot
+              {...project.cover}
+              alt={project.alts.cover}
+              url={domain}
+              sizes="(min-width: 1200px) 1100px, 100vw"
+              ratio="16 / 9"
+              priority
             />
-          </span>
-        </Link>
-      </div>
+          </div>
+        </div>
+      </section>
 
-      <CtaBand />
-    </article>
+      <section className="cs-sec wrap">
+        <div className="inner-w cs-split">
+          <div className="cs-text rv">
+            <span className="cs-chip">
+              <b>01</b>
+              {labels.challenge}
+            </span>
+            <h2 className="disp">
+              <Rich text={project.challenge.title} />
+            </h2>
+            <p>{project.challenge.body}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="cs-sec wrap">
+        <div className="inner-w cs-split">
+          <div className="cs-text rv">
+            <span className="cs-chip">
+              <b>02</b>
+              {labels.approach}
+            </span>
+            <h2 className="disp">
+              <Rich text={project.approach.title} />
+            </h2>
+            <p>{project.approach.body}</p>
+            <ul className="chips">
+              {project.approach.deliverables.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {project.gallery.length > 0 && (
+        <section className="cs-sec wrap" aria-label={labels.gallery}>
+          <div className="inner-w cs-gal">
+            {project.gallery.map((shot, i) => (
+              <div
+                key={shot.src}
+                className="cs-shot rv"
+                style={{ "--dl": `${(i % 2) * 80}ms` } as CSSProperties}
+              >
+                <Shot
+                  src={shot.src}
+                  width={shot.width}
+                  height={shot.height}
+                  alt={project.alts.gallery[i]}
+                  url={domain + (shot.path ?? "")}
+                  sizes="(min-width: 900px) 580px, 100vw"
+                  ratio="4 / 3"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="cs-sec wrap">
+        <div className="inner-w cs-split">
+          <div className="cs-text rv">
+            <span className="cs-chip">
+              <b>03</b>
+              {labels.outcome}
+            </span>
+            <h2 className="disp">
+              <Rich text={project.outcome.title} />
+            </h2>
+            <div className="n-six">
+              {project.outcome.items.map((item, i) => {
+                const Icon = OUTCOME_ICONS[i % OUTCOME_ICONS.length];
+                return (
+                  <div key={item.title} className="n-mini">
+                    <Icon />
+                    <h3 className="disp">{item.title}</h3>
+                    <p>{item.body}</p>
+                  </div>
+                );
+              })}
+            </div>
+            {/* Client quote: add when the client approves one. */}
+          </div>
+        </div>
+      </section>
+
+      {next && (
+        <section className="cs-sec wrap">
+          <div className="inner-w">
+            <Link
+              className="n-card cs-next hover-go rv"
+              href={href(`/work/${next.slug}`)}
+            >
+              <span className="n-body">
+                <span className="eyebrow">{labels.next}</span>
+                <span className="disp cs-next-title">
+                  <Rich text={next.title} />
+                </span>
+                <span className="cs-next-sum">{next.summary}</span>
+              </span>
+              <span className="go" aria-hidden>
+                {dict.ui.readCase}
+                <GoArrow />
+              </span>
+            </Link>
+          </div>
+        </section>
+      )}
+    </>
   );
 }

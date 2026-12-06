@@ -2016,11 +2016,13 @@ a.n-shot:hover .win {
   max-width: 32ch;
   font-size: 15px;
 }
+/* Column titles: small mono labels, so they read as labels, not links. */
 .foot h2 {
-  margin: 0 0 14px;
-  font-size: 13px;
-  font-weight: 500;
-  color: rgb(242 243 248 / 0.55);
+  margin: 0 0 16px;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(242 243 248 / 0.5);
 }
 .foot ul {
   list-style: none;
@@ -2033,7 +2035,7 @@ a.n-shot:hover .win {
 /* Footer links brighten on hover; no underline. */
 .foot ul a,
 .foot-bot a {
-  color: rgb(242 243 248 / 0.65);
+  color: rgb(242 243 248 / 0.85);
   transition: color 200ms;
 }
 .foot-bot a {

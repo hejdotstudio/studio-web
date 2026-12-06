@@ -1418,7 +1418,8 @@ html[data-transitioning] .intro {
     translate 400ms var(--ease),
     opacity 900ms var(--ease);
 }
-.n-card:hover {
+/* Only cards that are links react to hover; static cards stay still. */
+a.n-card:hover {
   border-color: rgb(18 19 26 / 0.18);
 }
 /* The soft surface behind a panel or picture, with a faint grid fading out. */
@@ -1500,10 +1501,6 @@ html[data-transitioning] .intro {
     0 1px 2px rgb(18 19 26 / 0.04),
     0 24px 48px -28px rgb(18 19 50 / 0.3);
   font-size: 13px;
-  transition: translate 600ms var(--ease);
-}
-.n-card:hover .p-panel {
-  translate: 0 -4px;
 }
 .p-bar {
   display: flex;
@@ -1849,9 +1846,6 @@ a.n-shot:hover .win {
     border-color 400ms,
     opacity 900ms var(--ease),
     translate 900ms var(--ease);
-}
-.n-mini:hover {
-  border-color: rgb(18 19 26 / 0.18);
 }
 .n-mini > svg {
   display: block;

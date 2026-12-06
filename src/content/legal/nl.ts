@@ -4,7 +4,7 @@ import type { LegalDocs } from "./types";
 
 export const nl: LegalDocs = {
   privacy: {
-    title: "Privacybeleid",
+    title: "Ons *privacybeleid.*",
     description: "Hoe Hej Studio omgaat met persoonsgegevens op deze website.",
     intro:
       "We verzamelen zo weinig mogelijk. Deze site heeft geen tracking, geen analytics en geen advertenties. De enige persoonsgegevens die we ontvangen, zijn de gegevens die je ons stuurt via het contactformulier of per e-mail.",
@@ -86,7 +86,7 @@ export const nl: LegalDocs = {
   },
 
   terms: {
-    title: "Voorwaarden",
+    title: "Onze *voorwaarden.*",
     description:
       "De voorwaarden voor het gebruik van de website van Hej Studio.",
     intro:

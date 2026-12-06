@@ -1,3 +1,4 @@
+import { Glide } from "@/components/ui/glide";
 import { SubHero } from "@/components/ui/sub-hero";
 import { fillLegal, getLegal, type LegalBlock } from "@/content/legal";
 import { company } from "@/content/site";
@@ -20,12 +21,7 @@ export async function LegalPage({ doc }: { doc: "privacy" | "terms" }) {
 
   return (
     <>
-      <SubHero
-        kicker={dict.legal.label}
-        title={title}
-        lede={fillLegal(intro)}
-        align="left"
-      >
+      <SubHero kicker={dict.legal.label} title={title} lede={fillLegal(intro)}>
         <p className="legal-meta mono intro">
           {fill(dict.legal.updated, updated)}
         </p>
@@ -35,13 +31,13 @@ export async function LegalPage({ doc }: { doc: "privacy" | "terms" }) {
         <div className="inner-w legal-grid">
           <nav className="toc" aria-label={dict.legal.contents}>
             <span className="eyebrow">{dict.legal.contents}</span>
-            <ol>
+            <Glide as="ol">
               {sections.map((section, i) => (
                 <li key={section.heading}>
                   <a href={`#${id(section, i)}`}>{section.heading}</a>
                 </li>
               ))}
-            </ol>
+            </Glide>
           </nav>
           <div className="legal-body">
             {sections.map((section, i) => (
@@ -74,7 +70,7 @@ function Block({ block }: { block: LegalBlock }) {
 function linkEmail(text: string) {
   return text.split(/(\S+@\S+\.[a-z]+)/).map((part, i) =>
     i % 2 === 1 ? (
-      <a key={i} href={`mailto:${part}`}>
+      <a key={i} className="tl" href={`mailto:${part}`}>
         {part}
       </a>
     ) : (

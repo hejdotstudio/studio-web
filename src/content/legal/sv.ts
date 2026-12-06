@@ -4,7 +4,7 @@ import type { LegalDocs } from "./types";
 
 export const sv: LegalDocs = {
   privacy: {
-    title: "Integritetspolicy",
+    title: "Vår *integritetspolicy.*",
     description:
       "Så hanterar Hej Studio personuppgifter på den här webbplatsen.",
     intro:
@@ -87,7 +87,7 @@ export const sv: LegalDocs = {
   },
 
   terms: {
-    title: "Användarvillkor",
+    title: "Våra *användarvillkor.*",
     description: "Villkoren för att använda Hej Studios webbplats.",
     intro:
       "De här villkoren gäller din användning av den här webbplatsen. De gäller inte projekt vi gör för kunder; dem kommer vi alltid överens om i ett separat skriftligt avtal.",

@@ -5,7 +5,7 @@ import type { LegalDocs } from "./types";
 
 export const de: LegalDocs = {
   privacy: {
-    title: "Datenschutz",
+    title: "Unser *Datenschutz.*",
     description:
       "Wie Hej Studio auf dieser Website mit personenbezogenen Daten umgeht.",
     intro:
@@ -88,7 +88,7 @@ export const de: LegalDocs = {
   },
 
   terms: {
-    title: "Bedingungen",
+    title: "Unsere *Bedingungen.*",
     description: "Die Bedingungen für die Nutzung der Website von Hej Studio.",
     intro:
       "Diese Bedingungen regeln die Nutzung dieser Website. Sie gelten nicht für Projekte, die wir für Kunden umsetzen – diese werden immer in einem separaten schriftlichen Vertrag vereinbart.",

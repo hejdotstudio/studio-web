@@ -10,6 +10,12 @@ import { toolLogos } from "./tool-logos";
 const delay = (ms: number) => ({ "--dl": `${ms}ms` }) as CSSProperties;
 
 /** Just the words, with soft moving light behind them and the tools we use along the foot. */
+/** "0 1.31 24 21.38" → "24 / 21.38" */
+function ratio(viewBox: string) {
+  const [, , w, h] = viewBox.split(" ");
+  return `${w} / ${h}`;
+}
+
 /** "Let’s get your brand" → lead "Let’s get your", last "brand". */
 function splitLast(text: string) {
   const at = text.lastIndexOf(" ");
@@ -77,6 +83,9 @@ export function Hero({
               viewBox={logo.viewBox}
               width={logo.width}
               height={logo.height}
+              // The mark's proportions, so a height set in CSS (phones) gives the exact
+              // width in every browser.
+              style={{ aspectRatio: ratio(logo.viewBox) }}
               role="img"
               aria-label={logo.name}
             >

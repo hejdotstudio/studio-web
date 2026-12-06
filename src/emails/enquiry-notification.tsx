@@ -1,7 +1,7 @@
-import { Heading, Link, Section, Text } from "react-email";
+import { Link, Section, Text } from "react-email";
 import { site } from "@/content/site";
 import { choiceLabels, sampleEnquiry, type Enquiry } from "./enquiry";
-import { Card, EmailLayout, Label, PillButton, Row } from "./layout";
+import { Card, EmailLayout, Headline, Label, PillButton, Row } from "./layout";
 
 /** To the studio (sales@): a new enquiry, always in English. Replying goes to the sender. */
 export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
@@ -20,22 +20,14 @@ export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
       locale="en"
       preview={`${enquiry.name}${enquiry.company ? ` (${enquiry.company})` : ""}: ${choices.services}`}
       footer={
-        <Text className="m-0 text-[12px] leading-[18px] text-ink-muted">
+        <Text className="m-0 text-[12px] leading-[18px] text-dim">
           Sent from the contact form on hej.studio on {received}. The sender got
           a confirmation in {language}.
         </Text>
       }
     >
       <Label>New enquiry</Label>
-      <Heading
-        as="h1"
-        className="m-0 mt-[12px] text-[34px] leading-[38px] font-medium tracking-[-0.03em] text-ink"
-      >
-        {enquiry.name}
-        {enquiry.company && (
-          <span className="text-ink-muted"> · {enquiry.company}</span>
-        )}
-      </Heading>
+      <Headline soft={enquiry.company || undefined}>{enquiry.name}</Headline>
       <Section className="mt-[24px] mb-[32px]">
         <PillButton href={`mailto:${enquiry.email}`}>
           Reply to {enquiry.name.split(" ")[0]}
@@ -43,7 +35,9 @@ export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
       </Section>
 
       <Card>
-        <Row label="Project details">{enquiry.details}</Row>
+        <Row label="Project details" first>
+          {enquiry.details}
+        </Row>
         <Row label="What they need">{choices.services}</Row>
         {choices.budget && <Row label="Budget">{choices.budget}</Row>}
         {choices.timeline && <Row label="Timeline">{choices.timeline}</Row>}

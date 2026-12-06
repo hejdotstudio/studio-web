@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-05T22:24:41.181Z",
+        "reason": "user confirmed: Instrument Serif is the site's chosen headline face across the redesign; the emails match it"
+      }
+    ]
+  }
+}

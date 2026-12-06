@@ -1,11 +1,11 @@
-import { Heading, Link, Section, Text } from "react-email";
+import { Link, Section, Text } from "react-email";
 import { site } from "@/content/site";
 import { fillLegal } from "@/content/legal";
 import { localizePath } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
 import { fill } from "@/i18n/format";
 import { choiceLabels, sampleEnquiry, type Enquiry } from "./enquiry";
-import { Card, CobaltCard, EmailLayout, Label, Row } from "./layout";
+import { Card, EmailLayout, Headline, Label, NightCard, Row } from "./layout";
 
 /** To the sender: "we've got your message", in the language they used the site in. */
 export default function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
@@ -21,16 +21,16 @@ export default function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
       preview={copy.preview}
       footer={
         <>
-          <Text className="m-0 text-[12px] leading-[18px] text-ink-muted">
+          <Text className="m-0 text-[12px] leading-[18px] text-dim">
             {copy.why}
           </Text>
-          <Text className="m-0 mt-[8px] text-[12px] leading-[18px] text-ink-muted">
+          <Text className="m-0 mt-[8px] text-[12px] leading-[18px] text-dim">
             {fillLegal(dict.footer.imprint)}
           </Text>
           <Text className="m-0 mt-[8px] text-[12px] leading-[18px]">
             <Link
               href={site.url + localizePath(locale, "/privacy")}
-              className="text-ink-muted underline"
+              className="text-dim underline"
             >
               {dict.ui.privacy}
             </Link>
@@ -38,13 +38,8 @@ export default function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
         </>
       }
     >
-      <Heading
-        as="h1"
-        className="m-0 text-[34px] leading-[38px] font-medium tracking-[-0.03em] text-ink"
-      >
-        {fill(copy.greeting, enquiry.name.split(" ")[0])}
-      </Heading>
-      <Text className="m-0 mt-[16px] text-[17px] leading-[26px] text-ink-muted">
+      <Headline>{fill(copy.greeting, enquiry.name.split(" ")[0])}</Headline>
+      <Text className="m-0 mt-[16px] text-[17px] leading-[26px] text-dim">
         {copy.intro}
       </Text>
 
@@ -52,7 +47,9 @@ export default function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
         <Label>{copy.summary}</Label>
       </Section>
       <Card>
-        <Row label={fields.services}>{choices.services}</Row>
+        <Row label={fields.services} first>
+          {choices.services}
+        </Row>
         {choices.budget && <Row label={fields.budget}>{choices.budget}</Row>}
         {choices.timeline && (
           <Row label={fields.timeline}>{choices.timeline}</Row>
@@ -62,16 +59,16 @@ export default function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
         <Row label={fields.details}>{enquiry.details}</Row>
       </Card>
 
-      <CobaltCard>
-        <Text className="m-0 text-[20px] leading-[28px] font-medium tracking-[-0.01em] text-paper">
+      <NightCard>
+        <Text className="m-0 font-display text-[28px] leading-[32px] font-normal text-on-night">
           {copy.replyHint}
         </Text>
-        <Text className="m-0 mt-[24px] text-[15px] leading-[22px] text-cobalt-muted">
+        <Text className="m-0 mt-[24px] text-[15px] leading-[22px] text-night-dim">
           {copy.signoff}
           <br />
-          {copy.team}
+          <span className="text-on-night">{copy.team}</span>
         </Text>
-      </CobaltCard>
+      </NightCard>
     </EmailLayout>
   );
 }

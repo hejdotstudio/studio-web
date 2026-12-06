@@ -1,6 +1,7 @@
-// The dot field shared by the journey and the closing block: a grid of dots that light from
-// the centre out as `level` (0–1) rises. Drawn only while on screen, in a few alpha buckets
-// with one Path2D each, the twinkle at ~30 fps, so a full screen of dots stays cheap.
+// The dot field shared by the journey, the closing block and the subpage headers: a grid of
+// dots that light from the centre out as `level` (0–1) rises, with a slow pulse of brightness
+// spreading from that centre. Drawn only while on screen, in a few alpha buckets with one
+// Path2D each, the twinkle and pulse at ~30 fps, so a full screen of dots stays cheap.
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
@@ -10,7 +11,18 @@ const hash = (v: number) => {
   return t - Math.floor(t);
 };
 
-type Dot = { x: number; y: number; th: number; lit: number; ph: number };
+/** `r`: distance from the lit centre, 0 there and about 1 at the farthest corner. */
+type Dot = {
+  x: number;
+  y: number;
+  th: number;
+  lit: number;
+  ph: number;
+  r: number;
+};
+
+/** How long one pulse takes to travel from the centre to the edges, in ms. */
+const PULSE_MS = 5200;
 
 /**
  * A grid of dots that light from the centre out as `level` (0–1) rises. Returns a cleanup.
@@ -24,6 +36,7 @@ export function dotField(
     tone = "dark",
     cx = 0.5,
     cy = 0.5,
+    pulse = true,
   }: {
     /** 0–1: how far from the centre the dots are lit. */
     level: () => number;
@@ -34,6 +47,8 @@ export function dotField(
     /** Where the lit centre sits, as fractions of the width and height. */
     cx?: number;
     cy?: number;
+    /** A slow wave of brightness that rises from the centre and spreads outward. */
+    pulse?: boolean;
   },
 ) {
   const g = canvas.getContext("2d");
@@ -42,7 +57,11 @@ export function dotField(
   const BUCKETS = 8;
   const light = tone === "light";
   // Unlit dots, and the lit colour with its strongest alpha.
-  const base = light ? "rgba(18,19,26,0.07)" : "rgba(255,255,255,0.09)";
+  const base = light ? "18,19,26" : "255,255,255";
+  const baseAlpha = light ? 0.07 : 0.09;
+  // How much the pulse lifts an unlit dot's alpha at its crest.
+  const baseLift = light ? 0.1 : 0.22;
+  const waves = pulse && !reduce;
   const lit = light ? "39,71,232" : "142,160,255";
   const maxAlpha = light ? 0.32 : 1;
   let W = 0;
@@ -77,6 +96,8 @@ export function dotField(
     canvas.height = H * dpr;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     const gap = W < 600 ? 18 : 24;
+    // The farthest corner from the centre, so `r` reaches about 1 at the edges.
+    const far = Math.hypot(Math.max(cx, 1 - cx) * W, Math.max(cy, 1 - cy) * H);
     dots = [];
     for (let y = gap / 2; y < H; y += gap)
       for (let x = gap / 2; x < W; x += gap) {
@@ -89,6 +110,7 @@ export function dotField(
           th: clamp(d * 1.1 + (n1 - 0.5) * 0.35),
           lit: 0,
           ph: n2 * 6.28,
+          r: Math.hypot(x - W * cx, y - H * cy) / far,
         });
       }
   };
@@ -115,17 +137,39 @@ export function dotField(
     if (moving || (!reduce && now - last > 33)) {
       last = now;
       g.clearRect(0, 0, W, H);
-      g.fillStyle = base;
-      g.beginPath();
-      for (const d of dots)
-        if (d.lit < 0.02) g.rect(d.x - 0.75, d.y - 0.75, 1.5, 1.5);
-      g.fill();
+      // The pulse: a soft ring that leaves the centre, widens and fades by the edges.
+      const phase = (now % PULSE_MS) / PULSE_MS;
+      const front = phase * 1.25 - 0.1;
+      const strength = 1 - phase;
+      const wave = (r: number) => {
+        if (!waves) return 0;
+        const k = (r - front) / 0.16;
+        return Math.exp(-k * k) * strength;
+      };
+
+      // Unlit dots in a few alpha steps, so the wave shows on them too.
+      const UNLIT = 4;
+      const faint = Array.from({ length: UNLIT }, () => new Path2D());
+      for (const d of dots) {
+        if (d.lit >= 0.02) continue;
+        const b = Math.min(UNLIT - 1, Math.floor(wave(d.r) * UNLIT));
+        faint[b].rect(d.x - 0.75, d.y - 0.75, 1.5, 1.5);
+      }
+      for (let b = 0; b < UNLIT; b++) {
+        const a = baseAlpha + (b / (UNLIT - 1)) * baseLift;
+        g.fillStyle = `rgba(${base},${a.toFixed(3)})`;
+        g.fill(faint[b]);
+      }
+
       const paths = Array.from({ length: BUCKETS }, () => new Path2D());
       const t = now / 700;
       for (const d of dots) {
         if (d.lit < 0.02) continue;
         const twinkle = reduce ? 1 : 0.75 + 0.25 * Math.sin(t + d.ph);
-        const a = (0.25 + 0.75 * d.lit) * twinkle;
+        const a = Math.min(
+          1,
+          (0.25 + 0.75 * d.lit) * twinkle * (0.78 + 0.6 * wave(d.r)),
+        );
         const b = Math.min(BUCKETS - 1, Math.floor(a * BUCKETS));
         const r = 1 + d.lit * 1.4;
         paths[b].moveTo(d.x + r, d.y);

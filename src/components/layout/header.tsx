@@ -4,6 +4,7 @@ import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Glide } from "@/components/ui/glide";
 import { Go } from "@/components/ui/go";
 import { site } from "@/content/site";
 import { useI18n } from "@/i18n/client";
@@ -87,18 +88,13 @@ export function Header({ links, mobileLinks }: HeaderProps) {
         >
           hej.studio
         </Link>
-        <nav className="navl" aria-label={ui.mainNav}>
+        <Glide as="nav" className="navl" aria-label={ui.mainNav} watch={path}>
           {links.map((item) => (
-            <Link
-              key={item.href}
-              className="tl"
-              href={item.href}
-              aria-current={current(item)}
-            >
+            <Link key={item.href} href={item.href} aria-current={current(item)}>
               {item.label}
             </Link>
           ))}
-        </nav>
+        </Glide>
         <div className="bar-r">
           <LanguageMenu />
           <button

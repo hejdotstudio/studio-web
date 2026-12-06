@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Glide } from "@/components/ui/glide";
 import { CaretDown, Globe } from "@/components/ui/icons";
 import { useI18n } from "@/i18n/client";
 import {
@@ -72,7 +73,7 @@ export function LanguageMenu() {
         <span>{locale.toUpperCase()}</span>
         <CaretDown className="chev" />
       </button>
-      <ul>
+      <Glide as="ul" watch={open}>
         {alternates.map((item) => (
           <li key={item.locale}>
             <a
@@ -88,7 +89,7 @@ export function LanguageMenu() {
             </a>
           </li>
         ))}
-      </ul>
+      </Glide>
     </div>
   );
 }

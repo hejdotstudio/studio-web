@@ -54,29 +54,21 @@ export async function Footer() {
               <h2>{dict.footer.studio}</h2>
               <ul>
                 <li>
-                  <Link className="tl" href={href("/work")}>
-                    {dict.nav.work}
-                  </Link>
+                  <Link href={href("/work")}>{dict.nav.work}</Link>
                 </li>
                 <li>
-                  <Link className="tl" href={href("/#services")}>
-                    {dict.nav.services}
-                  </Link>
+                  <Link href={href("/#services")}>{dict.nav.services}</Link>
                 </li>
                 <li>
-                  <Link className="tl" href={href("/about")}>
-                    {dict.nav.about}
-                  </Link>
+                  <Link href={href("/about")}>{dict.nav.about}</Link>
                 </li>
                 <li>
-                  <Link className="tl" href={href("/contact?service=audit")}>
+                  <Link href={href("/contact?service=audit")}>
                     {dict.footer.audit}
                   </Link>
                 </li>
                 <li>
-                  <Link className="tl" href={href("/contact")}>
-                    {dict.nav.contact}
-                  </Link>
+                  <Link href={href("/contact")}>{dict.nav.contact}</Link>
                 </li>
               </ul>
             </div>
@@ -84,18 +76,11 @@ export async function Footer() {
               <h2>{dict.footer.contact}</h2>
               <ul>
                 <li>
-                  <a className="tl" href={`mailto:${site.email.sales}`}>
-                    {site.email.sales}
-                  </a>
+                  <a href={`mailto:${site.email.sales}`}>{site.email.sales}</a>
                 </li>
                 {socials.map((social) => (
                   <li key={social.label}>
-                    <a
-                      className="tl"
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
+                    <a href={social.href} target="_blank" rel="noreferrer">
                       {social.label}
                     </a>
                   </li>
@@ -108,13 +93,9 @@ export async function Footer() {
               © <CopyrightYear /> {site.name}
             </span>
             <span>
-              <Link className="tl" href={href("/privacy")}>
-                {dict.ui.privacyShort}
-              </Link>
+              <Link href={href("/privacy")}>{dict.ui.privacyShort}</Link>
               {" · "}
-              <Link className="tl" href={href("/terms")}>
-                {dict.ui.termsShort}
-              </Link>
+              <Link href={href("/terms")}>{dict.ui.termsShort}</Link>
             </span>
             {/* Business details required on a Czech trader's website (§ 435 Civil Code). */}
             <p className="imprint">{fillLegal(dict.footer.imprint)}</p>

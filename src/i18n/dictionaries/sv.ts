@@ -59,7 +59,6 @@ export const sv: Dictionary = {
       title: "Vi gör ditt varumärke",
       words: ["känt.", "hittat.", "valt.", "älskat."],
       lede: "Vi designar **webbplatser**, bygger **webbutiker** och sköter **marknadsföringen** som ger kunder. Ett erfaret team vid din sida i sex månader och längre.",
-      orAudit: "eller få en gratis tillväxtgenomgång",
       tools: "Verktyg vi bygger med",
     },
     journey: {

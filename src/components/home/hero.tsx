@@ -67,8 +67,8 @@ export function Hero({
         </p>
         <div className="acts intro" style={delay(400)}>
           <Go href={href("/contact")}>{ui.startProject}</Go>
-          <Link className="tl" href={href("/contact?service=audit")}>
-            {copy.hero.orAudit}
+          <Link className="ghost" href={href("/contact?service=audit")}>
+            {ui.getAudit}
           </Link>
         </div>
       </div>

@@ -34,7 +34,7 @@ export async function Footer() {
             <Go href={href("/contact")} light>
               {dict.ui.startProject}
             </Go>
-            <Link className="ghost" href={href("/contact?service=audit")}>
+            <Link className="ghost light" href={href("/contact?service=audit")}>
               {dict.ui.getAudit}
             </Link>
           </div>

@@ -70,7 +70,6 @@ export const en = {
       title: "Let’s get your brand",
       words: ["known.", "found.", "chosen.", "loved."],
       lede: "We design **websites**, build **online shops** and run the **marketing** that brings customers in. One senior team, by your side for six months and beyond.",
-      orAudit: "or get a free growth audit",
       tools: "Tools we build with",
     },
     journey: {

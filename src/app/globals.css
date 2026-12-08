@@ -273,11 +273,11 @@ html[data-transitioning] .intro {
 }
 
 /* ---------- Buttons ----------
-   .go: an ink pill with a cobalt circle; on hover the circle grows, as a true circle, from
-   the icon's centre until it fills the pill, and the arrow turns. The arrow is always white. */
+   .go, the main action: an ink pill with a cobalt circle. On hover the pill lifts a shade,
+   the circle brightens and the arrow slides out and back in. The text never changes colour.
+   .ghost, the secondary action: an outline pill of the same height.
+   Both have a `.light` version for dark surfaces. */
 .go {
-  --r: 18px;
-  --cx: 24px;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -290,47 +290,59 @@ html[data-transitioning] .intro {
   font-size: 15px;
   line-height: 1;
   white-space: nowrap;
-  isolation: isolate;
-  overflow: hidden;
   border: 0;
   cursor: pointer;
   transition:
-    scale 200ms var(--ease),
-    color 300ms 100ms;
+    background 350ms var(--ease),
+    scale 200ms var(--ease);
   -webkit-tap-highlight-color: transparent;
-}
-.go::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--cobalt);
-  clip-path: circle(var(--r) at calc(100% - var(--cx)) 50%);
-  transition: clip-path 700ms cubic-bezier(0.65, 0, 0.25, 1);
 }
 .go > i {
   display: grid;
   place-items: center;
-  width: calc(var(--r) * 2);
-  height: calc(var(--r) * 2);
+  width: 36px;
+  height: 36px;
   flex: none;
-  font-style: normal;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--cobalt);
   color: #fff;
+  font-style: normal;
+  transition: background 350ms var(--ease);
 }
 .go > i svg {
   width: 16px;
   height: 16px;
-  transition: rotate 600ms cubic-bezier(0.65, 0, 0.25, 1);
 }
-.go:hover::before,
-.go:focus-visible::before,
-.hover-go:hover .go::before {
-  clip-path: circle(150% at calc(100% - var(--cx)) 50%);
+.go:hover,
+.go:focus-visible,
+.hover-go:hover .go {
+  background: #262838;
+}
+.go:hover > i,
+.go:focus-visible > i,
+.hover-go:hover .go > i {
+  background: #3d5bff;
 }
 .go:hover > i svg,
 .go:focus-visible > i svg,
 .hover-go:hover .go > i svg {
-  rotate: -45deg;
+  animation: go-arrow 560ms var(--ease);
+}
+/* The arrow leaves to the right and comes back in from the left. */
+@keyframes go-arrow {
+  0% {
+    translate: 0 0;
+  }
+  45% {
+    translate: 150% 0;
+  }
+  46% {
+    translate: -150% 0;
+  }
+  100% {
+    translate: 0 0;
+  }
 }
 .go:active {
   scale: 0.97;
@@ -339,7 +351,7 @@ html[data-transitioning] .intro {
   cursor: progress;
   opacity: 0.7;
 }
-/* On dark: white, with the same cobalt fill. */
+/* On dark: a white pill. */
 .go.light {
   background: #fff;
   color: var(--ink);
@@ -347,28 +359,44 @@ html[data-transitioning] .intro {
 .go.light:hover,
 .go.light:focus-visible,
 .hover-go:hover .go.light {
-  color: #fff;
+  background: #e6e8f2;
 }
-/* The quiet outline partner of .go on dark surfaces. */
-/* Same height and type as .go (6px + the 36px circle + 6px). */
+
+/* The secondary action: same height and type as .go (6px + the 36px circle + 6px). */
 .ghost {
   display: inline-flex;
   align-items: center;
   height: 48px;
-  padding: 0 20px;
+  padding: 0 22px;
   font-size: 15px;
-  line-height: 1;
-  border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / 0.2);
-  color: #fff;
   font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1px solid rgb(18 19 26 / 0.16);
+  color: var(--ink);
   transition:
-    border-color 300ms,
-    background 300ms;
+    border-color 350ms var(--ease),
+    background 350ms var(--ease),
+    scale 200ms var(--ease);
+  -webkit-tap-highlight-color: transparent;
 }
-.ghost:hover {
+.ghost:hover,
+.ghost:focus-visible {
+  border-color: rgb(18 19 26 / 0.32);
+  background: rgb(18 19 26 / 0.04);
+}
+.ghost:active {
+  scale: 0.97;
+}
+.ghost.light {
+  border-color: rgb(255 255 255 / 0.22);
+  color: #fff;
+}
+.ghost.light:hover,
+.ghost.light:focus-visible {
   border-color: rgb(255 255 255 / 0.45);
-  background: rgb(255 255 255 / 0.05);
+  background: rgb(255 255 255 / 0.06);
 }
 /* A link inside text: a quiet underline that darkens on hover. */
 .tl {
@@ -614,7 +642,7 @@ html[data-transitioning] .intro {
 }
 .bar.dark .go:hover,
 .bar.dark .go:focus-visible {
-  color: #fff;
+  background: #e6e8f2;
 }
 
 /* Language menu */
@@ -1118,6 +1146,19 @@ html[data-transitioning] .intro {
   justify-content: center;
   align-items: center;
   gap: 22px;
+}
+/* Phones: the two buttons stack at the same width. */
+@media (max-width: 480px) {
+  .acts {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .acts > .go,
+  .acts > .ghost {
+    width: min(100%, 280px);
+    justify-content: center;
+  }
 }
 .hb-tools {
   position: absolute;
@@ -3168,9 +3209,6 @@ a.s-kick:hover {
   .logo {
     padding-block: 12px;
     margin-block: -12px;
-  }
-  .acts > .tl {
-    padding-block: 10px;
   }
   .m-langs a {
     padding: 12px 14px;

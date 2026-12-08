@@ -60,7 +60,6 @@ export const nl: Dictionary = {
       title: "Wij maken je merk",
       words: ["bekend.", "vindbaar.", "gekozen.", "geliefd."],
       lede: "We ontwerpen **websites**, bouwen **webshops** en doen de **marketing** die klanten oplevert. Eén ervaren team aan je zijde, zes maanden en langer.",
-      orAudit: "of vraag een gratis groeiscan aan",
       tools: "Tools waarmee we bouwen",
     },
     journey: {

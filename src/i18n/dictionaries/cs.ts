@@ -61,7 +61,6 @@ export const cs: Dictionary = {
       title: "Ať vaši značku",
       words: ["znají.", "najdou.", "vyberou.", "milují."],
       lede: "Navrhujeme **weby**, stavíme **e-shopy** a děláme **marketing**, který přivádí zákazníky. Jeden zkušený tým po vašem boku půl roku i déle.",
-      orAudit: "nebo si řekněte o růstový audit zdarma",
       tools: "Nástroje, se kterými pracujeme",
     },
     journey: {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { CSSProperties } from "react";
-import { Go } from "@/components/ui/go";
+import { GoArrow } from "@/components/ui/go";
 import { Rich } from "@/components/ui/rich";
 import { SubHero } from "@/components/ui/sub-hero";
 import { ProjectCard } from "@/components/work/project-card";
@@ -50,18 +51,20 @@ export default async function WorkPage() {
             />
           ))}
 
-          <div
-            className="w-next rv"
+          <Link
+            className="w-next hover-go rv"
+            href={href("/contact")}
             style={{ "--dl": "80ms" } as CSSProperties}
           >
             <h2 className="disp">
               <Rich text={copy.next.title} />
             </h2>
             <p>{copy.next.body}</p>
-            <Go href={href("/contact")} light>
+            <span className="go light" aria-hidden>
               {dict.ui.startProject}
-            </Go>
-          </div>
+              <GoArrow />
+            </span>
+          </Link>
         </div>
       </section>
 

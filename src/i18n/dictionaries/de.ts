@@ -60,7 +60,6 @@ export const de: Dictionary = {
       title: "Wir machen deine Marke",
       words: ["bekannt.", "sichtbar.", "gefragt.", "beliebt."],
       lede: "Wir gestalten **Websites**, bauen **Onlineshops** und machen das **Marketing**, das Kundschaft bringt. Ein erfahrenes Team an deiner Seite, sechs Monate und länger.",
-      orAudit: "oder hol dir einen kostenlosen Wachstums-Check",
       tools: "Tools, mit denen wir bauen",
     },
     journey: {

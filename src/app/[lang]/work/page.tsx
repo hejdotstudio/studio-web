@@ -60,7 +60,11 @@ export default async function WorkPage() {
               <Rich text={copy.next.title} />
             </h2>
             <p>{copy.next.body}</p>
-            <span className="go light" aria-hidden>
+            <span
+              className="go light"
+              aria-hidden
+              data-label={dict.ui.startProject}
+            >
               {dict.ui.startProject}
               <GoArrow />
             </span>

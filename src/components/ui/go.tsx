@@ -17,8 +17,10 @@ type GoProps = {
  */
 export function Go({ href, children, light, className }: GoProps) {
   const cls = ["go", light && "light", className].filter(Boolean).join(" ");
+  // The label again as data-label, for the white copy the fill reveals (see .go::after).
+  const label = typeof children === "string" ? children : undefined;
   return (
-    <Link href={href} className={cls}>
+    <Link href={href} className={cls} data-label={label}>
       {children}
       <GoArrow />
     </Link>

@@ -3242,19 +3242,14 @@ html[data-intro] .hello {
   transform-origin: 0 50%;
   will-change: transform;
 }
-/* Each letter rises out of a mask that hides it only from below: room above and below for
-   accents and the j's tail, and open at the sides, so the j's hook under the e stays whole. */
-.hello-mark .ch {
-  display: inline-block;
-  padding-block: 0.15em 0.25em;
-  margin-block: -0.15em -0.25em;
-  clip-path: inset(0 -0.6em);
-}
+/* Each letter rises a little while fading in and coming into focus (no mask, so nothing is
+   ever cut off: the j's tail stays whole). They start hidden here, before the script runs. */
 .hello-mark .ch > span {
   display: inline-block;
-  transform: translateY(140%);
+  opacity: 0;
 }
 .hello-mark .dot > span {
+  opacity: 1;
   color: var(--cobalt);
   transform: scale(0);
   transform-origin: 50% 82%;

@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { INTRO_KEY } from "./intro-key";
 
 /**
- * The first-visit intro: on clean paper the wordmark rises letter by letter and its dot pops
+ * The first-visit intro: on clean paper the wordmark rises letter by letter, fading in and
+ * coming into focus, and its dot pops
  * in, in cobalt. Then the paper fades away while the wordmark glides into the header and
  * lands on the logo, and the page makes its entrance underneath. About 2.7 seconds, once
  * per visitor.
@@ -87,13 +88,16 @@ export function Intro() {
       });
     };
 
-    // 1. The letters rise out of their masks, one after another.
+    // 1. The letters rise a little, fading in and coming into focus, one after another.
     glyphs.forEach((el, i) => {
       if (i === DOT) return;
       const order = i < DOT ? i : i - 1;
       play(
         el,
-        [{ transform: "translateY(140%)" }, { transform: "translateY(0)" }],
+        [
+          { opacity: 0, transform: "translateY(0.38em)", filter: "blur(10px)" },
+          { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+        ],
         {
           duration: T.riseMs,
           delay: T.rise + order * T.riseGap,

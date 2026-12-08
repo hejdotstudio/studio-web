@@ -36,7 +36,7 @@ export const cs: LegalDocs = {
         heading: "Cookies a místní úložiště",
         blocks: [
           "Tento web nepoužívá cookies.",
-          "Pokud si vyberete jazyk, zavřete nabídku k přepnutí jazyka nebo upozornění o cookies, váš prohlížeč si tuto volbu zapamatuje v místním úložišti. Zůstává ve vašem zařízení, nikdy se nám neodesílá a v nastavení prohlížeče ji můžete kdykoli smazat.",
+          "Pokud si vyberete jazyk, zavřete nabídku k přepnutí jazyka nebo upozornění o cookies, váš prohlížeč si tuto volbu zapamatuje v místním úložišti. Stejně si zapamatuje, že jste už viděli naši úvodní animaci, aby se přehrála jen při první návštěvě. Obojí zůstává ve vašem zařízení, nikdy se nám neodesílá a v nastavení prohlížeče ji můžete kdykoli smazat.",
           "Písma načítáme z naší vlastní domény, takže načtení stránky nekontaktuje Google ani žádnou jinou třetí stranu.",
         ],
       },

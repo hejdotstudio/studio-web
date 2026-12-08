@@ -3,6 +3,8 @@ import { Archivo, Instrument_Serif, Inter } from "next/font/google";
 import { CookieNotice } from "@/components/layout/cookie-notice";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { Intro } from "@/components/layout/intro";
+import { INTRO_KEY } from "@/components/layout/intro-key";
 import { LanguageSuggestion } from "@/components/layout/language-suggestion";
 import { PageTransition } from "@/components/layout/page-transition";
 import { Reveal } from "@/components/layout/reveal";
@@ -33,6 +35,8 @@ const archivo = Archivo({
   axes: ["wdth"],
   subsets: ["latin", "latin-ext"],
 });
+
+const HEAD_SCRIPT = `(function(){var d=document.documentElement;d.classList.add("js");try{var force=/[?&]intro\\b/.test(location.search),seen=localStorage.getItem("${INTRO_KEY}"),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;if(force||(!seen&&!calm&&!navigator.webdriver))d.setAttribute("data-intro","play")}catch(e){}})()`;
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -95,13 +99,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       suppressHydrationWarning
     >
       <head>
-        {/* Marks that scripts run, before first paint, so scroll reveals start hidden
-            (without JS everything simply shows). A static string, no user input. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: 'document.documentElement.classList.add("js")',
-          }}
-        />
+        {/* Before first paint: marks that scripts run, so scroll reveals start hidden
+            (without JS everything simply shows), and decides whether the first-visit intro
+            plays (see components/layout/intro.tsx). A static string, no user input. */}
+        <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
       </head>
       <body>
         <a href="#main" className="skip">
@@ -110,6 +111,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <I18nProvider locale={locale} ui={dict.ui}>
           <SmoothScroll>
             <Header links={links} mobileLinks={mobileLinks} />
+            <Intro />
             <main id="main">{children}</main>
             <Footer />
             <LanguageSuggestion suggestions={suggestions} />

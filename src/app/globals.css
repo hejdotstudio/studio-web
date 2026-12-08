@@ -3214,6 +3214,90 @@ a.s-kick:hover {
   }
 }
 
+/* ---------- First-visit intro (components/layout/intro.tsx) ----------
+   Shown only while <html data-intro> is set by the head script. Everything that moves is a
+   transform or opacity on its own layer. */
+.hello {
+  display: none;
+}
+html[data-intro] .hello {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--paper);
+}
+.hello-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(88vw, 84vh, 760px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.hello-paint {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  overflow: visible;
+  transform: translate(-50%, -50%) scale(0);
+  will-change: transform;
+}
+svg.hello-paint path {
+  fill: currentColor;
+}
+span.hello-paint {
+  border-radius: 50%;
+  background: currentColor;
+}
+.hello-paint.cobalt {
+  color: var(--cobalt);
+}
+.hello-paint.soft {
+  color: var(--cobalt-soft);
+}
+.hello-paint.ink {
+  color: var(--ink);
+}
+/* The wordmark, set exactly like the header logo, only larger. */
+.hello-mark {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  font-family: var(--font-logo);
+  font-variation-settings: "wdth" 125;
+  font-weight: 900;
+  font-size: clamp(34px, 6vw, 84px);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff;
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+.hello-mark > span {
+  display: inline-block;
+  opacity: 0;
+}
+/* The dot scales around itself, low in the line, not around the letter box's middle. */
+.hello-mark > span:nth-child(4) {
+  transform-origin: 50% 82%;
+}
+/* While it plays: the header waits (the wordmark lands on its logo), and the page's own
+   entrances and the notes hold until the wordmark takes off. */
+html[data-intro] .bar {
+  opacity: 0;
+}
+html[data-intro] .bar .logo {
+  visibility: hidden;
+}
+html[data-intro="play"] .intro,
+html[data-intro="play"] .note {
+  animation-play-state: paused;
+}
+
 /* ---------- Reduce transparency: solid surfaces instead of glass ---------- */
 @media (prefers-reduced-transparency: reduce) {
   .bar::before,
@@ -3250,6 +3334,7 @@ a.s-kick:hover {
   }
 }
 @media print {
+  .hello,
   .bar,
   .mmenu,
   .note,

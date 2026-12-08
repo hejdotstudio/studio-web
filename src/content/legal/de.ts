@@ -38,7 +38,7 @@ export const de: LegalDocs = {
         heading: "Cookies und lokaler Speicher",
         blocks: [
           "Diese Website verwendet keine Cookies.",
-          "Wenn Sie eine Sprache wählen den Hinweis zum Sprachwechsel oder den Hinweis zu Cookies schließen, merkt sich Ihr Browser diese Wahl im lokalen Speicher. Sie bleibt auf Ihrem Gerät, wird nie an uns übertragen und kann jederzeit in den Browsereinstellungen gelöscht werden.",
+          "Wenn Sie eine Sprache wählen, den Hinweis zum Sprachwechsel oder den Hinweis zu Cookies schließen, merkt sich Ihr Browser diese Wahl im lokalen Speicher. Ebenso merkt er sich, dass Sie unsere Eröffnungsanimation schon gesehen haben, damit sie nur beim ersten Besuch läuft. Das bleibt auf Ihrem Gerät, wird nie an uns übertragen und kann jederzeit in den Browsereinstellungen gelöscht werden.",
           "Unsere Schriften werden von unserer eigenen Domain geladen, sodass beim Aufruf einer Seite keine Verbindung zu Google oder anderen Dritten entsteht.",
         ],
       },

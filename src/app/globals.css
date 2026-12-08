@@ -3215,8 +3215,8 @@ a.s-kick:hover {
 }
 
 /* ---------- First-visit intro (components/layout/intro.tsx) ----------
-   Shown only while <html data-intro> is set by the head script. Everything that moves is a
-   transform or opacity on its own layer. */
+   Shown only while <html data-intro> is set by the head script. Letters start hidden here,
+   so nothing flashes before the script takes over. */
 .hello {
   display: none;
 }
@@ -3226,63 +3226,37 @@ html[data-intro] .hello {
   z-index: 100;
   display: grid;
   place-items: center;
-  overflow: hidden;
   background: var(--paper);
-}
-.hello-stage {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(88vw, 84vh, 760px);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-}
-.hello-paint {
-  position: absolute;
-  display: block;
-  aspect-ratio: 1;
-  overflow: visible;
-  transform: translate(-50%, -50%) scale(0);
-  will-change: transform;
-}
-svg.hello-paint path {
-  fill: currentColor;
-}
-span.hello-paint {
-  border-radius: 50%;
-  background: currentColor;
-}
-.hello-paint.cobalt {
-  color: var(--cobalt);
-}
-.hello-paint.soft {
-  color: var(--cobalt-soft);
-}
-.hello-paint.ink {
-  color: var(--ink);
 }
 /* The wordmark, set exactly like the header logo, only larger. */
 .hello-mark {
-  position: relative;
-  z-index: 1;
   display: flex;
   font-family: var(--font-logo);
   font-variation-settings: "wdth" 125;
   font-weight: 900;
-  font-size: clamp(34px, 6vw, 84px);
+  font-size: clamp(40px, 7.4vw, 104px);
   letter-spacing: -0.03em;
   line-height: 1;
   white-space: nowrap;
-  color: #fff;
+  color: var(--ink);
   transform-origin: 0 50%;
   will-change: transform;
 }
-.hello-mark > span {
+/* Each letter rises out of a mask that hides it only from below: room above and below for
+   accents and the j's tail, and open at the sides, so the j's hook under the e stays whole. */
+.hello-mark .ch {
   display: inline-block;
-  opacity: 0;
+  padding-block: 0.15em 0.25em;
+  margin-block: -0.15em -0.25em;
+  clip-path: inset(0 -0.6em);
 }
-/* The dot scales around itself, low in the line, not around the letter box's middle. */
-.hello-mark > span:nth-child(4) {
+.hello-mark .ch > span {
+  display: inline-block;
+  transform: translateY(140%);
+}
+.hello-mark .dot > span {
+  color: var(--cobalt);
+  transform: scale(0);
   transform-origin: 50% 82%;
 }
 /* While it plays: the header waits (the wordmark lands on its logo), and the page's own

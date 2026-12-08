@@ -5,11 +5,12 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 const OUT_MS = 180;
-const IN_MS = 520;
+const IN_MS = 650;
 // If the next page takes longer than this, show whatever is there.
 const MAX_WAIT_MS = 4000;
 const EASE_OUT = "cubic-bezier(0.4, 0, 1, 1)";
-const EASE_IN = "cubic-bezier(0.2, 0.7, 0.2, 1)";
+// The same soft landing as the scroll reveals.
+const EASE_IN = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 /**
  * Soft page changes: internal link clicks are caught first (capture phase, before Next's

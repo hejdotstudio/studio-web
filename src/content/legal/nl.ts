@@ -36,7 +36,7 @@ export const nl: LegalDocs = {
         heading: "Cookies en lokale opslag",
         blocks: [
           "Deze site gebruikt geen cookies.",
-          "Als je een taal kiest, de suggestie om van taal te wisselen wegklikt of de melding over cookies sluit, onthoudt je browser die keuze in zijn lokale opslag. Ook onthoudt hij dat je onze openingsanimatie al hebt gezien, zodat die alleen bij je eerste bezoek speelt. Dit blijft op je apparaat, wordt nooit naar ons verstuurd en je kunt hem op elk moment wissen in de instellingen van je browser.",
+          "Als je een taal kiest, de suggestie om van taal te wisselen wegklikt of de melding over cookies sluit, onthoudt je browser die keuze in zijn lokale opslag. Die blijft op je apparaat, wordt nooit naar ons verstuurd en je kunt hem op elk moment wissen in de instellingen van je browser.",
           "Onze lettertypen worden vanaf ons eigen domein geladen, dus bij het laden van een pagina wordt geen contact gemaakt met Google of een andere derde partij.",
         ],
       },

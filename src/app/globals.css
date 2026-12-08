@@ -45,6 +45,8 @@
   --display: var(--font-display);
   --mono: var(--font-mono);
   --ease: var(--ease-out-soft);
+  /* Reveals: a long, very soft landing (ease-out quint), so things settle rather than stop. */
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
   /* Glass, for the functional layer only: the header, its language menu and the floating
      notes. Never on content (cards, chips, headings), and never glass on glass.
      A strong blur with boosted colour, a bright top edge (the specular highlight), a
@@ -211,12 +213,14 @@ dd {
 }
 
 /* Reveal on scroll (Reveal in reveal.tsx adds .in). Without JS everything simply shows. */
+/* Scroll reveals: the fade finishes early, the rise glides on and settles, so nothing looks
+   half-transparent while it moves. */
 .js .rv {
   opacity: 0;
-  translate: 0 24px;
+  translate: 0 28px;
   transition:
-    opacity 900ms var(--ease),
-    translate 900ms var(--ease);
+    opacity 700ms cubic-bezier(0.4, 0, 0.2, 1),
+    translate 1300ms var(--ease-reveal);
   transition-delay: var(--dl, 0ms);
 }
 .js .rv.in {
@@ -225,9 +229,12 @@ dd {
 }
 .js .intro {
   opacity: 0;
-  translate: 0 18px;
-  filter: blur(8px);
-  animation: intro 1300ms var(--ease) forwards;
+  translate: 0 20px;
+  filter: blur(4px);
+  /* As above: a quick fade and focus, and a longer, softer rise. */
+  animation:
+    intro-rise 1500ms var(--ease-reveal) forwards,
+    intro-fade 900ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
   animation-delay: var(--dl, 0ms);
 }
 /* A blur is clipped to the element's box, and serif headlines' tight line height leaves
@@ -243,10 +250,14 @@ dd {
   padding-block: 2px;
   margin-block: -2px;
 }
-@keyframes intro {
+@keyframes intro-rise {
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes intro-fade {
   to {
     opacity: 1;
-    translate: 0 0;
     filter: none;
   }
 }
@@ -3214,59 +3225,6 @@ a.s-kick:hover {
   }
 }
 
-/* ---------- First-visit intro (components/layout/intro.tsx) ----------
-   Shown only while <html data-intro> is set by the head script. Letters start hidden here,
-   so nothing flashes before the script takes over. */
-.hello {
-  display: none;
-}
-html[data-intro] .hello {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  background: var(--paper);
-}
-/* The wordmark, set exactly like the header logo, only larger. */
-.hello-mark {
-  display: flex;
-  font-family: var(--font-logo);
-  font-variation-settings: "wdth" 125;
-  font-weight: 900;
-  font-size: clamp(40px, 7.4vw, 104px);
-  letter-spacing: -0.03em;
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--ink);
-  transform-origin: 0 50%;
-  will-change: transform;
-}
-/* Each letter rises a little while fading in and coming into focus (no mask, so nothing is
-   ever cut off: the j's tail stays whole). They start hidden here, before the script runs. */
-.hello-mark .ch > span {
-  display: inline-block;
-  opacity: 0;
-}
-.hello-mark .dot > span {
-  opacity: 1;
-  color: var(--cobalt);
-  transform: scale(0);
-  transform-origin: 50% 82%;
-}
-/* While it plays: the header waits (the wordmark lands on its logo), and the page's own
-   entrances and the notes hold until the wordmark takes off. */
-html[data-intro] .bar {
-  opacity: 0;
-}
-html[data-intro] .bar .logo {
-  visibility: hidden;
-}
-html[data-intro="play"] .intro,
-html[data-intro="play"] .note {
-  animation-play-state: paused;
-}
-
 /* ---------- Reduce transparency: solid surfaces instead of glass ---------- */
 @media (prefers-reduced-transparency: reduce) {
   .bar::before,
@@ -3303,7 +3261,6 @@ html[data-intro="play"] .note {
   }
 }
 @media print {
-  .hello,
   .bar,
   .mmenu,
   .note,

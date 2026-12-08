@@ -37,7 +37,7 @@ export const en: LegalDocs = {
         heading: "Cookies and local storage",
         blocks: [
           "This site doesn’t use cookies.",
-          "If you choose a language, dismiss the suggestion to switch language, or close the note about cookies, your browser remembers that choice in its local storage. It also remembers that you’ve seen our opening animation, so it only plays on your first visit. This stays on your device, is never sent to us, and you can clear it at any time in your browser settings.",
+          "If you choose a language, dismiss the suggestion to switch language, or close the note about cookies, your browser remembers that choice in its local storage. It stays on your device, is never sent to us, and you can clear it at any time in your browser settings.",
           "Our fonts are served from our own domain, so loading a page doesn’t contact Google or any other third party.",
         ],
       },

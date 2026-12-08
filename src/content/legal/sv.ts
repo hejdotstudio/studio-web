@@ -37,7 +37,7 @@ export const sv: LegalDocs = {
         heading: "Cookies och lokal lagring",
         blocks: [
           "Den här webbplatsen använder inga cookies.",
-          "Om du väljer ett språk, avvisar förslaget att byta språk eller stänger meddelandet om cookies, kommer din webbläsare ihåg valet i sin lokala lagring. Den kommer också ihåg att du redan har sett vår inledande animation, så att den bara spelas vid ditt första besök. Det stannar på din enhet, skickas aldrig till oss och du kan rensa det när som helst i webbläsarens inställningar.",
+          "Om du väljer ett språk, avvisar förslaget att byta språk eller stänger meddelandet om cookies, kommer din webbläsare ihåg valet i sin lokala lagring. Det stannar på din enhet, skickas aldrig till oss och du kan rensa det när som helst i webbläsarens inställningar.",
           "Våra typsnitt levereras från vår egen domän, så när en sida laddas kontaktas varken Google eller någon annan tredje part.",
         ],
       },

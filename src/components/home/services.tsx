@@ -24,7 +24,6 @@ export function Services({ copy }: { copy: Copy }) {
     <section id="services" className="n-sec wrap">
       <div className="inner-w">
         <header className="n-head">
-          <span className="eyebrow">{copy.eyebrow}</span>
           <h2 className="n-h2 disp rv">
             <Rich text={copy.title} />
           </h2>

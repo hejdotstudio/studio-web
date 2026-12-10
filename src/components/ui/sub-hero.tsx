@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { Dots } from "./dots";
 import { ArrowLeft } from "./icons";
 import { Rich } from "./rich";
 
@@ -8,7 +7,7 @@ const delay = (ms: number) => ({ "--dl": `${ms}ms` }) as CSSProperties;
 
 /**
  * The light opening of every subpage: a small chip (or a back link), a serif headline and a
- * short lede, over a faint grid and a soft cobalt glow.
+ * short lede, under a soft cobalt glow.
  */
 export function SubHero({
   kicker,
@@ -28,8 +27,6 @@ export function SubHero({
 }) {
   return (
     <section className={`s-hero wrap${align === "left" ? " left" : ""}`}>
-      {/* The journey's dots, in their light version: lit around the top, fading out. */}
-      <Dots level={0.24} tone="light" cx={0.5} cy={0} className="hero-dots" />
       <div className="inner-w">
         {back ? (
           <Link className="s-kick intro" href={back.href}>

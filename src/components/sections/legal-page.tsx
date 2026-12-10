@@ -21,7 +21,7 @@ export async function LegalPage({ doc }: { doc: "privacy" | "terms" }) {
 
   return (
     <>
-      <SubHero kicker={dict.legal.label} title={title} lede={fillLegal(intro)}>
+      <SubHero title={title} lede={fillLegal(intro)}>
         <p className="legal-meta mono intro">
           {fill(dict.legal.updated, updated)}
         </p>

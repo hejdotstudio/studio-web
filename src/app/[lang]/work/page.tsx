@@ -30,7 +30,7 @@ export default async function WorkPage() {
 
   return (
     <>
-      <SubHero kicker={copy.eyebrow} title={copy.title} lede={copy.lede} />
+      <SubHero title={copy.title} lede={copy.lede} />
 
       <section className="wrap">
         <div className={`inner-w ${single ? "w-grid" : "w-list"}`}>
@@ -39,11 +39,6 @@ export default async function WorkPage() {
               key={project.slug}
               project={project}
               href={href(`/work/${project.slug}`)}
-              label={
-                project.featured
-                  ? `${copy.featured} · ${project.year}`
-                  : project.year
-              }
               readCase={dict.ui.readCase}
               wide={wideFirst && i === 0}
               priority={i === 0}
@@ -60,39 +55,11 @@ export default async function WorkPage() {
               <Rich text={copy.next.title} />
             </h2>
             <p>{copy.next.body}</p>
-            <span
-              className="go light"
-              aria-hidden
-              data-label={dict.ui.startProject}
-            >
+            <span className="go" aria-hidden data-label={dict.ui.startProject}>
               {dict.ui.startProject}
               <GoArrow />
             </span>
           </Link>
-        </div>
-      </section>
-
-      <section className="n-sec wrap">
-        <div className="inner-w">
-          <header className="n-head left">
-            <span className="eyebrow">{copy.process.eyebrow}</span>
-            <h2 className="n-h2 disp rv">
-              <Rich text={copy.process.title} />
-            </h2>
-            <p className="n-sub rv">{copy.process.sub}</p>
-          </header>
-          <ol className="steps" style={{ "--n": 3 } as CSSProperties}>
-            {copy.process.steps.map((step, i) => (
-              <li
-                key={step.title}
-                className="rv"
-                style={{ "--i": i, "--dl": `${i * 80}ms` } as CSSProperties}
-              >
-                <h3 className="disp">{step.title}</h3>
-                <p>{step.body}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
     </>

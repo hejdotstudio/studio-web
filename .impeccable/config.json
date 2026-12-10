@@ -8,6 +8,15 @@
         "value": "instrument serif",
         "createdAt": "2026-12-05T22:24:41.181Z",
         "reason": "user confirmed: Instrument Serif is the site's chosen headline face across the redesign; the emails match it"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-08T11:23:01.774Z",
+        "reason": "Claude triage: .mp-copy border-left is a neutral 1px var(--line) divider splitting the email pill into segments, not an accent side-tab; predates session (f22f657)"
       }
     ]
   }

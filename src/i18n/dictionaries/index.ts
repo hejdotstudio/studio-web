@@ -1,9 +1,6 @@
 import type { Locale } from "../config";
 import { cs } from "./cs";
-import { de } from "./de";
 import { en, type Dictionary, type Plural } from "./en";
-import { nl } from "./nl";
-import { sv } from "./sv";
 
 export type { Dictionary, Plural };
 
@@ -23,9 +20,6 @@ export function withCzechSpacing<T>(value: T): T {
 }
 
 export const dictionaries: Record<Locale, Dictionary> = {
-  en,
   cs: withCzechSpacing(cs),
-  de,
-  sv,
-  nl,
+  en,
 };

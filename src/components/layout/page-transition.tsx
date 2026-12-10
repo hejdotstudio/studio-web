@@ -73,6 +73,8 @@ export function PageTransition() {
           lenisRef.current.scrollTo(top);
         else window.scrollTo({ top });
         if (url.hash) history.replaceState(null, "", url.hash);
+        // The keyboard follows the scroll: the next Tab starts in that section.
+        if (target) moveFocus(target);
         return;
       }
 
@@ -117,6 +119,10 @@ export function PageTransition() {
       lenisRef.current?.resize();
       lenisRef.current?.scrollTo(top, { immediate: true, force: true });
       window.scrollTo(0, top);
+      // Like a full page load, the keyboard starts over on the new page: from its section,
+      // or from the top of its content, rather than on the link that's now gone.
+      const start = target ?? document.getElementById("main");
+      if (start) moveFocus(start);
 
       // 3. In: the new page fades and rises; its headline plays its own entrance.
       delete root.dataset.transitioning;
@@ -149,6 +155,13 @@ export function PageTransition() {
 /** Where a section sits on the page, leaving room above it. */
 function anchorTop(target: HTMLElement) {
   return Math.max(0, target.getBoundingClientRect().top + window.scrollY - 20);
+}
+
+/** Moves focus to a section without scrolling, so the next Tab continues from there. */
+function moveFocus(target: HTMLElement) {
+  if (!target.matches("a[href], button, input, select, textarea, [tabindex]"))
+    target.setAttribute("tabindex", "-1");
+  target.focus({ preventScroll: true });
 }
 
 function wait(ms: number) {

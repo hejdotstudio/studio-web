@@ -3,9 +3,10 @@
 import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Glide } from "@/components/ui/glide";
 import { Go } from "@/components/ui/go";
+import { Wordmark } from "@/components/ui/wordmark";
 import { site } from "@/content/site";
 import { useI18n } from "@/i18n/client";
 import { splitLocale } from "@/i18n/config";
@@ -30,6 +31,7 @@ export function Header({ links, mobileLinks }: HeaderProps) {
   const lenis = useLenis();
   const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   // Dark over dark sections: checked on scroll, once per frame.
   useEffect(() => {
@@ -65,11 +67,24 @@ export function Header({ links, mobileLinks }: HeaderProps) {
     if (open) lenis?.stop();
     else lenis?.start();
     if (!open) return;
+    // The menu covers the page, so the keyboard stays in it: everything else on the page
+    // (content, footer, notes, skip link) is inert until it closes.
+    const behind = Array.from(document.body.children).filter(
+      (el): el is HTMLElement =>
+        el instanceof HTMLElement && !el.matches(".bar, .mmenu") && !el.inert,
+    );
+    behind.forEach((el) => (el.inert = true));
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      // Focus goes back to the Menu button, not lost with the closing menu.
+      menuButton.current?.focus();
+      setOpen(false);
     };
     addEventListener("keydown", onKey);
-    return () => removeEventListener("keydown", onKey);
+    return () => {
+      behind.forEach((el) => (el.inert = false));
+      removeEventListener("keydown", onKey);
+    };
   }, [open, lenis]);
 
   const current = (item: NavItem) =>
@@ -86,7 +101,7 @@ export function Header({ links, mobileLinks }: HeaderProps) {
           href={href("/")}
           aria-label={`${site.name}, ${ui.home}`}
         >
-          hej.studio
+          <Wordmark />
         </Link>
         <Glide as="nav" className="navl" aria-label={ui.mainNav} watch={path}>
           {links.map((item) => (
@@ -98,6 +113,7 @@ export function Header({ links, mobileLinks }: HeaderProps) {
         <div className="bar-r">
           <LanguageMenu />
           <button
+            ref={menuButton}
             className="menu-btn"
             type="button"
             aria-expanded={open}

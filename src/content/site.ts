@@ -24,6 +24,7 @@ export const site = {
     },
     { label: "GitHub", href: "https://github.com/hejdotstudio" },
     { label: "Instagram", href: "https://instagram.com/hejdotstudio" },
+    { label: "Facebook", href: "https://www.facebook.com/hejdotstudio" },
     { label: "X", href: "https://x.com/hejdotstudio" },
   ],
 };

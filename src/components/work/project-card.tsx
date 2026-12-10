@@ -7,12 +7,11 @@ import type { Project } from "@/content/projects";
 
 /**
  * A project on the Work page: its cover in a browser frame on the soft surface, then the
- * year, title, summary, service tags and "Read the case study".
+ * title, summary, the services in one plain line and "Read the case study".
  */
 export function ProjectCard({
   project,
   href,
-  label,
   readCase,
   wide,
   priority,
@@ -20,8 +19,6 @@ export function ProjectCard({
 }: {
   project: Project;
   href: string;
-  /** The small line above the title, e.g. "Featured case · 2026". */
-  label: string;
   readCase: string;
   /** Spans both columns of the Work grid. */
   wide?: boolean;
@@ -51,16 +48,11 @@ export function ProjectCard({
       </span>
       <span className="n-body">
         <span>
-          <span className="n-meta">{label}</span>
           <h2 className="disp">
             <Rich text={project.title} />
           </h2>
           <p>{project.summary}</p>
-          <span className="chips">
-            {project.services.map((service) => (
-              <span key={service}>{service}</span>
-            ))}
-          </span>
+          <span className="w-services">{project.services.join(", ")}</span>
         </span>
         <span className="go" aria-hidden>
           {readCase}

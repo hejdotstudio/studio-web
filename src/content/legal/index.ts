@@ -2,20 +2,14 @@ import type { Locale } from "@/i18n/config";
 import { withCzechSpacing } from "@/i18n/dictionaries";
 import { company, site } from "../site";
 import { cs } from "./cs";
-import { de } from "./de";
 import { en } from "./en";
-import { nl } from "./nl";
-import { sv } from "./sv";
 import type { LegalDocs } from "./types";
 
 export type { LegalBlock, LegalDoc } from "./types";
 
 const docs: Record<Locale, LegalDocs> = {
-  en,
   cs: withCzechSpacing(cs),
-  de,
-  sv,
-  nl,
+  en,
 };
 
 const tokens: Record<string, string> = {

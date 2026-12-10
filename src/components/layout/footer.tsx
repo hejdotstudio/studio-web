@@ -1,8 +1,8 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
-import { Dots } from "@/components/ui/dots";
 import { Go } from "@/components/ui/go";
 import { Rich } from "@/components/ui/rich";
+import { Wordmark } from "@/components/ui/wordmark";
 import { fillLegal } from "@/content/legal";
 import { site } from "@/content/site";
 import { getI18n } from "@/i18n/server";
@@ -15,17 +15,13 @@ import { FinaleShell } from "./finale-shell";
 export async function Footer() {
   const { dict, href } = await getI18n();
   const socials = site.socials.filter((s) =>
-    ["Instagram", "LinkedIn"].includes(s.label),
+    ["Instagram", "LinkedIn", "Facebook"].includes(s.label),
   );
 
   return (
     <FinaleShell
       cta={
         <section id="cta" className="n-cta wrap">
-          {/* The journey's dots, partly lit and brighter around the cursor. */}
-          <Dots level={0.32} className="fin-dots" />
-          <div className="fin-shade" aria-hidden />
-          <span className="eyebrow">{dict.cta.eyebrow}</span>
           <h2 className="n-cta-h disp rv">
             <Rich text={dict.cta.title} />
           </h2>
@@ -45,8 +41,8 @@ export async function Footer() {
         <div className="inner-w">
           <div className="foot-grid">
             <div>
-              <Link className="logo" href={href("/")}>
-                hej.studio
+              <Link className="logo" href={href("/")} aria-label={site.name}>
+                <Wordmark />
               </Link>
               <p className="about">{dict.footer.about}</p>
             </div>
@@ -92,9 +88,8 @@ export async function Footer() {
             <span>
               © <CopyrightYear /> {site.name}
             </span>
-            <span>
+            <span className="foot-legal">
               <Link href={href("/privacy")}>{dict.ui.privacyShort}</Link>
-              {" · "}
               <Link href={href("/terms")}>{dict.ui.termsShort}</Link>
             </span>
             {/* Business details required on a Czech trader's website (§ 435 Civil Code). */}

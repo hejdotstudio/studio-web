@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Instrument_Serif, Inter } from "next/font/google";
+import { Instrument_Serif, Inter } from "next/font/google";
 import { CookieNotice } from "@/components/layout/cookie-notice";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -16,8 +16,8 @@ import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
 import "../globals.css";
 
-// Three faces, all served from our own domain by next/font: Instrument Serif for headlines,
-// Inter for text, and Archivo (expanded, black) for the wordmark.
+// Two faces, both served from our own domain by next/font: Instrument Serif for headlines
+// and Inter for text. The wordmark is an SVG (components/ui/wordmark.tsx).
 const instrument = Instrument_Serif({
   variable: "--font-instrument",
   weight: "400",
@@ -28,18 +28,13 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin", "latin-ext"],
 });
-const archivo = Archivo({
-  variable: "--font-archivo",
-  axes: ["wdth"],
-  subsets: ["latin", "latin-ext"],
-});
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f5f4f0",
+  themeColor: "#f4f6fa",
   viewportFit: "cover",
 };
 
@@ -90,7 +85,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html
       lang={locale}
-      className={`${instrument.variable} ${inter.variable} ${archivo.variable}`}
+      className={`${instrument.variable} ${inter.variable}`}
       // The script below adds a class before React hydrates.
       suppressHydrationWarning
     >

@@ -20,15 +20,15 @@ import type { Locale } from "@/i18n/config";
 // Brand tokens from src/app/globals.css. Email clients can't read CSS variables, so the
 // values are repeated here. Keep the two in step.
 const colors = {
-  paper: "#f5f4f0",
-  card: "#ffffff",
+  paper: "#f4f6fa",
+  card: "#fbfcfe",
   ink: "#12131a",
   dim: "#6b6d78",
   soft: "#9a9ca8",
-  line: "#e6e5e0",
+  line: "#e3e6ee",
   cobalt: "#2747e8",
   "cobalt-soft": "#8ea0ff",
-  night: "#05060c",
+  night: "#0b0d17",
   "on-night": "#f2f3f8",
   "night-dim": "#a3a6b8",
 };

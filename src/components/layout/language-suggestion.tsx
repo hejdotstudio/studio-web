@@ -12,6 +12,7 @@ import {
 } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { LOCALE_CHOICE_KEY } from "./language-switcher";
+import { Note } from "./note";
 
 type Suggestions = Record<Locale, Dictionary["suggestion"]>;
 
@@ -84,7 +85,7 @@ export function LanguageSuggestion({
   const href = localizePath(suggested, splitLocale(pathname).path);
 
   return (
-    <aside lang={suggested} aria-label={copy.message} className="note">
+    <Note lang={suggested} label={copy.message}>
       <p>
         <b>{copy.message}</b>
       </p>
@@ -94,6 +95,7 @@ export function LanguageSuggestion({
           hrefLang={suggested}
           onClick={() => saveChoice(suggested)}
           className="go"
+          data-label={copy.action}
         >
           {copy.action}
           <GoArrow />
@@ -107,6 +109,6 @@ export function LanguageSuggestion({
           {copy.dismiss}
         </button>
       </div>
-    </aside>
+    </Note>
   );
 }

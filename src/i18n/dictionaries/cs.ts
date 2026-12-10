@@ -53,40 +53,36 @@ export const cs: Dictionary = {
   },
 
   home: {
-    announce: {
-      chip: "2027",
-      text: "Hledáme dlouhodobé partnery",
-    },
     hero: {
       title: "Ať vaši značku",
       words: ["znají.", "najdou.", "vyberou.", "milují."],
-      lede: "Navrhujeme **weby**, stavíme **e-shopy** a děláme **marketing**, který přivádí zákazníky. Jeden zkušený tým po vašem boku půl roku i déle.",
+      lede: "Navrhujeme weby, stavíme e-shopy a děláme marketing, který přivádí zákazníky. Jeden zkušený tým po vašem boku půl roku i déle.",
       tools: "Nástroje, se kterými pracujeme",
     },
     journey: {
       label: "Od nuly návštěv k tomu, že vás znají",
       count: "návštěv měsíčně",
       lines: [
-        { kicker: "Den první", text: "Většina značek startuje do *ticha.*" },
+        { kicker: "Den první", text: "Většina značek startuje do ticha." },
         {
-          kicker: "Měsíc 1–2 · Stavíme",
-          text: "Postavíme web, který stojí za *nalezení.*",
+          kicker: "Měsíc 1–2",
+          text: "Postavíme web, který stojí za nalezení.",
         },
         {
-          kicker: "Měsíc 3–4 · Spouštíme",
-          text: "Pak přivedeme *ty správné lidi.*",
+          kicker: "Měsíc 3–4",
+          text: "Pak přivedeme ty správné lidi.",
         },
-        { kicker: "Měsíc 6 · Rosteme", text: "Teď už *znají vaše jméno.*" },
+        { kicker: "Měsíc 6", text: "Teď už znají vaše jméno." },
       ],
       events: [
         {
           title: "Váš nový web je venku",
           body: "Rychlý, srozumitelný, stavěný na prodej",
         },
-        { title: "První poptávka", body: "Z vyhledávání Google · právě teď" },
+        { title: "První poptávka", body: "Z vyhledávání Google, právě teď" },
         {
           title: "Nová objednávka",
-          body: "Z reklamy na Instagramu · před 2 min",
+          body: "Z reklamy na Instagramu, před 2 min",
         },
         {
           title: "První výsledek na Googlu",
@@ -95,8 +91,7 @@ export const cs: Dictionary = {
       ],
     },
     services: {
-      eyebrow: "Co děláme",
-      title: "Všechno, co potřebujete, abyste *byli vidět.*",
+      title: "Všechno, co potřebujete, abyste byli vidět.",
       cards: [
         {
           title: "Weby",
@@ -116,12 +111,12 @@ export const cs: Dictionary = {
         },
       ],
       scores: {
-        title: "vaseznacka.cz · kontrola před spuštěním",
+        title: "vaseznacka.cz",
         labels: ["Výkon", "Přístupnost", "SEO"],
       },
       checkout: {
         product: "Hrnek na každý den",
-        variant: "Písková · 1 ×",
+        variant: "Písková",
         price: "590 Kč",
         shipping: "Doprava",
         free: "Zdarma",
@@ -151,47 +146,32 @@ export const cs: Dictionary = {
       },
     },
     work: {
-      eyebrow: "Naše práce",
-      title: "Reálné e-shopy. *Reální lidé.*",
+      title: "Vybrané projekty",
       sub: "Pro Koutek Beth jsme navrhli a postavili e-shop, kde rodiče najdou správnou sadu kartiček za pár vteřin a koupí ji jako PDF nebo v tištěné podobě.",
     },
     why: {
-      eyebrow: "Proč partner",
-      title: "Partner, *ne dodavatel.*",
-      sub: "Pracujeme s několika firmami najednou, půl roku i déle, a za výsledky ručíme.",
+      title: "Partner, ne dodavatel.",
+      sub: "Pracujeme jen s několika firmami najednou a za výsledky ručíme.",
       items: [
         {
-          title: "Jen zkušení lidé",
-          body: "Kdo je s vámi na prvním hovoru, ten na projektu pracuje.",
+          title: "Přímo s těmi, kdo to dělají",
+          body: "Mluvíte přímo s lidmi, kteří váš web navrhují a staví, od prvního hovoru až po spuštění.",
         },
         {
-          title: "Jeden kontakt",
-          body: "Zakladatel, který zná vaše podnikání.",
-        },
-        {
-          title: "Měsíční reporty",
-          body: "Návštěvy, poptávky a prodeje, srozumitelně.",
-        },
-        {
-          title: "Weby za pevnou cenu",
-          body: "Dohodnutou před začátkem. Žádná překvapení.",
-        },
-        {
-          title: "Značka, web, marketing",
-          body: "Jeden tým, takže se nic neztratí mezi agenturami.",
+          title: "Pevná cena",
+          body: "Dohodneme ji před začátkem a je napsaná v nabídce.",
         },
         {
           title: "Všechno je vaše",
-          body: "Váš web, vaše účty, vaše data.",
+          body: "Web, účty i data patří vám od prvního dne.",
         },
       ],
     },
   },
 
   cta: {
-    eyebrow: "Ozvěte se",
-    title: "Jsme připraveni, *až budete vy.*",
-    body: "Napište nám, kde chcete být za půl roku. Zakladatel vám odpoví do dvou pracovních dnů.",
+    title: "Jsme připraveni, až budete vy.",
+    body: "Napište nám, kde chcete být za půl roku. Viktor vám odpoví do dvou pracovních dnů.",
   },
 
   footer: {
@@ -201,38 +181,17 @@ export const cs: Dictionary = {
     contact: "Kontakt",
     audit: "Audit zdarma",
     imprint:
-      "Hej Studio je obchodní označení, pod kterým podniká {company}, fyzická osoba zapsaná v živnostenském rejstříku · IČ {companyId} · {address} · Neplátce DPH",
+      "Hej Studio je obchodní označení, pod kterým podniká {company}, fyzická osoba zapsaná v živnostenském rejstříku, IČ {companyId}, {address}. Neplátce DPH.",
   },
 
   work: {
     metaDescription:
       "Weby, e-shopy a marketing od Hej Studio a to, jak s partnery pracujeme.",
-    eyebrow: "Naše práce",
-    title: "Reálné e-shopy. *Reální lidé.*",
+    title: "Reálné e-shopy. Reální lidé.",
     lede: "Pár projektů, udělaných pořádně. Raději ukážeme jednu věc, na kterou jsme hrdí, než deset, na které ne.",
-    featured: "Vybraný projekt",
-    process: {
-      eyebrow: "Jak pracujeme",
-      title: "Každé partnerství, *tři fáze.*",
-      sub: "Většina partnerů s námi zůstává půl roku i déle.",
-      steps: [
-        {
-          title: "Stavíme",
-          body: "Strategie, značka a web nebo e-shop, který prodává.",
-        },
-        {
-          title: "Spouštíme",
-          body: "Kampaně, SEO a obsah jdou ven. První skutečná data.",
-        },
-        {
-          title: "Rosteme",
-          body: "Přidáme tam, kde to funguje, a každý měsíc reportujeme.",
-        },
-      ],
-    },
     next: {
-      title: "Další můžete *být vy.*",
-      body: "Bereme jen několik partnerů najednou. Napište nám, kde chcete být za půl roku.",
+      title: "Další můžete být vy.",
+      body: "Napište nám o svém podnikání a kam ho chcete posunout.",
     },
   },
 
@@ -254,26 +213,9 @@ export const cs: Dictionary = {
   about: {
     metaDescription:
       "Hej Studio je malé studio z Ostravy pro weby, e-shopy a marketing. Poznejte zakladatele a to, jak pracujeme.",
-    eyebrow: "O našem studiu",
-    title: "Malé studio *na dlouhou trať.*",
+    title: "Malé studio na dlouhou trať.",
     lede: "Hej Studio je studio z Ostravy pro weby, e-shopy a marketing. Pracujeme se startupy a malými firmami a zůstáváme i dlouho po spuštění.",
-    facts: [
-      {
-        title: "Přímo zakladatel",
-        body: "Se zakladatelem mluvíte od prvního hovoru.",
-      },
-      {
-        title: "Pár partnerů",
-        body: "Jen několik najednou, aby každý dostal skutečnou pozornost.",
-      },
-      {
-        title: "Jeden tým",
-        body: "Značka, web a marketing pod jednou střechou.",
-      },
-      { title: "Ostrava", body: "Pracujeme s klienty po celé Evropě." },
-    ],
     founder: {
-      eyebrow: "Zakladatel",
       role: "Zakladatel, design a strategie",
       body: [
         "Hej Studio jsem založil, protože většina malých značek dostane web a pak na něj zůstane sama. Chtěl jsem to dělat jinak: méně klientů, jeden zkušený tým a zůstat, dokud práce opravdu nepřivádí lidi.",
@@ -282,8 +224,7 @@ export const cs: Dictionary = {
       cta: "Napište Viktorovi",
     },
     timeline: {
-      eyebrow: "Jak probíhá partnerství",
-      title: "Půl roku, *krok za krokem.*",
+      title: "Půl roku, krok za krokem.",
       sub: "Jasný plán od prvního hovoru a po spuštění report každý měsíc.",
       steps: [
         {
@@ -305,16 +246,11 @@ export const cs: Dictionary = {
       ],
     },
     beliefs: {
-      eyebrow: "Čemu věříme",
-      title: "Čtyři věci, ve kterých *neděláme kompromisy.*",
+      title: "Tři věci, ve kterých neděláme kompromisy.",
       items: [
         {
-          title: "Méně klientů, hlubší práce",
+          title: "Méně klientů",
           body: "Bereme jen pár partnerů najednou, aby každý dostal skutečnou pozornost.",
-        },
-        {
-          title: "Jen zkušení lidé",
-          body: "Lidé, se kterými se potkáte, na projektu opravdu pracují. Nic nepředáváme dál.",
         },
         {
           title: "Poctivá čísla",
@@ -327,17 +263,15 @@ export const cs: Dictionary = {
       ],
     },
     name: {
-      eyebrow: "Jméno",
-      text: "„Hej“ je švédsky ahoj a česky tak upoutáte něčí pozornost. *To je naše práce.*",
+      text: "„Hej“ je švédsky ahoj a česky tak upoutáte něčí pozornost. To je naše práce.",
     },
   },
 
   contact: {
     metaDescription:
-      "Napište nám, kde chcete být za půl roku. Zakladatel vám odpoví do dvou pracovních dnů.",
-    eyebrow: "Kontakt",
-    title: "Napište *nám.*",
-    lede: "Napište nám, kde chcete být za půl roku. Zakladatel vám odpoví do dvou pracovních dnů.",
+      "Napište nám, kde chcete být za půl roku. Viktor vám odpoví do dvou pracovních dnů.",
+    title: "Napište nám.",
+    lede: "Napište nám, kde chcete být za půl roku. Viktor vám odpoví do dvou pracovních dnů.",
     copyEmail: "Zkopírovat e-mail",
     copied: "Zkopírováno",
     faqLabel: "Dobré vědět",
@@ -368,8 +302,6 @@ export const cs: Dictionary = {
           "Pošlete nám svůj web. Do pěti pracovních dnů dostanete tři až pět konkrétních změn, které vám přinesou víc návštěvníků a zákazníků.",
       },
     ],
-    available: "Bereme nové partnery na rok 2027",
-    reply: "Zakladatel odpoví do dvou pracovních dnů",
     fields: {
       services: "Co potřebujete?",
       name: "Vaše jméno",
@@ -384,8 +316,8 @@ export const cs: Dictionary = {
     send: "Odeslat zprávu",
     sending: "Odesíláme…",
     done: {
-      title: "Děkujeme. *Zpráva je odeslaná.*",
-      body: "Zakladatel vám odpoví do dvou pracovních dnů.",
+      title: "Děkujeme. Zpráva je odeslaná.",
+      body: "Viktor vám odpoví do dvou pracovních dnů.",
     },
     errors: {
       services: "Vyberte alespoň jednu možnost.",
@@ -419,7 +351,6 @@ export const cs: Dictionary = {
   },
 
   legal: {
-    label: "Právní informace",
     updated: "Naposledy upraveno #",
     contents: "Na této stránce",
   },
@@ -439,14 +370,14 @@ export const cs: Dictionary = {
   },
 
   notFound: {
-    title: "Hej, tahle stránka *neexistuje.*",
+    title: "Hej, tahle stránka neexistuje.",
     body: "Možná se přesunula, nebo je odkaz špatně.",
     back: "Zpět na úvod",
   },
 
   projects: {
     "koutek-beth": {
-      title: "Koutek *Beth.*",
+      title: "Koutek Beth",
       summary:
         "E-shop s aktivitními kartičkami pro děti, jako PDF ke stažení i tištěné laminované balíčky.",
       lede: "E-shop s aktivitními kartičkami pro děti, pro rodiče, kteří chtějí méně času u obrazovek a víc času spolu.",
@@ -467,11 +398,11 @@ export const cs: Dictionary = {
         },
       ],
       challenge: {
-        title: "E-shop, který působí jako *kartičky samotné.*",
+        title: "E-shop, který působí jako kartičky samotné.",
         body: "Koutek Beth dělá kartičky s aktivitami, které z obyčejných chvil dělají malá dobrodružství, na výletech, venku i doma. Potřebovali e-shop stejně hřejivý a hravý jako kartičky, ve kterém zaneprázdnění rodiče snadno nakoupí a který si zvládnou spravovat sami.",
       },
       approach: {
-        title: "Pro rodiče, kteří *spěchají.*",
+        title: "Pro rodiče, kteří spěchají.",
         body: "Každá sada se prodává dvěma způsoby: jako PDF k vytištění doma, nebo jako tištěný laminovaný balíček poslaný přes PPL. Sady jsou seřazené podle věku, takže rodiče najdou tu pravou za pár vteřin, a kartičky zdarma nechají nové návštěvníky vyzkoušet, než nakoupí.",
         deliverables: [
           "Design podle značky",
@@ -485,7 +416,7 @@ export const cs: Dictionary = {
         ],
       },
       outcome: {
-        title: "E-shop, který *běží sám.*",
+        title: "E-shop, který běží sám.",
         items: [
           {
             title: "Objednávky i stahování běží samy",

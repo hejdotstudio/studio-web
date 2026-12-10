@@ -57,7 +57,7 @@ export function dotField(
   const BUCKETS = 8;
   const light = tone === "light";
   // Unlit dots, and the lit colour with its strongest alpha.
-  const base = light ? "18,19,26" : "255,255,255";
+  const base = light ? "18,19,26" : "242,243,248";
   const baseAlpha = light ? 0.07 : 0.09;
   // How much the pulse lifts an unlit dot's alpha at its crest.
   const baseLift = light ? 0.1 : 0.22;

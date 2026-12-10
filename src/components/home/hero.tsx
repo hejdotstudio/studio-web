@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Go } from "@/components/ui/go";
-import { ArrowRight } from "@/components/ui/icons";
 import { Rich } from "@/components/ui/rich";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { RotatingWord } from "./rotating-word";
@@ -43,16 +42,6 @@ export function Hero({
         <i />
       </div>
       <div className="hb-in">
-        <Link className="announce intro" href={href("/contact")}>
-          <span className="an-chip">
-            <span className="dot" />
-            {copy.announce.chip}
-          </span>
-          <span>{copy.announce.text}</span>
-          <span className="an-arr">
-            <ArrowRight />
-          </span>
-        </Link>
         <h1 className="hb-h1 disp intro" style={delay(120)}>
           {lead && <>{lead} </>}
           <br className="brk" />

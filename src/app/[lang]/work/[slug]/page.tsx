@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { GoArrow } from "@/components/ui/go";
-import { Bag, Chart, Search, Zap } from "@/components/ui/icons";
 import { Rich, plain } from "@/components/ui/rich";
 import { Shot } from "@/components/ui/shot";
 import { SubHero } from "@/components/ui/sub-hero";
@@ -31,9 +30,6 @@ export async function generateMetadata({
     alternates: alternates(locale, `/work/${slug}`),
   };
 }
-
-// Icons for the "What changed" items, in order (they repeat after four).
-const OUTCOME_ICONS = [Zap, Search, Bag, Chart];
 
 export default async function CaseStudyPage({
   params,
@@ -101,10 +97,7 @@ export default async function CaseStudyPage({
       <section className="cs-sec wrap">
         <div className="inner-w cs-split">
           <div className="cs-text rv">
-            <span className="cs-chip">
-              <b>01</b>
-              {labels.challenge}
-            </span>
+            <p className="cs-label">{labels.challenge}</p>
             <h2 className="disp">
               <Rich text={project.challenge.title} />
             </h2>
@@ -116,15 +109,12 @@ export default async function CaseStudyPage({
       <section className="cs-sec wrap">
         <div className="inner-w cs-split">
           <div className="cs-text rv">
-            <span className="cs-chip">
-              <b>02</b>
-              {labels.approach}
-            </span>
+            <p className="cs-label">{labels.approach}</p>
             <h2 className="disp">
               <Rich text={project.approach.title} />
             </h2>
             <p>{project.approach.body}</p>
-            <ul className="chips">
+            <ul className="cs-list">
               {project.approach.deliverables.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -160,25 +150,18 @@ export default async function CaseStudyPage({
       <section className="cs-sec wrap">
         <div className="inner-w cs-split">
           <div className="cs-text rv">
-            <span className="cs-chip">
-              <b>03</b>
-              {labels.outcome}
-            </span>
+            <p className="cs-label">{labels.outcome}</p>
             <h2 className="disp">
               <Rich text={project.outcome.title} />
             </h2>
-            <div className="n-six">
-              {project.outcome.items.map((item, i) => {
-                const Icon = OUTCOME_ICONS[i % OUTCOME_ICONS.length];
-                return (
-                  <div key={item.title} className="n-mini">
-                    <Icon />
-                    <h3 className="disp">{item.title}</h3>
-                    <p>{item.body}</p>
-                  </div>
-                );
-              })}
-            </div>
+            <ul className="promises">
+              {project.outcome.items.map((item) => (
+                <li key={item.title}>
+                  <h3 className="disp">{item.title}</h3>
+                  <p>{item.body}</p>
+                </li>
+              ))}
+            </ul>
             {/* Client quote: add when the client approves one. */}
           </div>
         </div>

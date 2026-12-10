@@ -1,5 +1,6 @@
 "use client";
 
+import { useLenis } from "lenis/react";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { splitLocale } from "@/i18n/config";
@@ -18,6 +19,7 @@ import { splitLocale } from "@/i18n/config";
  */
 export function StackedPage() {
   const pathname = usePathname();
+  const lenis = useLenis();
 
   useEffect(() => {
     const main = document.getElementById("main");
@@ -36,6 +38,43 @@ export function StackedPage() {
       removeEventListener("resize", set);
     };
   }, [pathname]);
+
+  // Tabbing back up from the closing block, the browser scrolls a focused element into
+  // view as if <main> weren't stuck, which leaves it off screen. It also doesn't know the
+  // floating header covers the top of the screen. So keyboard focus is brought into view
+  // here: measured where it sits in the page's flow, clear of the header.
+  useEffect(() => {
+    const onFocus = (event: FocusEvent) => {
+      const el = event.target;
+      if (!(el instanceof HTMLElement) || !el.matches(":focus-visible")) return;
+      if (el.closest(".bar, .mmenu, .note, .skip")) return; // fixed: always in view
+      // A section focused by a #link or page change: its own scroll is already running.
+      if (el.getAttribute("tabindex") === "-1") return;
+      const rect = el.getBoundingClientRect();
+      const top =
+        (document.querySelector(".bar")?.getBoundingClientRect().bottom ?? 0) +
+        16;
+      const bottom = innerHeight - 16;
+      // <main> is the first block in the page's flow, so it naturally starts at 0; when
+      // it's stuck its content sits higher or lower on screen than the scroll says.
+      const main = document.getElementById("main");
+      const shift =
+        main && main.contains(el)
+          ? main.getBoundingClientRect().top + scrollY
+          : 0;
+      const flowTop = rect.top - shift;
+      if (flowTop >= top && rect.bottom - shift <= bottom) return;
+      // Too tall to fit: show its top. Otherwise centre it, so what's around it shows too.
+      const room = bottom - top;
+      const offset = rect.height > room ? top : top + (room - rect.height) / 2;
+      const y = Math.max(0, scrollY + flowTop - offset);
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (lenis && !reduced) lenis.scrollTo(y, { duration: 0.6 });
+      else scrollTo({ top: y });
+    };
+    addEventListener("focusin", onFocus);
+    return () => removeEventListener("focusin", onFocus);
+  }, [lenis]);
 
   return null;
 }

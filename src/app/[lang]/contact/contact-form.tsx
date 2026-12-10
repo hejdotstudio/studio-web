@@ -112,14 +112,6 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
         className="hp"
       />
 
-      <div className="f-top">
-        <span className="avail">
-          <i aria-hidden />
-          {copy.available}
-        </span>
-        <span className="f-reply">{copy.reply}</span>
-      </div>
-
       <fieldset
         className="need"
         aria-describedby={shown.services ? "err-services" : undefined}

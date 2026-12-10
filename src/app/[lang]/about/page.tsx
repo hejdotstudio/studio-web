@@ -23,22 +23,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <SubHero kicker={copy.eyebrow} title={copy.title} lede={copy.lede} />
-
-      {/* The essentials, as a row of facts. */}
-      <section className="wrap">
-        <dl
-          className="n-facts rv"
-          style={{ "--cols": 4, marginTop: 0 } as CSSProperties}
-        >
-          {copy.facts.map((fact) => (
-            <div key={fact.title}>
-              <dt>{fact.title}</dt>
-              <dd>{fact.body}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <SubHero title={copy.title} lede={copy.lede} />
 
       {/* The founder. */}
       <section className="n-sec wrap">
@@ -61,7 +46,6 @@ export default async function AboutPage() {
               </div>
             )}
             <div className="n-body">
-              <span className="eyebrow">{copy.founder.eyebrow}</span>
               <h2 className="disp">{founder.name}</h2>
               <p className="role">{copy.founder.role}</p>
               {copy.founder.body.map((paragraph) => (
@@ -77,7 +61,6 @@ export default async function AboutPage() {
       <section className="wrap">
         <div className="inner-w">
           <header className="n-head left">
-            <span className="eyebrow">{copy.timeline.eyebrow}</span>
             <h2 className="n-h2 disp rv">
               <Rich text={copy.timeline.title} />
             </h2>
@@ -102,30 +85,28 @@ export default async function AboutPage() {
       <section className="n-sec wrap">
         <div className="inner-w">
           <header className="n-head left">
-            <span className="eyebrow">{copy.beliefs.eyebrow}</span>
             <h2 className="n-h2 disp rv">
               <Rich text={copy.beliefs.title} />
             </h2>
           </header>
-          <div className="n-six four">
+          <ul className="promises">
             {copy.beliefs.items.map((item, i) => (
-              <div
+              <li
                 key={item.title}
-                className="n-mini rv"
-                style={{ "--dl": `${i * 60}ms` } as CSSProperties}
+                className="rv"
+                style={{ "--dl": `${i * 80}ms` } as CSSProperties}
               >
                 <h3 className="disp">{item.title}</h3>
                 <p>{item.body}</p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* The name. */}
       <section className="ab-name wrap" style={{ paddingTop: 0 }}>
         <div className="inner-w">
-          <span className="eyebrow">{copy.name.eyebrow}</span>
           <p className="disp rv">
             <Rich text={copy.name.text} />
           </p>

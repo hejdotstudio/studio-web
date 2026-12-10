@@ -4,7 +4,7 @@ import type { LegalDocs } from "./types";
 
 export const cs: LegalDocs = {
   privacy: {
-    title: "Ochrana *soukromí.*",
+    title: "Ochrana soukromí",
     description: "Jak Hej Studio na tomto webu zachází s osobními údaji.",
     intro:
       "Sbíráme co nejméně. Tento web nepoužívá žádné sledování, analytiku ani reklamu. Jediné osobní údaje, které dostáváme, jsou ty, které nám pošlete přes kontaktní formulář nebo e-mailem.",
@@ -86,7 +86,7 @@ export const cs: LegalDocs = {
   },
 
   terms: {
-    title: "Podmínky *užívání.*",
+    title: "Podmínky užívání",
     description: "Podmínky užívání webu Hej Studio.",
     intro:
       "Tyto podmínky upravují užívání tohoto webu. Nevztahují se na projekty pro klienty — ty vždy sjednáváme samostatnou písemnou smlouvou.",

@@ -2,8 +2,8 @@
 // object is the `Dictionary` type, so a missing or extra key in cs.ts / de.ts fails the build.
 // Plural strings use Intl.PluralRules categories (one, few, many, other); "#" is the count.
 //
-// Inline marks (see <Rich> in src/components/ui/rich.tsx): *soft second half* of a headline
-// (serif italic), **bold** words in running text.
+// Inline marks (see <Rich> in src/components/ui/rich.tsx): **bold** words in running text.
+// Headlines are plain: no italic half, no label above them.
 
 export type Plural = {
   one: string;
@@ -61,39 +61,35 @@ export const en = {
   },
 
   home: {
-    announce: {
-      chip: "2027",
-      text: "Now booking long-term partners",
-    },
     hero: {
       // The last word of the headline rotates through `words`.
       title: "Let’s get your brand",
       words: ["known.", "found.", "chosen.", "loved."],
-      lede: "We design **websites**, build **online shops** and run the **marketing** that brings customers in. One senior team, by your side for six months and beyond.",
+      lede: "We design websites, build online shops and run the marketing that brings customers in. One experienced team, by your side for six months and beyond.",
       tools: "Tools we build with",
     },
     journey: {
       label: "From zero views to known",
       count: "visitors a month",
       lines: [
-        { kicker: "Day one", text: "Most brands launch into *silence.*" },
+        { kicker: "Day one", text: "Most brands launch into silence." },
         {
-          kicker: "Months 1–2 · Build",
-          text: "We build a site worth *finding.*",
+          kicker: "Months 1–2",
+          text: "We build a site worth finding.",
         },
         {
-          kicker: "Months 3–4 · Launch",
-          text: "Then we bring the *right people.*",
+          kicker: "Months 3–4",
+          text: "Then we bring the right people.",
         },
-        { kicker: "Month 6 · Grow", text: "Now they *know your name.*" },
+        { kicker: "Month 6", text: "Now they know your name." },
       ],
       events: [
         {
           title: "Your new website is live",
           body: "Fast, clear, built to convert",
         },
-        { title: "First enquiry", body: "From Google search · just now" },
-        { title: "New order", body: "From an Instagram ad · 2 min ago" },
+        { title: "First enquiry", body: "From Google search, just now" },
+        { title: "New order", body: "From an Instagram ad, 2 min ago" },
         {
           title: "Top result on Google",
           body: "For the search your customers use",
@@ -101,8 +97,7 @@ export const en = {
       ],
     },
     services: {
-      eyebrow: "What we do",
-      title: "Everything it takes to *get you seen.*",
+      title: "Everything it takes to get you seen.",
       cards: [
         {
           title: "Websites",
@@ -123,12 +118,12 @@ export const en = {
       ],
       // The small product-style panels on the cards: example content, not real data.
       scores: {
-        title: "yourbrand.com · launch check",
+        title: "yourbrand.com",
         labels: ["Performance", "Accessibility", "SEO"],
       },
       checkout: {
         product: "Everyday mug",
-        variant: "Sand · 1 ×",
+        variant: "Sand",
         price: "€24.00",
         shipping: "Shipping",
         free: "Free",
@@ -157,47 +152,32 @@ export const en = {
       },
     },
     work: {
-      eyebrow: "Our work",
-      title: "Real shops. *Real customers.*",
+      title: "Selected work",
       sub: "For Koutek Beth we designed and built a shop where parents find the right card set in seconds, and buy it as an instant PDF or a printed pack.",
     },
     why: {
-      eyebrow: "Why a partner",
-      title: "A partner, *not a supplier.*",
-      sub: "We work with a few businesses at a time, for six months or more, and stay accountable for the results.",
+      title: "A partner, not a supplier.",
+      sub: "We work with a few businesses at a time and stay accountable for the results.",
       items: [
         {
-          title: "Senior people only",
-          body: "The people on your first call do the work.",
+          title: "Straight to the makers",
+          body: "You talk to the people designing and building your site, from the first call to launch.",
         },
         {
-          title: "One point of contact",
-          body: "A founder who knows your business.",
+          title: "A fixed price",
+          body: "Agreed before we start and written into the proposal.",
         },
         {
-          title: "Monthly reports",
-          body: "Visitors, enquiries and sales, in plain words.",
-        },
-        {
-          title: "Fixed-price builds",
-          body: "Agreed before we start. No surprises.",
-        },
-        {
-          title: "Brand, web, marketing",
-          body: "One team, so nothing gets lost between agencies.",
-        },
-        {
-          title: "You own everything",
-          body: "Your site, your accounts, your data.",
+          title: "Everything is yours",
+          body: "The site, the accounts and the data belong to you from day one.",
         },
       ],
     },
   },
 
   cta: {
-    eyebrow: "Let’s talk",
-    title: "Ready when *you are.*",
-    body: "Tell us where you want to be in six months. A founder replies within two working days.",
+    title: "Ready when you are.",
+    body: "Tell us where you want to be in six months. Viktor replies within two working days.",
   },
 
   footer: {
@@ -207,38 +187,17 @@ export const en = {
     contact: "Contact",
     audit: "Free growth audit",
     imprint:
-      "Hej Studio is the trade name of {company}, sole trader registered in the Czech Trade Register · IČ {companyId} · {address} · Not a VAT payer",
+      "Hej Studio is the trade name of {company}, sole trader registered in the Czech Trade Register, IČ {companyId}, {address}. Not a VAT payer.",
   },
 
   work: {
     metaDescription:
       "Websites, online shops and marketing by Hej Studio, and how we work with our partners.",
-    eyebrow: "Our work",
-    title: "Real shops. *Real customers.*",
+    title: "Real shops. Real customers.",
     lede: "A few projects, done properly. We’d rather show one thing we’re proud of than ten we’re not.",
-    featured: "Featured case",
-    process: {
-      eyebrow: "How we work",
-      title: "Every partnership, *three stages.*",
-      sub: "Most partners stay with us for six months or more.",
-      steps: [
-        {
-          title: "Build",
-          body: "Strategy, brand and a website or shop that converts.",
-        },
-        {
-          title: "Launch",
-          body: "Campaigns, SEO and content go live. First real data.",
-        },
-        {
-          title: "Grow",
-          body: "We double down on what works and report every month.",
-        },
-      ],
-    },
     next: {
-      title: "Your brand *could be next.*",
-      body: "We take on a few partners at a time. Tell us where you want to be in six months.",
+      title: "Your brand could be next.",
+      body: "Tell us about your business and where you want it to go.",
     },
   },
 
@@ -260,33 +219,18 @@ export const en = {
   about: {
     metaDescription:
       "Hej Studio is a small studio from Ostrava for websites, online shops and marketing. Meet the founder and see how we work.",
-    eyebrow: "About our studio",
-    title: "A small studio for the *long run.*",
+    title: "A small studio for the long run.",
     lede: "Hej Studio is a studio from Ostrava for websites, online shops and marketing. We work with startups and small businesses, and we stay long after launch.",
-    facts: [
-      {
-        title: "Founder-led",
-        body: "You work with the founder from the first call.",
-      },
-      {
-        title: "Few partners",
-        body: "A handful at a time, so each gets real attention.",
-      },
-      { title: "One team", body: "Brand, web and marketing under one roof." },
-      { title: "Ostrava, CZ", body: "Working with clients across Europe." },
-    ],
     founder: {
-      eyebrow: "Founder",
       role: "Founder, design and strategy",
       body: [
-        "I started Hej Studio because most small brands get a website and are then left alone with it. I wanted to do it differently: fewer clients, one senior team, and staying until the work actually brings people in.",
+        "I started Hej Studio because most small brands get a website and are then left alone with it. I wanted to do it differently: fewer clients, one experienced team, and staying until the work actually brings people in.",
         "Every enquiry is read by me, and every project gets my full attention.",
       ],
       cta: "Talk to Viktor",
     },
     timeline: {
-      eyebrow: "How a partnership runs",
-      title: "Six months, *step by step.*",
+      title: "Six months, step by step.",
       sub: "A clear plan from the first call, and a report every month after launch.",
       steps: [
         {
@@ -308,16 +252,11 @@ export const en = {
       ],
     },
     beliefs: {
-      eyebrow: "What we believe",
-      title: "Four things we *won’t compromise on.*",
+      title: "Three things we won’t compromise on.",
       items: [
         {
-          title: "Fewer clients, deeper work",
+          title: "Fewer clients",
           body: "We take on a few partners at a time, so each one gets real attention.",
-        },
-        {
-          title: "Senior people only",
-          body: "The people you meet are the people who do the work. No hand-offs.",
         },
         {
           title: "Honest numbers",
@@ -330,17 +269,15 @@ export const en = {
       ],
     },
     name: {
-      eyebrow: "The name",
-      text: "“Hej” is how you say hi in Swedish, and how you catch someone’s attention in Czech. *That’s the job.*",
+      text: "“Hej” is how you say hi in Swedish, and how you catch someone’s attention in Czech. That’s the job.",
     },
   },
 
   contact: {
     metaDescription:
-      "Tell us where you want to be in six months. A founder replies within two working days.",
-    eyebrow: "Contact",
-    title: "Let’s *talk.*",
-    lede: "Tell us where you want to be in six months. You’ll hear back from a founder within two working days.",
+      "Tell us where you want to be in six months. Viktor replies within two working days.",
+    title: "Let’s talk.",
+    lede: "Tell us where you want to be in six months. You’ll hear back from Viktor within two working days.",
     copyEmail: "Copy email address",
     copied: "Copied",
     faqLabel: "Good to know",
@@ -371,8 +308,6 @@ export const en = {
           "Send us your site. Within five working days you get three to five concrete changes that will bring you more visitors and customers.",
       },
     ],
-    available: "Booking new partners for 2027",
-    reply: "A founder replies within two working days",
     fields: {
       services: "What do you need?",
       name: "Your name",
@@ -388,8 +323,8 @@ export const en = {
     send: "Send message",
     sending: "Sending…",
     done: {
-      title: "Thank you. *Message sent.*",
-      body: "You’ll hear back from a founder within two working days.",
+      title: "Thank you. Message sent.",
+      body: "You’ll hear back from Viktor within two working days.",
     },
     errors: {
       services: "Pick at least one.",
@@ -419,7 +354,6 @@ export const en = {
   },
 
   legal: {
-    label: "Legal",
     updated: "Last updated #",
     contents: "On this page",
   },
@@ -441,14 +375,14 @@ export const en = {
   },
 
   notFound: {
-    title: "Hej, this page *doesn’t exist.*",
+    title: "Hej, this page doesn’t exist.",
     body: "It may have moved, or the link might be wrong.",
     back: "Back to home",
   },
 
   projects: {
     "koutek-beth": {
-      title: "Koutek *Beth.*",
+      title: "Koutek Beth",
       summary:
         "An online shop for children’s activity cards, sold as instant PDFs and printed, laminated packs.",
       lede: "An online shop for children’s activity cards, for parents who want less time on screens and more time playing together.",
@@ -470,11 +404,11 @@ export const en = {
         },
       ],
       challenge: {
-        title: "A shop that feels like the *cards themselves.*",
+        title: "A shop that feels like the cards themselves.",
         body: "Koutek Beth makes activity cards that turn ordinary moments into small adventures, on trips, outdoors or at home. They needed a shop as warm and playful as the cards, that made buying simple for busy parents, and that they could run on their own.",
       },
       approach: {
-        title: "Built for parents *in a hurry.*",
+        title: "Built for parents in a hurry.",
         body: "Every card set sells two ways: as an instant PDF to print at home, or as a printed, laminated pack sent by PPL. Sets are sorted by age, so parents find the right one in seconds, and free cards let new visitors try before they buy.",
         deliverables: [
           "Brand-led design",
@@ -488,7 +422,7 @@ export const en = {
         ],
       },
       outcome: {
-        title: "A shop that *runs itself.*",
+        title: "A shop that runs itself.",
         items: [
           {
             title: "Orders and downloads are automatic",

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Dots } from "@/components/ui/dots";
 import { Rich } from "@/components/ui/rich";
 import { Mail } from "@/components/ui/icons";
 import { site } from "@/content/site";
@@ -24,10 +23,8 @@ export default async function ContactPage() {
 
   return (
     <section className="c-page wrap">
-      <Dots level={0.24} tone="light" cx={0.25} cy={0} className="hero-dots" />
       <div className="inner-w c-grid">
         <div>
-          <span className="eyebrow intro">{copy.eyebrow}</span>
           <h1
             className="c-h1 disp intro"
             style={{ "--dl": "120ms" } as React.CSSProperties}

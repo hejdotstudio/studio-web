@@ -5,6 +5,7 @@ import { useSyncExternalStore } from "react";
 import { GoArrow } from "@/components/ui/go";
 import { useI18n } from "@/i18n/client";
 import { useSuggestedLocale } from "./language-suggestion";
+import { Note } from "./note";
 
 const NOTICE_KEY = "hej-cookie-notice";
 
@@ -49,10 +50,15 @@ export function CookieNotice() {
   if (seen || suggesting) return null;
 
   return (
-    <aside aria-label={ui.cookies.label} className="note">
+    <Note label={ui.cookies.label}>
       <p>{ui.cookies.message}</p>
       <div className="acts">
-        <button type="button" onClick={dismiss} className="go">
+        <button
+          type="button"
+          onClick={dismiss}
+          className="go"
+          data-label={ui.cookies.ok}
+        >
           {ui.cookies.ok}
           <GoArrow />
         </button>
@@ -60,6 +66,6 @@ export function CookieNotice() {
           {ui.privacy}
         </Link>
       </div>
-    </aside>
+    </Note>
   );
 }

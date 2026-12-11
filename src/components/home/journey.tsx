@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Bag, Chat, Trending, Window } from "@/components/ui/icons";
 import { dotField } from "@/components/ui/dot-field";
 import { Rich } from "@/components/ui/rich";
@@ -32,10 +32,17 @@ export function Journey({ copy, locale }: { copy: Copy; locale: Locale }) {
   const level = useRef(0);
   const [line, setLine] = useState(0);
 
+  // Next keeps a visited page mounted but hidden (Activity, with cacheComponents), so state
+  // would survive leaving the page: coming back, the story would open on the line it was
+  // left at. Hiding runs this cleanup, so the story starts over. The scroll effect below
+  // then re-syncs the cards, counter and dots from wherever the page really is.
+  useLayoutEffect(() => () => setLine(0), []);
+
   // Scroll: progress through the section drives everything.
   useEffect(() => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const format = new Intl.NumberFormat(localeTags[locale]);
+    // Starts from the line shown; that's 0 on mount and after the reset above.
     let lineIdx = 0;
     let frame = 0;
     const tick = () => {

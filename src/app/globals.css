@@ -1262,6 +1262,22 @@ a.s-kick:active,
     width: min(100%, 280px);
     justify-content: center;
   }
+  /* The label centres in the pill, but the circle stays at the right end, where the fill
+     grows from (--cx). Even padding keeps the label centred on the pill, not beside the
+     circle; the white copy the fill reveals (::after) centres the same way. */
+  .acts > .go {
+    height: 48px;
+    padding-inline: 54px;
+  }
+  .acts > .go > i {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+  }
+  .acts > .go[data-label]::after {
+    justify-content: center;
+    padding-inline: 54px;
+  }
 }
 .hb-tools {
   position: absolute;

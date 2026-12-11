@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Go } from "@/components/ui/go";
-import { Rich, plain } from "@/components/ui/rich";
+import { plain } from "@/components/ui/rich";
 import { Shot } from "@/components/ui/shot";
 import type { Project } from "@/content/projects";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { Words } from "@/components/ui/words";
 
 /** One real project, shown like a product shot, with three short facts under it. */
 export function OurWork({
@@ -21,8 +22,8 @@ export function OurWork({
     <section id="work" className="n-sec wrap">
       <div className="inner-w">
         <header className="n-head">
-          <h2 className="n-h2 disp rv">
-            <Rich text={copy.title} />
+          <h2 className="n-h2 disp rv words">
+            <Words text={copy.title} />
           </h2>
           <p className="n-sub rv">{copy.sub}</p>
         </header>

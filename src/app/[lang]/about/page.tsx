@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { Go } from "@/components/ui/go";
-import { Rich } from "@/components/ui/rich";
 import { SubHero } from "@/components/ui/sub-hero";
 import { founder } from "@/content/studio";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
+import { Words } from "@/components/ui/words";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, dict } = await getI18n();
@@ -61,8 +61,8 @@ export default async function AboutPage() {
       <section className="wrap">
         <div className="inner-w">
           <header className="n-head left">
-            <h2 className="n-h2 disp rv">
-              <Rich text={copy.timeline.title} />
+            <h2 className="n-h2 disp rv words">
+              <Words text={copy.timeline.title} />
             </h2>
             <p className="n-sub rv">{copy.timeline.sub}</p>
           </header>
@@ -85,8 +85,8 @@ export default async function AboutPage() {
       <section className="n-sec wrap">
         <div className="inner-w">
           <header className="n-head left">
-            <h2 className="n-h2 disp rv">
-              <Rich text={copy.beliefs.title} />
+            <h2 className="n-h2 disp rv words">
+              <Words text={copy.beliefs.title} />
             </h2>
           </header>
           <ul className="promises">
@@ -107,8 +107,8 @@ export default async function AboutPage() {
       {/* The name. */}
       <section className="ab-name wrap" style={{ paddingTop: 0 }}>
         <div className="inner-w">
-          <p className="disp rv">
-            <Rich text={copy.name.text} />
+          <p className="disp rv words">
+            <Words text={copy.name.text} />
           </p>
         </div>
       </section>

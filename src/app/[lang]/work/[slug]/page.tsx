@@ -9,6 +9,7 @@ import { SubHero } from "@/components/ui/sub-hero";
 import { getNextProject, getProject, projectMeta } from "@/content/projects";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
+import { Words } from "@/components/ui/words";
 
 // Every case study is prerendered, so letting navigation wait on params is fine.
 export const instant = false;
@@ -96,25 +97,25 @@ export default async function CaseStudyPage({
 
       <section className="cs-sec wrap">
         <div className="inner-w cs-split">
-          <div className="cs-text rv">
-            <p className="cs-label">{labels.challenge}</p>
-            <h2 className="disp">
-              <Rich text={project.challenge.title} />
+          <div className="cs-text">
+            <p className="cs-label rv">{labels.challenge}</p>
+            <h2 className="disp rv words">
+              <Words text={project.challenge.title} />
             </h2>
-            <p>{project.challenge.body}</p>
+            <p className="rv">{project.challenge.body}</p>
           </div>
         </div>
       </section>
 
       <section className="cs-sec wrap">
         <div className="inner-w cs-split">
-          <div className="cs-text rv">
-            <p className="cs-label">{labels.approach}</p>
-            <h2 className="disp">
-              <Rich text={project.approach.title} />
+          <div className="cs-text">
+            <p className="cs-label rv">{labels.approach}</p>
+            <h2 className="disp rv words">
+              <Words text={project.approach.title} />
             </h2>
-            <p>{project.approach.body}</p>
-            <ul className="cs-list">
+            <p className="rv">{project.approach.body}</p>
+            <ul className="cs-list rv">
               {project.approach.deliverables.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -149,14 +150,18 @@ export default async function CaseStudyPage({
 
       <section className="cs-sec wrap">
         <div className="inner-w cs-split">
-          <div className="cs-text rv">
-            <p className="cs-label">{labels.outcome}</p>
-            <h2 className="disp">
-              <Rich text={project.outcome.title} />
+          <div className="cs-text">
+            <p className="cs-label rv">{labels.outcome}</p>
+            <h2 className="disp rv words">
+              <Words text={project.outcome.title} />
             </h2>
             <ul className="promises">
-              {project.outcome.items.map((item) => (
-                <li key={item.title}>
+              {project.outcome.items.map((item, i) => (
+                <li
+                  key={item.title}
+                  className="rv"
+                  style={{ "--dl": `${i * 80}ms` } as CSSProperties}
+                >
                   <h3 className="disp">{item.title}</h3>
                   <p>{item.body}</p>
                 </li>

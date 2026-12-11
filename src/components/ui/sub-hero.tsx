@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowLeft } from "./icons";
-import { Rich } from "./rich";
+import { Words } from "./words";
 
 const delay = (ms: number) => ({ "--dl": `${ms}ms` }) as CSSProperties;
 
@@ -36,8 +36,8 @@ export function SubHero({
         ) : (
           kicker && <span className="s-kick intro">{kicker}</span>
         )}
-        <h1 className="s-h1 disp intro" style={delay(120)}>
-          <Rich text={title} />
+        <h1 className="s-h1 disp intro words" style={delay(120)}>
+          <Words text={title} />
         </h1>
         {lede && (
           <p className="lede intro" style={delay(240)}>

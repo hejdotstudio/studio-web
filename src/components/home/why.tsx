@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
-import { Rich } from "@/components/ui/rich";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { Words } from "@/components/ui/words";
 
 /** "A partner, not a supplier": three plain promises in a row, no cards, no icons. */
 export function Why({ copy }: { copy: Dictionary["home"]["why"] }) {
@@ -8,8 +8,8 @@ export function Why({ copy }: { copy: Dictionary["home"]["why"] }) {
     <section className="n-sec wrap">
       <div className="inner-w">
         <header className="n-head left">
-          <h2 className="n-h2 disp rv">
-            <Rich text={copy.title} />
+          <h2 className="n-h2 disp rv words">
+            <Words text={copy.title} />
           </h2>
           <p className="n-sub rv">{copy.sub}</p>
         </header>

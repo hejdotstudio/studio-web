@@ -239,14 +239,77 @@ dd {
 .js .rv {
   opacity: 0;
   translate: 0 28px;
+  /* A light blur that focuses as it lands. Kept small: blurring big cards is costly. */
+  filter: blur(4px);
   transition:
     opacity 700ms cubic-bezier(0.4, 0, 0.2, 1),
+    filter 900ms var(--ease-reveal),
     translate 1300ms var(--ease-reveal);
   transition-delay: var(--dl, 0ms);
 }
 .js .rv[data-in] {
   opacity: 1;
   translate: 0 0;
+  filter: none;
+}
+
+/* Headlines, word by word (Words in components/ui/words.tsx): each word fades in out of a
+   blur and a small drop, 80ms after the one before. The blur and drop are in em, so they
+   scale with the type. The headline itself stays put; only its words move. */
+.w {
+  display: inline-block;
+  /* Room for the blur and for accents and tails (given back, so lines don't move). */
+  padding: 0.12em 0.06em 0.22em;
+  margin: -0.12em -0.06em -0.22em;
+}
+.js .rv.words,
+.js .intro.words {
+  opacity: 1;
+  translate: none;
+  filter: none;
+  transition: none;
+  animation: none;
+}
+.js .rv.words .w {
+  opacity: 0;
+  translate: 0 0.24em;
+  filter: blur(0.14em);
+  transition:
+    opacity 650ms cubic-bezier(0.4, 0, 0.2, 1),
+    filter 850ms var(--ease-reveal),
+    translate 1100ms var(--ease-reveal);
+  transition-delay: calc(var(--dl, 0ms) + var(--i, 0) * 80ms);
+}
+.js .rv.words[data-in] .w {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+}
+/* Page titles do the same on load. */
+.js .intro.words .w {
+  opacity: 0;
+  translate: 0 0.24em;
+  filter: blur(0.14em);
+  animation:
+    word-fade 650ms cubic-bezier(0.4, 0, 0.2, 1) forwards,
+    word-focus 850ms var(--ease-reveal) forwards,
+    word-rise 1100ms var(--ease-reveal) forwards;
+  animation-delay: calc(var(--dl, 0ms) + var(--i, 0) * 80ms);
+}
+@keyframes word-fade {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes word-focus {
+  to {
+    filter: none;
+  }
+}
+@keyframes word-rise {
+  to {
+    translate: 0 0;
+  }
 }
 .js .intro {
   opacity: 0;
@@ -279,8 +342,71 @@ dd {
   }
 }
 /* Intros wait while a page transition swaps the page. */
-html[data-transitioning] .intro {
+html[data-transitioning] .intro,
+html[data-transitioning] .intro .w {
   animation-play-state: paused;
+}
+
+/* Where the browser can tie animation to scrolling (Chrome, Edge, Safari 26), reveals follow
+   the scroll instead of playing once: scroll slowly and they come in slowly, scroll back and
+   they go back. Distances are in vh from the moment an element's top comes up past the
+   bottom of the screen, so tall and short elements land at the same point. Everything is
+   in by the time its top is 56% down the screen. Other browsers keep the timed reveals. */
+@supports (animation-timeline: view()) {
+  /* Blocks only fade and rise here: a blur redrawn on every scrolled frame is too costly on
+     big cards and photos. Headlines keep theirs. */
+  .js .rv {
+    filter: none;
+    transition: none;
+    animation: rv-scrub both cubic-bezier(0.3, 0.7, 0.4, 1);
+    animation-timeline: view();
+    animation-range: cover 4vh cover 34vh;
+  }
+  .js .rv.words {
+    animation: none;
+    view-timeline: --words block;
+  }
+  /* Words take the headline's scroll position (not their own, which their drop would
+     shift), each starting 2vh after the one before, up to 14vh. */
+  .js .rv.words .w {
+    --at: min(var(--i, 0) * 2vh, 14vh);
+    transition: none;
+    animation: word-scrub both cubic-bezier(0.3, 0.7, 0.4, 1);
+    animation-timeline: --words;
+    animation-range: cover calc(4vh + var(--at)) cover calc(30vh + var(--at));
+  }
+}
+/* The fade finishes first, then the focus (words), then the rise settles. */
+@keyframes rv-scrub {
+  0% {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes word-scrub {
+  0% {
+    opacity: 0;
+    translate: 0 0.24em;
+    filter: blur(0.14em);
+  }
+  55% {
+    opacity: 1;
+  }
+  75% {
+    filter: none;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    filter: none;
+  }
 }
 @keyframes fade-in {
   from {
@@ -971,7 +1097,9 @@ a.s-kick:active,
 .hb {
   position: relative;
   min-height: 100svh;
-  overflow: hidden;
+  /* Clipped at the sides only: the soft light carries on below the hero and fades out
+     behind the journey's inset card, instead of stopping at a hard line. */
+  overflow-x: clip;
   isolation: isolate;
   display: grid;
   place-items: center;
@@ -1845,7 +1973,9 @@ a.n-shot:hover .win {
   color: var(--on-night);
   border-radius: calc(40px * var(--rk)) calc(40px * var(--rk)) 0 0;
   corner-shape: squircle;
-  overflow: hidden;
+  /* clip, not hidden: hidden makes this a scroll container, and the scroll-linked
+     reveals inside would follow it (it never scrolls) instead of the page. */
+  overflow: clip;
   isolation: isolate;
 }
 .finale::after {
@@ -1864,7 +1994,9 @@ a.n-shot:hover .win {
 }
 .n-cta {
   position: relative;
-  overflow: hidden;
+  /* clip, not hidden: hidden makes this a scroll container, and the scroll-linked
+     reveals inside would follow it (it never scrolls) instead of the page. */
+  overflow: clip;
   isolation: isolate;
   text-align: center;
   padding-block: calc(var(--sec) * 1.1);
@@ -2406,7 +2538,9 @@ a.s-kick:hover {
 /* ---------- Contact ---------- */
 .c-page {
   position: relative;
-  overflow: hidden;
+  /* clip, not hidden: hidden makes this a scroll container, and the scroll-linked
+     reveals inside would follow it (it never scrolls) instead of the page. */
+  overflow: clip;
   isolation: isolate;
   padding-top: calc(env(safe-area-inset-top, 0px) + 150px);
   padding-bottom: var(--sec);
@@ -3115,7 +3249,9 @@ a.s-kick:hover {
     transition: none !important;
   }
   .js .rv,
-  .js .intro {
+  .js .intro,
+  .js .rv .w,
+  .js .intro .w {
     opacity: 1;
     translate: 0 0;
     filter: none;
@@ -3132,7 +3268,9 @@ a.s-kick:hover {
     display: none !important;
   }
   .js .rv,
-  .js .intro {
+  .js .intro,
+  .js .rv .w,
+  .js .intro .w {
     opacity: 1 !important;
     translate: none !important;
     filter: none !important;

@@ -1,12 +1,12 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { Go } from "@/components/ui/go";
-import { Rich } from "@/components/ui/rich";
 import { Wordmark } from "@/components/ui/wordmark";
 import { fillLegal } from "@/content/legal";
 import { site } from "@/content/site";
 import { getI18n } from "@/i18n/server";
 import { FinaleShell } from "./finale-shell";
+import { Words } from "@/components/ui/words";
 
 /**
  * The end of every page, as one dark block: the closing call to action (left out on the
@@ -22,8 +22,8 @@ export async function Footer() {
     <FinaleShell
       cta={
         <section id="cta" className="n-cta wrap">
-          <h2 className="n-cta-h disp rv">
-            <Rich text={dict.cta.title} />
+          <h2 className="n-cta-h disp rv words">
+            <Words text={dict.cta.title} />
           </h2>
           <p className="rv">{dict.cta.body}</p>
           <div className="acts rv">

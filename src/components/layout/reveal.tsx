@@ -46,7 +46,7 @@ export function Reveal() {
           when(entry.target, () => entry.target.setAttribute("data-in", ""));
         }
       },
-      { rootMargin: "0px 0px -8% 0px" },
+      { rootMargin: "0px 0px -12% 0px" },
     );
     document
       .querySelectorAll(".rv:not([data-in])")

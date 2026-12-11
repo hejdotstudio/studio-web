@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Rich } from "@/components/ui/rich";
 import { Mail } from "@/components/ui/icons";
 import { site } from "@/content/site";
 import { alternates } from "@/i18n/metadata";
@@ -7,6 +6,7 @@ import { getI18n } from "@/i18n/server";
 import { ContactForm } from "./contact-form";
 import { CopyEmail } from "./copy-email";
 import { FaqItem } from "./faq";
+import { Words } from "@/components/ui/words";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, dict } = await getI18n();
@@ -26,10 +26,10 @@ export default async function ContactPage() {
       <div className="inner-w c-grid">
         <div>
           <h1
-            className="c-h1 disp intro"
+            className="c-h1 disp intro words"
             style={{ "--dl": "120ms" } as React.CSSProperties}
           >
-            <Rich text={copy.title} />
+            <Words text={copy.title} />
           </h1>
           <p
             className="c-lede intro"

@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 import { CreditCard } from "@/components/ui/icons";
-import { Rich } from "@/components/ui/rich";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { paymentMarks } from "./payment-marks";
+import { Words } from "@/components/ui/words";
 
 type Copy = Dictionary["home"]["services"];
 
@@ -24,8 +24,8 @@ export function Services({ copy }: { copy: Copy }) {
     <section id="services" className="n-sec wrap">
       <div className="inner-w">
         <header className="n-head">
-          <h2 className="n-h2 disp rv">
-            <Rich text={copy.title} />
+          <h2 className="n-h2 disp rv words">
+            <Words text={copy.title} />
           </h2>
         </header>
         <div className="n-grid">

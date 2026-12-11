@@ -6,6 +6,8 @@ import { SubHero } from "@/components/ui/sub-hero";
 import { founder } from "@/content/studio";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
+import { Chart, Shield, Users } from "@/components/ui/icons";
+import { Promises } from "@/components/ui/promises";
 import { Words } from "@/components/ui/words";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,7 +27,6 @@ export default async function AboutPage() {
     <>
       <SubHero title={copy.title} lede={copy.lede} />
 
-      {/* The founder. */}
       <section className="n-sec wrap">
         <div className="inner-w">
           <article className="n-card ab-founder rv">
@@ -36,6 +37,7 @@ export default async function AboutPage() {
                   alt={founder.name}
                   fill
                   sizes="(min-width: 900px) 380px, 100vw"
+                  loading="eager"
                 />
               </div>
             ) : (
@@ -57,7 +59,6 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* How a partnership runs: four steps along a line. */}
       <section className="wrap">
         <div className="inner-w">
           <header className="n-head left">
@@ -81,7 +82,6 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* What we believe. */}
       <section className="n-sec wrap">
         <div className="inner-w">
           <header className="n-head left">
@@ -89,22 +89,10 @@ export default async function AboutPage() {
               <Words text={copy.beliefs.title} />
             </h2>
           </header>
-          <ul className="promises">
-            {copy.beliefs.items.map((item, i) => (
-              <li
-                key={item.title}
-                className="rv"
-                style={{ "--dl": `${i * 80}ms` } as CSSProperties}
-              >
-                <h3 className="disp">{item.title}</h3>
-                <p>{item.body}</p>
-              </li>
-            ))}
-          </ul>
+          <Promises items={copy.beliefs.items} icons={[Users, Chart, Shield]} />
         </div>
       </section>
 
-      {/* The name. */}
       <section className="ab-name wrap" style={{ paddingTop: 0 }}>
         <div className="inner-w">
           <p className="disp rv words">

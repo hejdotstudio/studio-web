@@ -40,7 +40,8 @@ export async function sendEnquiry(
     {
       from: site.email.from.notification,
       to: site.email.sales,
-      replyTo: `${enquiry.name} <${enquiry.email}>`,
+      // Quoted, without quotes or brackets of its own, so a name can't add an address.
+      replyTo: `"${enquiry.name.replace(/["<>\\]/g, "")}" <${enquiry.email}>`,
       subject: `${process.env.SITE_ENV === "staging" ? "[staging] " : ""}New enquiry: ${enquiry.name}${enquiry.company ? `, ${enquiry.company}` : ""} (${services})`,
       ...(await renderEmail(<EnquiryNotification enquiry={enquiry} />)),
       tags: [{ name: "type", value: "enquiry-notification" }],

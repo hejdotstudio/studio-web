@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# hej.studio
 
-## Getting Started
+The website of Hej Studio, a studio in Ostrava for websites, e-shops and marketing. Czech at clean URLs (`/work`), English under `/en`.
 
-First, run the development server:
+Built with Next.js 16 (App Router, Cache Components, Turbopack), React 19 and Tailwind CSS 4. Mail goes out through Resend. The design system is in [DESIGN.md](DESIGN.md).
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Before a commit:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npx tsc --noEmit && pnpm lint && pnpm format:check
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`pnpm build` and `pnpm start` run the production build locally.
 
-## Learn More
+## Environment
 
-To learn more about Next.js, take a look at the following resources:
+| Variable         | Purpose                                                                                                                |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `RESEND_API_KEY` | Sends contact-form enquiries. Without it, enquiries are printed in the terminal instead (development only).            |
+| `SITE_ENV`       | `staging` keeps a deploy out of search engines (robots.txt and `X-Robots-Tag`) and marks enquiry subjects `[staging]`. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Keep keys in `.env.local`, which is not committed. With a real key set, submitting the contact form locally sends real email to sales@hej.studio.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Where things are
 
-## Deploy on Vercel
+| Path                      | What                                                                                        |
+| ------------------------- | ------------------------------------------------------------------------------------------- |
+| `src/app/[lang]/`         | Pages; every page exists in each language                                                   |
+| `src/app/globals.css`     | Tokens and every component's styles                                                         |
+| `src/components/`         | `home/`, `layout/` (header, footer, transitions, reveals), `ui/`, `work/`, `sections/`      |
+| `src/i18n/dictionaries/`  | All copy. `en.ts` defines the shape; a missing key in `cs.ts` fails the build               |
+| `src/content/`            | Site details and socials (`site.ts`), case studies (`projects.ts`), the founder, legal text |
+| `src/emails/`, `src/lib/` | Enquiry emails (React Email) and sending them                                               |
+| `src/proxy.ts`            | Routing: Czech at clean URLs, `/cs/…` redirects there, retired languages go to English      |
+| `public/`                 | Icons, screenshots, the portrait, email images                                              |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Adding a case study
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Put the screenshots in `public/work/<slug>/`: a cover (16:10 or wider, about 2400px wide) and any extra shots.
+2. Add an entry to `src/content/projects.ts` (newest first).
+3. Add its copy under `projects["<slug>"]` in both dictionaries, with one alt text per screenshot.
+
+The case study page, the Work grid and the sitemap follow automatically.
+
+## Deploying
+
+`main` is production and `staging` is the staging deploy (set `SITE_ENV=staging` there). The site sends strict security headers and a content security policy that allows only its own origin (`next.config.ts`), so third-party scripts, fonts or embeds need a CSP change and, if they set cookies or track, a real consent banner first.

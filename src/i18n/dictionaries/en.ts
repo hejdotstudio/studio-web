@@ -1,16 +1,7 @@
 // English copy: the source every other language is translated from. The shape of this
-// object is the `Dictionary` type, so a missing or extra key in cs.ts / de.ts fails the build.
-// Plural strings use Intl.PluralRules categories (one, few, many, other); "#" is the count.
-//
+// object is the `Dictionary` type, so a missing or extra key in cs.ts fails the build.
 // Inline marks (see <Rich> in src/components/ui/rich.tsx): **bold** words in running text.
 // Headlines are plain: no italic half, no label above them.
-
-export type Plural = {
-  one: string;
-  few?: string;
-  many?: string;
-  other: string;
-};
 
 export const en = {
   meta: {
@@ -31,7 +22,6 @@ export const en = {
     getAudit: "Get a free growth audit",
     readCase: "Read the case study",
     allWork: "All work",
-    notifications: "Notifications",
     dismiss: "Dismiss",
     optional: "optional",
     privacy: "Privacy policy",

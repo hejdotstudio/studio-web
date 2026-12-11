@@ -9,6 +9,7 @@ import { SubHero } from "@/components/ui/sub-hero";
 import { getNextProject, getProject, projectMeta } from "@/content/projects";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
+import { Promises } from "@/components/ui/promises";
 import { Words } from "@/components/ui/words";
 
 // Every case study is prerendered, so letting navigation wait on params is fine.
@@ -89,7 +90,7 @@ export default async function CaseStudyPage({
               url={domain}
               sizes="(min-width: 1200px) 1100px, 100vw"
               ratio="16 / 9"
-              priority
+              preload
             />
           </div>
         </div>
@@ -155,18 +156,10 @@ export default async function CaseStudyPage({
             <h2 className="disp rv words">
               <Words text={project.outcome.title} />
             </h2>
-            <ul className="promises">
-              {project.outcome.items.map((item, i) => (
-                <li
-                  key={item.title}
-                  className="rv"
-                  style={{ "--dl": `${i * 80}ms` } as CSSProperties}
-                >
-                  <h3 className="disp">{item.title}</h3>
-                  <p>{item.body}</p>
-                </li>
-              ))}
-            </ul>
+            <Promises
+              items={project.outcome.items}
+              icons={project.outcomeIcons}
+            />
             {/* Client quote: add when the client approves one. */}
           </div>
         </div>

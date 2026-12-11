@@ -16,7 +16,9 @@ export type ContactState = {
   submittedAt?: number;
 };
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// No spaces, brackets, quotes, commas or semicolons: the address goes into mail headers.
+const EMAIL =
+  /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]+$/;
 
 // Each enquiry also emails the address typed in, so the form must not become a way to send mail
 // to strangers. Best effort: counts live in this server instance's memory and reset on deploy.
@@ -87,10 +89,12 @@ export async function submitContact(
   }
 
   // Without a client IP from the host, skip the limit rather than lump every visitor together.
+  // x-real-ip first: hosts set it themselves, while x-forwarded-for can start with whatever
+  // the client sent.
   const requestHeaders = await headers();
   const ip =
-    requestHeaders.get("x-forwarded-for")?.split(",")[0].trim() ||
-    requestHeaders.get("x-real-ip");
+    requestHeaders.get("x-real-ip") ||
+    requestHeaders.get("x-forwarded-for")?.split(",")[0].trim();
   if (ip && rateLimited(ip)) {
     return { status: "error", message: fill(messages.send, site.email.sales) };
   }

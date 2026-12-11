@@ -14,7 +14,7 @@ export function ProjectCard({
   href,
   readCase,
   wide,
-  priority,
+  preload,
   delay = 0,
 }: {
   project: Project;
@@ -22,7 +22,7 @@ export function ProjectCard({
   readCase: string;
   /** Spans both columns of the Work grid. */
   wide?: boolean;
-  priority?: boolean;
+  preload?: boolean;
   delay?: number;
 }) {
   return (
@@ -43,7 +43,7 @@ export function ProjectCard({
               : "(min-width: 1000px) 600px, 100vw"
           }
           ratio="16 / 10"
-          priority={priority}
+          preload={preload}
         />
       </span>
       <span className="n-body">

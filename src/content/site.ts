@@ -1,5 +1,4 @@
 // Global site details. Copy (motto, description, location) lives in src/i18n/dictionaries.
-// Placeholder values are marked — swap them before launch.
 
 export const site = {
   name: "Hej Studio",
@@ -22,10 +21,8 @@ export const site = {
       label: "LinkedIn",
       href: "https://www.linkedin.com/company/hejdotstudio/",
     },
-    { label: "GitHub", href: "https://github.com/hejdotstudio" },
     { label: "Instagram", href: "https://instagram.com/hejdotstudio" },
     { label: "Facebook", href: "https://www.facebook.com/hejdotstudio" },
-    { label: "X", href: "https://x.com/hejdotstudio" },
   ],
 };
 

@@ -3,7 +3,7 @@ import {
   AppWindow as LucideAppWindow,
   ArrowLeft as LucideArrowLeft,
   ArrowRight as LucideArrowRight,
-  ArrowUpRight as LucideArrowUpRight,
+  BadgeCheck,
   Building2,
   ChartLine,
   Check as LucideCheck,
@@ -12,15 +12,17 @@ import {
   CreditCard as LucideCreditCard,
   Globe as LucideGlobe,
   KeyRound,
-  Layers as LucideLayers,
   Mail as LucideMail,
   MessageCircle,
+  MessagesSquare,
+  PackageCheck,
+  ShieldCheck,
   ShoppingBag as LucideShoppingBag,
-  Tag as LucideTag,
+  SquarePen,
+  Timer as LucideTimer,
   TrendingUp as LucideTrendingUp,
   User as LucideUser,
-  Zap as LucideZap,
-  Search as LucideSearch,
+  Users as LucideUsers,
   type LucideProps,
 } from "lucide-react";
 
@@ -28,6 +30,7 @@ import {
 // never from lucide-react directly, so the set and its stroke stay consistent.
 
 type IconProps = SVGProps<SVGSVGElement>;
+export type Icon = ComponentType<IconProps>;
 
 function icon(name: string, Glyph: ComponentType<LucideProps>) {
   function Icon(props: IconProps) {
@@ -46,7 +49,6 @@ function icon(name: string, Glyph: ComponentType<LucideProps>) {
 
 export const ArrowRight = icon("ArrowRight", LucideArrowRight);
 export const ArrowLeft = icon("ArrowLeft", LucideArrowLeft);
-export const ArrowUpRight = icon("ArrowUpRight", LucideArrowUpRight);
 export const CaretDown = icon("CaretDown", ChevronDown);
 export const Check = icon("Check", LucideCheck);
 export const Mail = icon("Mail", LucideMail);
@@ -56,12 +58,15 @@ export const User = icon("User", LucideUser);
 export const Building = icon("Building", Building2);
 export const Globe = icon("Globe", LucideGlobe);
 export const Chat = icon("Chat", MessageCircle);
-export const Chart = icon("Chart", ChartLine);
-export const Tag = icon("Tag", LucideTag);
-export const Layers = icon("Layers", LucideLayers);
-export const Key = icon("Key", KeyRound);
 export const Window = icon("Window", LucideAppWindow);
 export const Bag = icon("Bag", LucideShoppingBag);
 export const Trending = icon("Trending", LucideTrendingUp);
-export const Zap = icon("Zap", LucideZap);
-export const Search = icon("Search", LucideSearch);
+export const Talk = icon("Talk", MessagesSquare);
+export const Badge = icon("Badge", BadgeCheck);
+export const Key = icon("Key", KeyRound);
+export const Users = icon("Users", LucideUsers);
+export const Chart = icon("Chart", ChartLine);
+export const Shield = icon("Shield", ShieldCheck);
+export const Package = icon("Package", PackageCheck);
+export const Timer = icon("Timer", LucideTimer);
+export const Edit = icon("Edit", SquarePen);

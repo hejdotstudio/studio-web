@@ -3,3 +3,10 @@ allowBuilds:
   esbuild: false
   sharp: false
   unrs-resolver: false
+
+# Patched versions of dev-tool dependencies flagged by `pnpm audit` (ESLint, the React Email CLI).
+overrides:
+  cross-spawn@<7.1.1: ^7.1.1
+  minimatch@>=7 <11.0.10: ^11.0.10
+  engine.io@<6.6.13: ^6.6.13
+  ws@>=8 <8.23.0: ^8.23.0

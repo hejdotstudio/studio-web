@@ -23,7 +23,6 @@ export const cs: Dictionary = {
     getAudit: "Růstový audit zdarma",
     readCase: "Přečíst případovou studii",
     allWork: "Všechny projekty",
-    notifications: "Oznámení",
     dismiss: "Zavřít",
     optional: "nepovinné",
     privacy: "Ochrana osobních údajů",

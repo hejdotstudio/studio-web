@@ -11,6 +11,7 @@
 // The case study page (/work/<slug>, in every language) and the sitemap entry follow
 // automatically. Only show real, approved work.
 
+import { Edit, Package, Timer, type Icon } from "@/components/ui/icons";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 type Screenshot = {
@@ -37,6 +38,8 @@ type ProjectMeta = {
    * bar shows after the domain (e.g. "/obchod"). Two or four look tidiest.
    */
   gallery: (Screenshot & { path?: string })[];
+  /** One icon per "what changed" item, in order. */
+  outcomeIcons: Icon[];
 };
 
 /** A project with its copy in one language. */
@@ -49,6 +52,7 @@ export const projectMeta: ProjectMeta[] = [
     year: "2026",
     url: "https://koutekbeth.cz",
     featured: true,
+    outcomeIcons: [Package, Timer, Edit],
     cover: { src: "/work/koutek-beth/cover.jpg", width: 2400, height: 1500 },
     gallery: [
       {

@@ -41,7 +41,7 @@ export default async function WorkPage() {
               href={href(`/work/${project.slug}`)}
               readCase={dict.ui.readCase}
               wide={wideFirst && i === 0}
-              priority={i === 0}
+              preload={i === 0}
               delay={(i % 2) * 80}
             />
           ))}

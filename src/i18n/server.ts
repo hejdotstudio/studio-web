@@ -16,5 +16,3 @@ export async function getI18n() {
     href: (path: string) => localizePath(locale, path),
   };
 }
-
-export type I18n = Awaited<ReturnType<typeof getI18n>>;

@@ -1,8 +1,9 @@
-import type { CSSProperties } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { Badge, Key, Talk } from "@/components/ui/icons";
+import { Promises } from "@/components/ui/promises";
 import { Words } from "@/components/ui/words";
 
-/** "A partner, not a supplier": three plain promises in a row, no cards, no icons. */
+/** "A partner, not a supplier": three promises in a row. */
 export function Why({ copy }: { copy: Dictionary["home"]["why"] }) {
   return (
     <section className="n-sec wrap">
@@ -13,18 +14,7 @@ export function Why({ copy }: { copy: Dictionary["home"]["why"] }) {
           </h2>
           <p className="n-sub rv">{copy.sub}</p>
         </header>
-        <ul className="promises">
-          {copy.items.map((item, i) => (
-            <li
-              key={item.title}
-              className="rv"
-              style={{ "--dl": `${i * 80}ms` } as CSSProperties}
-            >
-              <h3 className="disp">{item.title}</h3>
-              <p>{item.body}</p>
-            </li>
-          ))}
-        </ul>
+        <Promises items={copy.items} icons={[Talk, Badge, Key]} />
       </div>
     </section>
   );

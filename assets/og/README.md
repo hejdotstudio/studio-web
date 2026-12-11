@@ -1,6 +1,6 @@
 Fonts for the Open Graph image (`src/app/[lang]/opengraph-image.tsx`). The image renderer
 can't use the site's web fonts, so these are static WOFF files, subset to every character
-the image can show in all five languages (the hero title and its words).
+the image can show in both languages (the hero title and its words).
 
 - Instrument Serif (regular and italic), SIL Open Font License
 

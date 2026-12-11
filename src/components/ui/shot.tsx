@@ -10,7 +10,7 @@ type ShotProps = {
   sizes: string;
   /** Crop to this ratio (e.g. "16 / 9"); the top of the page stays in view. */
   ratio?: string;
-  priority?: boolean;
+  preload?: boolean;
 };
 
 /** A screenshot in a quiet browser frame. */
@@ -22,7 +22,7 @@ export function Shot({
   url,
   sizes,
   ratio,
-  priority,
+  preload,
 }: ShotProps) {
   return (
     <span className="win">
@@ -41,7 +41,7 @@ export function Shot({
         height={height}
         alt={alt}
         sizes={sizes}
-        priority={priority}
+        preload={preload}
         style={ratio ? { aspectRatio: ratio } : undefined}
       />
     </span>

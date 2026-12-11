@@ -82,7 +82,7 @@ function DisplayFont() {
   return <style>{css}</style>;
 }
 
-/** Labels are mono and uppercase, like the eyebrows on the site. */
+/** Labels are mono and uppercase, like the footer's column titles. */
 export function Label({ children }: { children: ReactNode }) {
   return (
     <Text className="m-0 font-mono text-[11px] leading-[16px] tracking-[0.08em] text-dim uppercase">
@@ -144,7 +144,7 @@ export function Row({
   );
 }
 
-/** A white card with a hairline, like the cards on the site. */
+/** A card with a hairline, like the cards on the site. */
 export function Card({ children }: { children: ReactNode }) {
   return (
     <Section className="rounded-[20px] border border-solid border-line bg-card px-[24px] pt-[4px] pb-[4px]">

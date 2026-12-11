@@ -14,9 +14,6 @@ import { Words } from "@/components/ui/words";
  */
 export async function Footer() {
   const { dict, href } = await getI18n();
-  const socials = site.socials.filter((s) =>
-    ["Instagram", "LinkedIn", "Facebook"].includes(s.label),
-  );
 
   return (
     <FinaleShell
@@ -74,7 +71,7 @@ export async function Footer() {
                 <li>
                   <a href={`mailto:${site.email.sales}`}>{site.email.sales}</a>
                 </li>
-                {socials.map((social) => (
+                {site.socials.map((social) => (
                   <li key={social.label}>
                     <a href={social.href} target="_blank" rel="noreferrer">
                       {social.label}

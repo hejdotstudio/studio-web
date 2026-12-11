@@ -1,8 +1,8 @@
 import type { Locale } from "../config";
 import { cs } from "./cs";
-import { en, type Dictionary, type Plural } from "./en";
+import { en, type Dictionary } from "./en";
 
-export type { Dictionary, Plural };
+export type { Dictionary };
 
 // Czech typography keeps one-letter prepositions and conjunctions on the same line as the
 // next word ("v Ostravě", not "v⏎Ostravě"), so the spaces after them become non-breaking.

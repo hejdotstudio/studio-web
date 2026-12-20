@@ -7,6 +7,7 @@ import { Process } from "@/components/sections/process";
 import { ProjectCard } from "@/components/sections/project-card";
 import { ServicePanels } from "@/components/sections/service-panels";
 import { Go } from "@/components/ui/go";
+import { ScrollWords } from "@/components/ui/scroll-words";
 import { postsIn } from "@/content/posts";
 import { getProjects } from "@/content/projects";
 import { getServices } from "@/content/services";
@@ -55,7 +56,7 @@ export default async function Home() {
           <Label id="intro">{home.intro.label}</Label>
           <div className="intro-grid">
             <div className="intro-txt">
-              <p className="statement rv">{home.intro.text}</p>
+              <ScrollWords className="statement" text={home.intro.text} />
               <div className="person rv">
                 <div>
                   <b>{founder.name}</b>

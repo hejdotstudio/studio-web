@@ -24,13 +24,35 @@ type ServiceMeta = {
   faq: number[];
   /** Projects (projects.ts slugs) that show this service. */
   work: string[];
+  /** One card illustration (public/art/gets/{name}.webp) per `includes` item, in order. */
+  art: string[];
 };
 
 export const serviceMeta: Record<ServiceSlug, ServiceMeta> = {
-  websites: { formChoice: 0, faq: [0, 2, 3], work: ["koutek-beth"] },
-  "online-shops": { formChoice: 1, faq: [0, 2, 3], work: ["koutek-beth"] },
-  marketing: { formChoice: 2, faq: [0, 1, 4], work: [] },
-  seo: { formChoice: 3, faq: [0, 1, 4], work: ["koutek-beth"] },
+  websites: {
+    formChoice: 0,
+    faq: [0, 2, 3],
+    work: ["koutek-beth"],
+    art: ["web-custom", "web-fast", "web-words", "web-google", "web-edit"],
+  },
+  "online-shops": {
+    formChoice: 1,
+    faq: [0, 2, 3],
+    work: ["koutek-beth"],
+    art: ["shop-pay", "shop-ship", "shop-filter", "shop-emails", "shop-add"],
+  },
+  marketing: {
+    formChoice: 2,
+    faq: [0, 1, 4],
+    work: [],
+    art: ["mkt-ads", "mkt-social", "mkt-emails", "report"],
+  },
+  seo: {
+    formChoice: 3,
+    faq: [0, 1, 4],
+    work: ["koutek-beth"],
+    art: ["seo-hosting", "seo-changes", "seo-climb", "report"],
+  },
 };
 
 export type Service = Dictionary["services"]["items"][ServiceSlug] & {

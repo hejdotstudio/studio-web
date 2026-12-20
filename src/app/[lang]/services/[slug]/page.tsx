@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaqList } from "@/components/sections/faq-list";
 import { Label } from "@/components/sections/label";
 import { PageHead } from "@/components/sections/page-head";
+import { Process } from "@/components/sections/process";
 import { headArt } from "@/content/art";
 import { ProjectCard } from "@/components/sections/project-card";
 import { Go } from "@/components/ui/go";
-import { ArrowRight, Check } from "@/components/ui/icons";
+import { ArrowRight } from "@/components/ui/icons";
+import { ScrollWords } from "@/components/ui/scroll-words";
 import { getProject } from "@/content/projects";
 import { getServices, isServiceSlug, serviceSlugs } from "@/content/services";
 import { alternates } from "@/i18n/metadata";
@@ -67,35 +70,48 @@ export default async function ServicePage({
         </div>
       </PageHead>
 
-      <section className="sec" aria-labelledby="includes">
-        <div className="wrap split">
-          <h2 id="includes" className="h2">
-            {copy.includes}
-          </h2>
-          <ul className="checks">
-            {service.includes.map((item) => (
-              <li key={item} className="rv">
-                <i aria-hidden>
-                  <Check />
-                </i>
-                {item}
+      <section className={`gets t${index}`} aria-labelledby="includes">
+        <div className="wrap">
+          <div className="gets-head">
+            <h2 id="includes" className="h2">
+              {copy.includes}
+            </h2>
+            <p className="gets-short">{service.short}</p>
+          </div>
+          <ul className={`gets-grid n${service.includes.length}`}>
+            {service.includes.map((item, i) => (
+              <li key={item} className="get rv">
+                <span className="get-n" aria-hidden>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {service.art[i] && (
+                  <Image
+                    className="get-art"
+                    src={`/art/gets/${service.art[i]}.webp`}
+                    alt=""
+                    width={1200}
+                    height={800}
+                    sizes="(min-width: 900px) 46vw, (min-width: 560px) 50vw, 100vw"
+                  />
+                )}
+                <h3>{item}</h3>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="sec tinted" aria-labelledby="price">
-        <div className="wrap split">
-          <h2 id="price" className="h2">
-            {copy.price}
-          </h2>
-          <div className="price rv">
-            <p>{service.price}</p>
-            <Go href={contact}>{service.cta}</Go>
-          </div>
+      <section className="price-band" aria-labelledby="price">
+        <div className="wrap">
+          <Label id="price">{copy.price}</Label>
+          <ScrollWords className="price-say" text={service.price} />
+          <Go href={contact} tone="sun">
+            {service.cta}
+          </Go>
         </div>
       </section>
+
+      <Process copy={dict.home.process} />
 
       {project && (
         <section className="sec" aria-labelledby="related">
@@ -120,20 +136,34 @@ export default async function ServicePage({
       <section className="sec others" aria-labelledby="others">
         <div className="wrap">
           <Label id="others">{copy.others}</Label>
-          <ul className="other-list">
-            {services
-              .filter((other) => other.slug !== slug)
-              .map((other) => (
-                <li key={other.slug}>
+          <ul className="other-cards">
+            {services.map((other, i) =>
+              other.slug === slug ? null : (
+                <li key={other.slug} className="rv">
                   <Link href={href(`/services/${other.slug}`)}>
-                    <b>{other.name}</b>
-                    <span>{other.short}</span>
-                    <i aria-hidden>
-                      <ArrowRight />
-                    </i>
+                    <span className="other-art">
+                      <Image
+                        src={`/art/${other.slug}.jpg`}
+                        alt=""
+                        width={1440}
+                        height={1800}
+                        sizes="(min-width: 800px) 30vw, 92vw"
+                      />
+                    </span>
+                    <span className="other-n" aria-hidden>
+                      ({String(i + 1).padStart(2, "0")})
+                    </span>
+                    <b>
+                      {other.name}
+                      <i aria-hidden>
+                        <ArrowRight />
+                      </i>
+                    </b>
+                    <span className="other-short">{other.short}</span>
                   </Link>
                 </li>
-              ))}
+              ),
+            )}
           </ul>
         </div>
       </section>

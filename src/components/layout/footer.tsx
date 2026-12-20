@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
-import Image from "next/image";
 import Link from "next/link";
+import { City } from "@/components/ui/city";
 import { Go } from "@/components/ui/go";
 import { Wordmark } from "@/components/ui/wordmark";
 import { fillLegal } from "@/content/legal";
@@ -44,14 +44,7 @@ export async function Footer() {
             </div>
           </section>
         </FooterCta>
-        <Image
-          className="foot-city"
-          src="/art/ostrava.jpg"
-          alt=""
-          width={3000}
-          height={1286}
-          sizes="100vw"
-        />
+        <City className="foot-city" />
       </div>
 
       <div className="foot-night">

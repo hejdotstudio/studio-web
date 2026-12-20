@@ -4,7 +4,7 @@
 
 export const en = {
   meta: {
-    title: "Hej Studio · Websites, online shops and marketing",
+    title: "Hej Studio | Websites, online shops and marketing",
     description:
       "Hej Studio designs websites, builds online shops and runs marketing for startups and small firms across Czechia, and stays on after launch. Ostrava.",
   },
@@ -39,7 +39,7 @@ export const en = {
 
   nav: {
     services: "Services",
-    work: "Work",
+    work: "Case studies",
     about: "Studio",
     blog: "Blog",
     contact: "Contact",
@@ -132,7 +132,7 @@ export const en = {
     includes: "What you get.",
     price: "How we charge.",
     faq: "Good to know.",
-    related: "From our work.",
+    related: "From our case studies.",
     others: "We also do.",
     items: {
       websites: {
@@ -225,8 +225,8 @@ export const en = {
       "Illustration: the blast furnaces, Bolt Tower and gasholder of Dolní Vítkovice at dusk",
     metaDescription:
       "Websites, online shops and marketing by Hej Studio, and how we work with our partners.",
-    label: "(work)",
-    title: "Our work.",
+    label: "(case studies)",
+    title: "Case studies.",
     lede: "A few projects, done properly. We’d rather show one thing we’re proud of than ten we aren’t.",
     next: {
       title: "The next one could be yours.",
@@ -240,8 +240,19 @@ export const en = {
     services: "What we did",
     platform: "Built on",
     visit: "Visit the site",
-    outcome: "What changed.",
-    next: "Next project",
+    outcome: "(what changed)",
+    next: "(next case study)",
+    about: "(about the project)",
+    brand: "(colour and type)",
+    headings: "Headings",
+    text: "Text",
+    web: "(the shop)",
+    mobile: "(on the phone)",
+    contact: {
+      label: "(contact)",
+      title: "Where shall we take yours?",
+      body: "Tell us what you sell and where you want to be in six months. Viktor reads every enquiry himself.",
+    },
   },
 
   about: {
@@ -480,9 +491,15 @@ export const en = {
       ],
       challenge: {
         title: "A shop that feels like the cards themselves.",
+        body: "Koutek Beth makes cards with tasks and activities for children from age 2: for trips, for the outdoors and for cosy moments at home. Every set comes as a PDF to download or printed and laminated, ready to post.",
+      },
+      look: {
+        title: "Forest green, warm cream and a round typeface that smiles.",
+        sample: "Less planning, more time together.",
       },
       approach: {
         title: "Built for parents in a hurry.",
+        body: "Sets are sorted by age, the PDF is there to download straight after payment, and the whole shop is just as easy on a phone.",
       },
       outcome: [
         "Orders run themselves.",
@@ -496,6 +513,12 @@ export const en = {
         gallery: [
           "Koutek Beth: the shop, sorted by age",
           "Koutek Beth: favourite card sets",
+        ],
+        // One per phone screen in projects.ts, in the same order.
+        phones: [
+          "Koutek Beth on a phone: the home page",
+          "Koutek Beth on a phone: card sets for children from age 4",
+          "Koutek Beth on a phone: a blog post",
         ],
       },
     },

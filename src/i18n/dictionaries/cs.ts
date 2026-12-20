@@ -6,7 +6,7 @@ import type { Dictionary } from "./en";
 
 export const cs: Dictionary = {
   meta: {
-    title: "Hej Studio · Weby, e-shopy a marketing",
+    title: "Hej Studio | Weby, e-shopy a marketing",
     description:
       "Hej Studio navrhuje weby, staví e-shopy a dělá marketing pro startupy a malé firmy z celého Česka a zůstává s nimi i po spuštění. Ostrava.",
   },
@@ -41,7 +41,7 @@ export const cs: Dictionary = {
 
   nav: {
     services: "Služby",
-    work: "Práce",
+    work: "Případovky",
     about: "Studio",
     blog: "Blog",
     contact: "Kontakt",
@@ -134,7 +134,7 @@ export const cs: Dictionary = {
     includes: "Co dostanete.",
     price: "Jak účtujeme.",
     faq: "Dobré vědět.",
-    related: "Z naší práce.",
+    related: "Z případovek.",
     others: "Děláme taky.",
     items: {
       websites: {
@@ -229,8 +229,8 @@ export const cs: Dictionary = {
       "Ilustrace: vysoké pece, Bolt Tower a plynojem v Dolních Vítkovicích za soumraku",
     metaDescription:
       "Weby, e-shopy a marketing od Hej Studia a to, jak s partnery pracujeme.",
-    label: "(práce)",
-    title: "Naše práce.",
+    label: "(případovky)",
+    title: "Případovky.",
     lede: "Pár projektů, udělaných pořádně. Raději ukážeme jednu věc, na kterou jsme hrdí, než deset, na které ne.",
     next: {
       title: "Další můžete být vy.",
@@ -244,8 +244,19 @@ export const cs: Dictionary = {
     services: "Co jsme dělali",
     platform: "Postaveno na",
     visit: "Navštívit web",
-    outcome: "Co se změnilo.",
-    next: "Další projekt",
+    outcome: "(co se změnilo)",
+    next: "(další případovka)",
+    about: "(o projektu)",
+    brand: "(barva a písmo)",
+    headings: "Nadpisy",
+    text: "Text",
+    web: "(e-shop)",
+    mobile: "(na mobilu)",
+    contact: {
+      label: "(kontakt)",
+      title: "Kam posuneme ten váš?",
+      body: "Napište nám, co prodáváte a kde chcete být za půl roku. Viktor čte každou poptávku sám.",
+    },
   },
 
   about: {
@@ -485,9 +496,15 @@ export const cs: Dictionary = {
       ],
       challenge: {
         title: "E-shop, který působí jako kartičky samotné.",
+        body: "Koutek Beth tvoří kartičky s úkoly a aktivitami pro děti od 2 let: na výlety, do přírody i na chvíle v pohodlí domova. Každá sada je k dispozici jako PDF ke stažení, nebo vytištěná a zalaminovaná k odeslání.",
+      },
+      look: {
+        title: "Lesní zelená, teplá krémová a kulaté písmo, které se usmívá.",
+        sample: "Méně vymýšlení, více společných zážitků.",
       },
       approach: {
         title: "Pro rodiče, kteří spěchají.",
+        body: "Sady jsou seřazené podle věku, PDF je ke stažení hned po zaplacení a celý e-shop se stejně pohodlně používá i na telefonu.",
       },
       outcome: [
         "Objednávky běží samy.",
@@ -499,6 +516,11 @@ export const cs: Dictionary = {
         gallery: [
           "Koutek Beth: e-shop seřazený podle věku",
           "Koutek Beth: oblíbené sady kartiček",
+        ],
+        phones: [
+          "Koutek Beth na telefonu: úvodní stránka",
+          "Koutek Beth na telefonu: sady pro děti od 4 let",
+          "Koutek Beth na telefonu: článek z blogu",
         ],
       },
     },

@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Label } from "@/components/sections/label";
 import { PageHead } from "@/components/sections/page-head";
-import { ProjectCard } from "@/components/sections/project-card";
+import { brandStyle, ProjectCard } from "@/components/sections/project-card";
 import { Clip } from "@/components/ui/clip";
 import { Go } from "@/components/ui/go";
+import { Phone } from "@/components/ui/phone";
 import { plain } from "@/components/ui/rich";
+import { fontClass } from "@/content/project-fonts";
 import { getNextProject, getProject, projectMeta } from "@/content/projects";
+import { founder } from "@/content/studio";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
 
@@ -42,10 +46,10 @@ export default async function CaseStudyPage({
   const next = getNextProject(dict, slug);
   const labels = dict.caseStudy;
   const domain = project.url.replace("https://", "");
-  const chapters = [project.challenge.title, project.approach.title];
+  const { brand } = project;
 
   return (
-    <>
+    <div className="case-page" style={brandStyle(brand)}>
       <PageHead
         label={dict.work.label}
         title={project.title}
@@ -99,8 +103,15 @@ export default async function CaseStudyPage({
         </figure>
       </div>
 
-      <section className="sec" aria-label={project.title}>
+      <section className="sec case-about" aria-labelledby="about">
         <div className="wrap">
+          <Label as="p">{labels.about}</Label>
+          <div className="case-two">
+            <h2 id="about" className="h2 rv">
+              {project.challenge.title}
+            </h2>
+            <p className="case-body rv">{project.challenge.body}</p>
+          </div>
           <ul className="fact-cards">
             {project.facts.map((fact) => (
               <li key={fact.title} className="rv">
@@ -112,36 +123,107 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      {project.gallery.map((shot, i) => (
-        <section
-          key={shot.src}
-          className={i % 2 ? "sec chapter flip" : "sec chapter"}
-        >
-          <div className="wrap chapter-in">
-            <h2 className="h2 rv">{chapters[i] ?? ""}</h2>
-            <figure className="frame rv">
-              <div className="frame-bar" aria-hidden>
-                <i />
-                <i />
-                <i />
-                <span>
-                  {domain}
-                  {shot.path ?? ""}
-                </span>
+      <section className="sec tinted case-brand" aria-labelledby="brand">
+        <div className="wrap">
+          <Label as="p">{labels.brand}</Label>
+          <h2 id="brand" className="h2 case-brand-title rv">
+            {project.look.title}
+          </h2>
+          <div className="case-brand-grid">
+            <ul className="swatches" aria-label={labels.brand}>
+              {brand.swatches.map((hex, i) => (
+                <li
+                  key={hex}
+                  style={{ "--c": hex, "--i": i } as CSSProperties}
+                  className={isLight(hex) ? "light" : undefined}
+                >
+                  <span>{hex}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="specimens">
+              <div className={`specimen rv ${fontClass(brand.fonts.headings)}`}>
+                <p className="specimen-meta">
+                  {labels.headings} <span>{brand.fonts.headings}</span>
+                </p>
+                <p className="specimen-aa" aria-hidden>
+                  Aa
+                </p>
+                <p className="specimen-line">{project.look.sample}</p>
               </div>
-              <div className="frame-shot">
-                <Image
-                  src={shot.src}
-                  alt={project.alts.gallery[i]}
-                  width={shot.width}
-                  height={shot.height}
-                  sizes="(min-width: 900px) 58vw, 94vw"
-                />
+              <div className={`specimen rv ${fontClass(brand.fonts.text)}`}>
+                <p className="specimen-meta">
+                  {labels.text} <span>{brand.fonts.text}</span>
+                </p>
+                <p className="specimen-aa" aria-hidden>
+                  Aa
+                </p>
+                <p className="specimen-abc" aria-hidden>
+                  AÁBCČDĎEÉĚFGHIÍJKLMNŇOÓPQRŘSŠTŤUÚŮVWXYÝZŽ
+                  <br />
+                  aábcčdďeéěfghiíjklmnňoópqrřsštťuúůvwxyýzž 0123456789
+                </p>
               </div>
-            </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {project.gallery.length > 0 && (
+        <section className="sec case-web" aria-label={labels.web}>
+          <div className="wrap">
+            <Label as="p">{labels.web}</Label>
+            <div className="case-shots">
+              {project.gallery.map((shot, i) => (
+                <figure key={shot.src} className="frame case-shot">
+                  <div className="frame-bar" aria-hidden>
+                    <i />
+                    <i />
+                    <i />
+                    <span>
+                      {domain}
+                      {shot.path ?? ""}
+                    </span>
+                  </div>
+                  <div className="frame-shot">
+                    <Image
+                      src={shot.src}
+                      alt={project.alts.gallery[i]}
+                      width={shot.width}
+                      height={shot.height}
+                      sizes="(min-width: 900px) 62vw, 94vw"
+                    />
+                  </div>
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
-      ))}
+      )}
+
+      {project.phones.length > 0 && (
+        <section className="case-mobile" aria-labelledby="mobile">
+          <div className="wrap">
+            <Label as="p">{labels.mobile}</Label>
+            <div className="case-two">
+              <h2 id="mobile" className="h2 rv">
+                {project.approach.title}
+              </h2>
+              <p className="case-body rv">{project.approach.body}</p>
+            </div>
+            <div className="phones">
+              {project.phones.map((shot, i) => (
+                <Phone
+                  key={shot.src}
+                  {...shot}
+                  alt={project.alts.phones[i]}
+                  scroll
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="outcome" aria-labelledby="outcome">
         <div className="wrap">
@@ -154,6 +236,38 @@ export default async function CaseStudyPage({
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="sec" aria-labelledby="case-contact">
+        <div className="wrap">
+          <Label as="p">{labels.contact.label}</Label>
+          <div className="case-contact rv">
+            <div>
+              <h2 id="case-contact" className="h2">
+                {labels.contact.title}
+              </h2>
+              <p>{labels.contact.body}</p>
+              <Go href={href("/contact")} tone="sun">
+                {dict.ui.startProject}
+              </Go>
+            </div>
+            {founder.photo && (
+              <figure>
+                <Image
+                  src={founder.photo}
+                  alt={founder.name}
+                  width={800}
+                  height={1000}
+                  sizes="(min-width: 800px) 22vw, 60vw"
+                />
+                <figcaption>
+                  <b>{founder.name}</b>
+                  {dict.about.founder.role}
+                </figcaption>
+              </figure>
+            )}
+          </div>
         </div>
       </section>
 
@@ -170,6 +284,12 @@ export default async function CaseStudyPage({
           </div>
         </section>
       )}
-    </>
+    </div>
   );
+}
+
+/** Whether a #rrggbb colour is light enough to want dark text on it. */
+function isLight(hex: string) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return 0.299 * r + 0.587 * g + 0.114 * b > 150;
 }

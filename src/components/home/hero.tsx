@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { City } from "@/components/ui/city";
 import { Go } from "@/components/ui/go";
 import type { Dictionary } from "@/i18n/dictionaries";
 
@@ -9,7 +9,6 @@ import type { Dictionary } from "@/i18n/dictionaries";
  * ridge, the far panel blocks, the landmarks and the dark rooftops. As you scroll, the far
  * ones lag behind the near ones, so the city gains depth.
  */
-const LAYERS = ["0-ridge.jpg", "1-far.webp", "2-mid.webp", "3-front.webp"];
 
 export function Hero({
   copy,
@@ -34,20 +33,7 @@ export function Hero({
           </Go>
         </div>
       </div>
-      <div className="hero-city" role="img" aria-label={alt}>
-        {LAYERS.map((file, i) => (
-          <Image
-            key={file}
-            className={`hero-layer l${i}`}
-            src={`/art/hero/${file}`}
-            alt=""
-            fill
-            sizes="100vw"
-            loading="eager"
-            fetchPriority={i >= 2 ? "high" : "auto"}
-          />
-        ))}
-      </div>
+      <City className="hero-city" label={alt} priority />
     </section>
   );
 }

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { ScrollWords } from "@/components/ui/scroll-words";
 import { Label } from "./label";
 
 // One illustration per step, in the order of the steps (public/art/steps): the call, the
@@ -16,7 +17,7 @@ export function Process({ copy }: { copy: Dictionary["home"]["process"] }) {
     <section className="process" aria-labelledby="process">
       <div className="wrap">
         <Label id="process">{copy.label}</Label>
-        <p className="process-title rv">{copy.title}</p>
+        <ScrollWords className="process-title" text={copy.title} />
         <ol className="steps">
           {copy.steps.map((step, i) => (
             <li key={step.title} className="rv">

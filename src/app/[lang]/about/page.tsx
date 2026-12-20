@@ -4,6 +4,7 @@ import { Label } from "@/components/sections/label";
 import { PageHead } from "@/components/sections/page-head";
 import { headArt } from "@/content/art";
 import { Go } from "@/components/ui/go";
+import { ScrollWords } from "@/components/ui/scroll-words";
 import { founder } from "@/content/studio";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
@@ -99,7 +100,7 @@ export default async function AboutPage() {
       <section className="sec why-hej" aria-labelledby="why-hej">
         <div className="wrap">
           <Label id="why-hej">{copy.name.label}</Label>
-          <p className="statement rv">{copy.name.body}</p>
+          <ScrollWords className="statement" text={copy.name.body} />
         </div>
       </section>
     </>

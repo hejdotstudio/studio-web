@@ -4,7 +4,6 @@ export const site = {
   name: "Hej Studio",
   url: "https://hej.studio",
   email: {
-    general: "info@hej.studio",
     sales: "sales@hej.studio",
     /**
      * Senders for the contact form's emails (Resend). They use mail.hej.studio so the root
@@ -15,6 +14,8 @@ export const site = {
       confirmation: "Hej Studio <studio@mail.hej.studio>",
     },
   },
+  /** The direct line to the studio. */
+  phone: { display: "+420 724 214 037", href: "tel:+420724214037" },
   timeZone: "Europe/Prague",
   socials: [
     {
@@ -28,8 +29,8 @@ export const site = {
 
 /**
  * The business behind the site: Hej Studio is the trade name of a sole trader (OSVČ).
- * Used in the footer imprint, the privacy policy and the terms. Not a VAT payer (neplátce DPH):
- * if that changes, update `footer.imprint` in the dictionaries and the terms.
+ * Used in the footer imprint and the privacy policy. Not a VAT payer (neplátce DPH):
+ * if that changes, update `footer.imprint` in the dictionaries.
  */
 export const company = {
   sample: false,
@@ -38,15 +39,24 @@ export const company = {
   id: "23206951",
   address: "Národní třída 592/16, 736 01 Havířov – Město",
   /** When the legal pages last changed (YYYY-MM-DD). Bump it with every edit. */
-  legalUpdated: "2026-12-04",
+  legalUpdated: "2026-12-20",
 };
 
-/** Main navigation. Labels come from `dict.nav`; paths are localized with `href()`. */
+/** Main navigation. Labels come from `dict.nav`; paths are localized with `href()`. The
+ * blog joins it once a post exists in that language (see src/content/posts.ts). */
 export const nav = [
-  { key: "services", path: "/#services" },
+  { key: "services", path: "/services" },
   { key: "work", path: "/work" },
   { key: "about", path: "/about" },
+  { key: "blog", path: "/blog" },
 ] as const;
 
-/** Every page, for the sitemap and language alternates. Case studies are added from projects.ts. */
-export const pages = ["/", "/work", "/about", "/contact", "/privacy", "/terms"];
+/** Every fixed page, for the sitemap. Services, case studies and posts are added by sitemap.ts. */
+export const pages = [
+  "/",
+  "/services",
+  "/work",
+  "/about",
+  "/contact",
+  "/privacy",
+];

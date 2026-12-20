@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
-import Link from "next/link";
-import type { CSSProperties } from "react";
-import { GoArrow } from "@/components/ui/go";
-import { Rich, plain } from "@/components/ui/rich";
-import { Shot } from "@/components/ui/shot";
-import { SubHero } from "@/components/ui/sub-hero";
+import { Label } from "@/components/sections/label";
+import { PageHead } from "@/components/sections/page-head";
+import { ProjectCard } from "@/components/sections/project-card";
+import { Clip } from "@/components/ui/clip";
+import { Go } from "@/components/ui/go";
+import { plain } from "@/components/ui/rich";
 import { getNextProject, getProject, projectMeta } from "@/content/projects";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
-import { Promises } from "@/components/ui/promises";
-import { Words } from "@/components/ui/words";
 
 // Every case study is prerendered, so letting navigation wait on params is fine.
 export const instant = false;
@@ -43,147 +42,131 @@ export default async function CaseStudyPage({
   const next = getNextProject(dict, slug);
   const labels = dict.caseStudy;
   const domain = project.url.replace("https://", "");
-
-  const facts = [
-    { label: labels.facts.client, value: project.client },
-    { label: labels.facts.year, value: project.year },
-    { label: labels.facts.services, value: project.services.join(", ") },
-    { label: labels.facts.platform, value: project.platform },
-  ];
+  const chapters = [project.challenge.title, project.approach.title];
 
   return (
     <>
-      <SubHero
-        back={{ href: href("/work"), label: dict.ui.allWork }}
+      <PageHead
+        label={dict.work.label}
         title={project.title}
         lede={project.lede}
-      />
+      >
+        <dl className="case-facts">
+          <div>
+            <dt>{labels.client}</dt>
+            <dd>{project.client}</dd>
+          </div>
+          <div>
+            <dt>{labels.year}</dt>
+            <dd>{project.year}</dd>
+          </div>
+          <div>
+            <dt>{labels.services}</dt>
+            <dd>{project.services.join(", ")}</dd>
+          </div>
+          <div>
+            <dt>{labels.platform}</dt>
+            <dd>{project.platform}</dd>
+          </div>
+        </dl>
+        <div className="acts">
+          <Go href={project.url} tone="sun" external>
+            {labels.visit}
+          </Go>
+        </div>
+      </PageHead>
 
-      <section className="wrap">
-        <div className="inner-w">
-          <dl className="cs-facts rv">
-            {facts.map((fact) => (
-              <div key={fact.label}>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-            <div>
-              <dt>{labels.facts.live}</dt>
-              <dd>
-                <a
-                  className="tl"
-                  href={project.url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {domain} ↗
-                </a>
-              </dd>
-            </div>
-          </dl>
-          <div className="n-shot rv">
-            <span className="halo" aria-hidden />
-            <Shot
-              {...project.cover}
+      <div className="wrap case-cover">
+        <figure className="frame">
+          <div className="frame-bar" aria-hidden>
+            <i />
+            <i />
+            <i />
+            <span>{domain}</span>
+          </div>
+          <div className="frame-shot">
+            <Image
+              src={project.cover.src}
               alt={project.alts.cover}
-              url={domain}
-              sizes="(min-width: 1200px) 1100px, 100vw"
-              ratio="16 / 9"
-              preload
+              width={project.cover.width}
+              height={project.cover.height}
+              sizes="(min-width: 1320px) 1224px, 94vw"
+              loading="eager"
+              fetchPriority="high"
             />
+            {project.clip && <Clip {...project.clip} className="frame-clip" />}
           </div>
+        </figure>
+      </div>
+
+      <section className="sec" aria-label={project.title}>
+        <div className="wrap">
+          <ul className="fact-cards">
+            {project.facts.map((fact) => (
+              <li key={fact.title} className="rv">
+                <b>{fact.title}</b>
+                <span>{fact.body}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="cs-sec wrap">
-        <div className="inner-w cs-split">
-          <div className="cs-text">
-            <p className="cs-label rv">{labels.challenge}</p>
-            <h2 className="disp rv words">
-              <Words text={project.challenge.title} />
-            </h2>
-            <p className="rv">{project.challenge.body}</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="cs-sec wrap">
-        <div className="inner-w cs-split">
-          <div className="cs-text">
-            <p className="cs-label rv">{labels.approach}</p>
-            <h2 className="disp rv words">
-              <Words text={project.approach.title} />
-            </h2>
-            <p className="rv">{project.approach.body}</p>
-            <ul className="cs-list rv">
-              {project.approach.deliverables.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {project.gallery.length > 0 && (
-        <section className="cs-sec wrap" aria-label={labels.gallery}>
-          <div className="inner-w cs-gal">
-            {project.gallery.map((shot, i) => (
-              <div
-                key={shot.src}
-                className="cs-shot rv"
-                style={{ "--dl": `${(i % 2) * 80}ms` } as CSSProperties}
-              >
-                <Shot
+      {project.gallery.map((shot, i) => (
+        <section
+          key={shot.src}
+          className={i % 2 ? "sec chapter flip" : "sec chapter"}
+        >
+          <div className="wrap chapter-in">
+            <h2 className="h2 rv">{chapters[i] ?? ""}</h2>
+            <figure className="frame rv">
+              <div className="frame-bar" aria-hidden>
+                <i />
+                <i />
+                <i />
+                <span>
+                  {domain}
+                  {shot.path ?? ""}
+                </span>
+              </div>
+              <div className="frame-shot">
+                <Image
                   src={shot.src}
+                  alt={project.alts.gallery[i]}
                   width={shot.width}
                   height={shot.height}
-                  alt={project.alts.gallery[i]}
-                  url={domain + (shot.path ?? "")}
-                  sizes="(min-width: 900px) 580px, 100vw"
-                  ratio="4 / 3"
+                  sizes="(min-width: 900px) 58vw, 94vw"
                 />
               </div>
-            ))}
+            </figure>
           </div>
         </section>
-      )}
+      ))}
 
-      <section className="cs-sec wrap">
-        <div className="inner-w cs-split">
-          <div className="cs-text">
-            <p className="cs-label rv">{labels.outcome}</p>
-            <h2 className="disp rv words">
-              <Words text={project.outcome.title} />
-            </h2>
-            <Promises
-              items={project.outcome.items}
-              icons={project.outcomeIcons}
-            />
-            {/* Client quote: add when the client approves one. */}
-          </div>
+      <section className="outcome" aria-labelledby="outcome">
+        <div className="wrap">
+          <Label id="outcome">{labels.outcome}</Label>
+          <ol className="outcome-list">
+            {project.outcome.map((line, i) => (
+              <li key={line} className="rv">
+                <span aria-hidden>({String(i + 1).padStart(2, "0")})</span>
+                {line}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       {next && (
-        <section className="cs-sec wrap">
-          <div className="inner-w">
-            <Link
-              className="n-card cs-next hover-go rv"
-              href={href(`/work/${next.slug}`)}
-            >
-              <span className="n-body">
-                <span className="eyebrow">{labels.next}</span>
-                <span className="disp cs-next-title">
-                  <Rich text={next.title} />
-                </span>
-                <span className="cs-next-sum">{next.summary}</span>
-              </span>
-              <span className="go" aria-hidden>
-                {dict.ui.readCase}
-                <GoArrow />
-              </span>
-            </Link>
+        <section className="sec" aria-labelledby="next">
+          <div className="wrap">
+            <Label id="next">{labels.next}</Label>
+            <ProjectCard
+              project={next}
+              href={href}
+              cta={dict.ui.readCase}
+              headingLevel={3}
+            />
           </div>
         </section>
       )}

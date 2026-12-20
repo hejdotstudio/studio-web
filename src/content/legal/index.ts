@@ -16,7 +16,7 @@ const tokens: Record<string, string> = {
   company: company.name,
   companyId: company.id,
   address: company.address,
-  email: site.email.general,
+  email: site.email.sales,
   site: site.url.replace("https://", ""),
 };
 

@@ -20,20 +20,18 @@ import type { Locale } from "@/i18n/config";
 // Brand tokens from src/app/globals.css. Email clients can't read CSS variables, so the
 // values are repeated here. Keep the two in step.
 const colors = {
-  paper: "#f4f6fa",
-  card: "#fbfcfe",
-  ink: "#12131a",
-  dim: "#6b6d78",
-  soft: "#9a9ca8",
-  line: "#e3e6ee",
-  cobalt: "#2747e8",
-  "cobalt-soft": "#8ea0ff",
-  night: "#0b0d17",
-  "on-night": "#f2f3f8",
-  "night-dim": "#a3a6b8",
+  sky: "#3654ea",
+  night: "#0d1647",
+  paper: "#f1f2f6",
+  white: "#ffffff",
+  sun: "#ffd35c",
+  dim: "#4b5274",
+  "on-blue": "#dde3ff",
+  "night-dim": "#a9b1d6",
+  line: "#dfe2ec",
 };
 
-// Body text uses each device's own sans (Inter isn't installed anywhere by default).
+// Body text uses each device's own sans.
 const sans = [
   "-apple-system",
   "BlinkMacSystemFont",
@@ -42,22 +40,13 @@ const sans = [
   "Arial",
   "sans-serif",
 ];
-// Headlines: Instrument Serif, served from hej.studio (Apple Mail, iOS and Outlook for
-// Mac load it); Georgia where web fonts are stripped (Gmail).
-const display = ["Instrument Serif", "Georgia", "Times New Roman", "serif"];
+// Headlines: Mona Sans Expanded, served from hej.studio (Apple Mail, iOS and Outlook for
+// Mac load it); the device's sans where web fonts are stripped (Gmail).
+const display = ["Mona Sans Expanded", ...sans];
 
 const config = {
   presets: [pixelBasedPreset],
-  theme: {
-    extend: {
-      colors,
-      fontFamily: {
-        sans,
-        display,
-        mono: ["SFMono-Regular", "Menlo", "Consolas", "monospace"],
-      },
-    },
-  },
+  theme: { extend: { colors, fontFamily: { sans, display } } },
 };
 
 // Google's subsets: basic Latin, and Latin Extended (Czech and other accented letters).
@@ -67,58 +56,29 @@ const LATIN_EXT =
   "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF";
 
 /**
- * The site's display font, served from our own domain so opening an email never contacts
- * Google. One file per subset, each limited to its characters.
+ * The site's headline font (Mona Sans at its widest), served from our own domain so
+ * opening an email never contacts Google. One file per subset.
  */
 function DisplayFont() {
-  const face = (style: "normal" | "italic", file: string, range: string) =>
-    `@font-face{font-family:"Instrument Serif";font-style:${style};font-weight:400;font-display:swap;src:url(${site.url}/email/fonts/${file}) format("woff2");unicode-range:${range};}`;
+  const face = (file: string, range: string) =>
+    `@font-face{font-family:"Mona Sans Expanded";font-style:normal;font-weight:500;font-display:swap;src:url(${site.url}/email/fonts/${file}) format("woff2");unicode-range:${range};}`;
   const css = [
-    face("normal", "instrument-serif-regular-latin-ext.woff2", LATIN_EXT),
-    face("normal", "instrument-serif-regular-latin.woff2", LATIN),
-    face("italic", "instrument-serif-italic-latin-ext.woff2", LATIN_EXT),
-    face("italic", "instrument-serif-italic-latin.woff2", LATIN),
+    face("mona-sans-expanded-500-latin-ext.woff2", LATIN_EXT),
+    face("mona-sans-expanded-500-latin.woff2", LATIN),
   ].join("");
   return <style>{css}</style>;
 }
 
-/** Labels are mono and uppercase, like the footer's column titles. */
-export function Label({ children }: { children: ReactNode }) {
+/** A section title like the site's: lowercase words in brackets over a hairline. */
+export function Label({ children }: { children: string }) {
   return (
-    <Text className="m-0 font-mono text-[11px] leading-[16px] tracking-[0.08em] text-dim uppercase">
-      {children}
+    <Text className="m-0 border-0 border-b border-solid border-night pb-[10px] font-display text-[16px] leading-[20px] font-medium text-night">
+      ({children.toLowerCase()})
     </Text>
   );
 }
 
-/**
- * A serif headline, like the site's. `soft` is the grey italic second half
- * ("Real shops. *Real customers.*").
- */
-export function Headline({
-  children,
-  soft,
-}: {
-  children: ReactNode;
-  soft?: ReactNode;
-}) {
-  return (
-    <Heading
-      as="h1"
-      className="m-0 mt-[14px] font-display text-[44px] leading-[46px] font-normal text-ink"
-    >
-      {children}
-      {soft && (
-        <>
-          {" "}
-          <span className="text-soft italic">{soft}</span>
-        </>
-      )}
-    </Heading>
-  );
-}
-
-/** One row of a summary card: a label above its value, a hairline above every row but the first. */
+/** One row of a summary card: a small label above its value, hairlines between rows. */
 export function Row({
   label,
   first,
@@ -136,41 +96,33 @@ export function Row({
           : "border-0 border-t border-solid border-line py-[14px]"
       }
     >
-      <Label>{label}</Label>
-      <Text className="m-0 mt-[6px] text-[15px] leading-[22px] whitespace-pre-wrap text-ink">
+      <Text className="m-0 text-[13px] leading-[18px] text-dim">{label}</Text>
+      <Text className="m-0 mt-[4px] text-[15px] leading-[22px] whitespace-pre-wrap text-night">
         {children}
       </Text>
     </Section>
   );
 }
 
-/** A card with a hairline, like the cards on the site. */
+/** A white card, like the cards on the site. */
 export function Card({ children }: { children: ReactNode }) {
   return (
-    <Section className="rounded-[20px] border border-solid border-line bg-card px-[24px] pt-[4px] pb-[4px]">
+    <Section className="mt-[16px] rounded-[20px] bg-white px-[24px] py-[4px]">
       {children}
     </Section>
   );
 }
 
-/** The dark closing card, like the closing block at the end of each page. */
+/** The night-blue closing card, like the footer at the end of each page. */
 export function NightCard({ children }: { children: ReactNode }) {
   return (
-    <Section className="mt-[40px] rounded-[28px] bg-night px-[28px] py-[32px] text-on-night">
-      {/* A PNG at 3× (public/email): many clients don't show SVG. */}
-      <Img
-        src={`${site.url}/email/wordmark-white.png`}
-        width="120"
-        height="24"
-        alt="hej.studio"
-        className="mb-[24px] block border-0"
-      />
+    <Section className="mt-[32px] rounded-[24px] bg-night px-[28px] py-[30px] text-white">
       {children}
     </Section>
   );
 }
 
-/** The site's primary button: an ink pill with a cobalt arrow. */
+/** The site's button: a night-blue pill with the arrow in a sun circle. */
 export function PillButton({
   href,
   children,
@@ -181,26 +133,38 @@ export function PillButton({
   return (
     <Button
       href={href}
-      className="box-border rounded-full bg-ink px-[22px] py-[13px] text-[15px] leading-[18px] font-medium text-white no-underline"
+      className="box-border rounded-full bg-night py-[8px] pr-[8px] pl-[24px] text-[15px] leading-[32px] font-medium text-white no-underline"
     >
       {children}
-      <span className="text-cobalt-soft">&nbsp;&nbsp;→</span>
+      &nbsp;&nbsp;
+      <span className="inline-block h-[32px] w-[32px] rounded-full bg-sun text-center text-[16px] leading-[32px] text-night">
+        →
+      </span>
     </Button>
   );
 }
 
 /**
- * The frame shared by every email: paper page, the hej.studio wordmark, content, then small
- * print. Like the site, sections are separated by space rather than dividers.
+ * The frame shared by every email, like a page of the site: it opens in the blue sky with
+ * the wordmark and the headline over Ostrava's skyline, the content sits on paper, and
+ * small print closes it.
  */
 export function EmailLayout({
   locale,
   preview,
+  label,
+  title,
+  soft,
   children,
   footer,
 }: {
   locale: Locale;
   preview: string;
+  /** A small line above the headline, e.g. "New enquiry". */
+  label?: string;
+  title: ReactNode;
+  /** A second half of the headline in the lighter blue. */
+  soft?: ReactNode;
   children: ReactNode;
   footer: ReactNode;
 }) {
@@ -212,21 +176,50 @@ export function EmailLayout({
           <meta name="supported-color-schemes" content="light" />
           <DisplayFont />
         </Head>
-        <Body className="m-0 bg-paper px-[12px] py-[40px] font-sans text-ink">
+        <Body className="m-0 bg-paper px-[12px] py-[32px] font-sans text-night">
           <Preview>{preview}</Preview>
-          <Container className="mx-auto max-w-[560px]">
-            <Link href={site.url} className="inline-block">
-              {/* A PNG of the wordmark at 3× (public/email): many clients don't show SVG. */}
+          <Container className="mx-auto max-w-[600px]">
+            <Section className="rounded-[28px] bg-sky">
+              <Section className="px-[32px] pt-[32px]">
+                <Link href={site.url} className="inline-block">
+                  {/* A PNG at 3× (public/email): many clients don't show SVG. */}
+                  <Img
+                    src={`${site.url}/email/wordmark-white.png`}
+                    width="122"
+                    height="24"
+                    alt="hej.studio"
+                    className="block border-0 text-[18px] font-bold text-white"
+                  />
+                </Link>
+                {label && (
+                  <Text className="m-0 mt-[36px] text-[15px] leading-[20px] text-on-blue">
+                    {label}
+                  </Text>
+                )}
+                <Heading
+                  as="h1"
+                  className={`m-0 font-display text-[34px] leading-[40px] font-medium text-white ${label ? "mt-[8px]" : "mt-[36px]"}`}
+                >
+                  {title}
+                  {soft && (
+                    <>
+                      {" "}
+                      <span className="text-on-blue">{soft}</span>
+                    </>
+                  )}
+                </Heading>
+              </Section>
+              {/* The illustrated skyline; its sky is the same blue as the band. */}
               <Img
-                src={`${site.url}/email/wordmark.png`}
-                width="140"
-                height="28"
-                alt="hej.studio"
-                className="block border-0 text-[20px] font-bold text-ink"
+                src={`${site.url}/email/city.jpg`}
+                width="600"
+                height="160"
+                alt=""
+                className="mt-[8px] block w-full rounded-b-[28px] border-0"
               />
-            </Link>
-            <Section className="mt-[48px]">{children}</Section>
-            <Section className="mt-[48px] text-[12px] leading-[18px] text-dim">
+            </Section>
+            <Section className="mt-[32px] px-[4px]">{children}</Section>
+            <Section className="mt-[40px] px-[4px] text-[12px] leading-[18px] text-dim">
               {footer}
             </Section>
           </Container>

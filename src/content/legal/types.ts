@@ -12,4 +12,4 @@ export type LegalDoc = {
   sections: { id?: string; heading: string; blocks: LegalBlock[] }[];
 };
 
-export type LegalDocs = { privacy: LegalDoc; terms: LegalDoc };
+export type LegalDocs = { privacy: LegalDoc };

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import type { CSSProperties } from "react";
-import { GoArrow } from "@/components/ui/go";
-import { Rich } from "@/components/ui/rich";
-import { SubHero } from "@/components/ui/sub-hero";
-import { ProjectCard } from "@/components/work/project-card";
+import { PageHead } from "@/components/sections/page-head";
+import { headArt } from "@/content/art";
+import { ProjectCard } from "@/components/sections/project-card";
+import { Go } from "@/components/ui/go";
 import { getProjects } from "@/content/projects";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
@@ -21,47 +19,35 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function WorkPage() {
   const { dict, href } = await getI18n();
   const copy = dict.work;
-  const projects = getProjects(dict);
-  // One project sits beside the "could be next" card. With more, they fill a two-column
-  // grid (newest first) that ends with that card; the newest spans both columns when the
-  // count would otherwise leave a gap.
-  const single = projects.length === 1;
-  const wideFirst = !single && (projects.length + 1) % 2 === 1;
 
   return (
     <>
-      <SubHero title={copy.title} lede={copy.lede} />
-
-      <section className="wrap">
-        <div className={`inner-w ${single ? "w-grid" : "w-list"}`}>
-          {projects.map((project, i) => (
+      <PageHead
+        label={copy.label}
+        title={copy.title}
+        lede={copy.lede}
+        art={headArt.work && { ...headArt.work, alt: copy.headAlt }}
+      />
+      <div className="sec">
+        <div className="wrap work-list">
+          {getProjects(dict).map((project) => (
             <ProjectCard
               key={project.slug}
               project={project}
-              href={href(`/work/${project.slug}`)}
-              readCase={dict.ui.readCase}
-              wide={wideFirst && i === 0}
-              preload={i === 0}
-              delay={(i % 2) * 80}
+              href={href}
+              cta={dict.ui.readCase}
+              className="rv"
             />
           ))}
-
-          <Link
-            className="w-next hover-go rv"
-            href={href("/contact")}
-            style={{ "--dl": "80ms" } as CSSProperties}
-          >
-            <h2 className="disp">
-              <Rich text={copy.next.title} />
+          <section className="next-you rv" aria-labelledby="next-you">
+            <h2 id="next-you" className="h2">
+              {copy.next.title}
             </h2>
             <p>{copy.next.body}</p>
-            <span className="go" aria-hidden data-label={dict.ui.startProject}>
-              {dict.ui.startProject}
-              <GoArrow />
-            </span>
-          </Link>
+            <Go href={href("/contact")}>{dict.ui.startProject}</Go>
+          </section>
         </div>
-      </section>
+      </div>
     </>
   );
 }

@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import { CookieNotice } from "@/components/layout/cookie-notice";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { LanguageSuggestion } from "@/components/layout/language-suggestion";
-import { PageTransition } from "@/components/layout/page-transition";
+import { InlineScript } from "@/components/layout/inline-script";
 import { Reveal } from "@/components/layout/reveal";
-import { SmoothScroll } from "@/components/layout/smooth-scroll";
-import { StackedPage } from "@/components/layout/stacked-page";
+import { postsIn } from "@/content/posts";
 import { nav, site } from "@/content/site";
 import { I18nProvider } from "@/i18n/client";
 import { localeTags, locales, type Locale } from "@/i18n/config";
@@ -16,17 +15,12 @@ import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
 import "../globals.css";
 
-// Two faces, both served from our own domain by next/font: Instrument Serif for headlines
-// and Inter for text. The wordmark is an SVG (components/ui/wordmark.tsx).
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
-  weight: "400",
-  style: ["normal", "italic"],
+// One family for everything: Mona Sans, served from our own domain by next/font. Its width
+// axis runs from 75% to 125%: headlines use it fully extended, text at normal width.
+const mona = Mona_Sans({
+  variable: "--font-mona",
   subsets: ["latin", "latin-ext"],
-});
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
 });
 
 export function generateStaticParams() {
@@ -34,7 +28,7 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f4f6fa",
+  themeColor: "#3654ea",
   viewportFit: "cover",
 };
 
@@ -50,6 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: alternates(locale, "/"),
     icons: {
       icon: [
+        { url: "/icon.svg", type: "image/svg+xml" },
         { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
         { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
       ],
@@ -71,48 +66,39 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     locales.map((l) => [l, dictionaries[l].suggestion]),
   ) as Record<Locale, Dictionary["suggestion"]>;
 
-  const links = nav.map((item) => ({
-    href: href(item.path),
-    path: item.path,
-    label: dict.nav[item.key],
-  }));
-  const mobileLinks = [
-    { href: href("/"), path: "/", label: dict.ui.home },
-    ...links,
-    { href: href("/contact"), path: "/contact", label: dict.nav.contact },
-  ];
+  // The blog joins the menu once it has a post in this language.
+  const hasBlog = postsIn(locale).length > 0;
+  const links = nav
+    .filter((item) => item.key !== "blog" || hasBlog)
+    .map((item) => ({
+      href: href(item.path),
+      path: item.path,
+      label: dict.nav[item.key],
+    }));
 
   return (
     <html
       lang={locale}
-      className={`${instrument.variable} ${inter.variable}`}
+      className={mona.variable}
       // The script below adds a class before React hydrates.
       suppressHydrationWarning
     >
       <head>
-        {/* Marks that scripts run, before first paint, so scroll reveals start hidden
+        {/* Marks that scripts run, before first paint, so sections can wait to rise in
             (without JS everything simply shows). A static string, no user input. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: 'document.documentElement.classList.add("js")',
-          }}
-        />
+        <InlineScript html='document.documentElement.classList.add("js")' />
       </head>
       <body>
         <a href="#main" className="skip">
           {dict.ui.skipToContent}
         </a>
         <I18nProvider locale={locale} ui={dict.ui}>
-          <SmoothScroll>
-            <Header links={links} mobileLinks={mobileLinks} />
-            <main id="main">{children}</main>
-            <Footer />
-            <LanguageSuggestion suggestions={suggestions} />
-            <CookieNotice />
-            <Reveal />
-            <StackedPage />
-            <PageTransition />
-          </SmoothScroll>
+          <Header links={links} />
+          <main id="main">{children}</main>
+          <Footer />
+          <Reveal />
+          <LanguageSuggestion suggestions={suggestions} />
+          <CookieNotice />
         </I18nProvider>
       </body>
     </html>

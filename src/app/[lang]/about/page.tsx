@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import { Label } from "@/components/sections/label";
+import { PageHead } from "@/components/sections/page-head";
+import { headArt } from "@/content/art";
 import { Go } from "@/components/ui/go";
-import { SubHero } from "@/components/ui/sub-hero";
 import { founder } from "@/content/studio";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
-import { Chart, Shield, Users } from "@/components/ui/icons";
-import { Promises } from "@/components/ui/promises";
-import { Words } from "@/components/ui/words";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, dict } = await getI18n();
@@ -25,79 +23,83 @@ export default async function AboutPage() {
 
   return (
     <>
-      <SubHero title={copy.title} lede={copy.lede} />
+      <PageHead
+        label={copy.label}
+        title={copy.title}
+        lede={copy.lede}
+        art={headArt.about && { ...headArt.about, alt: copy.alt }}
+      />
 
-      <section className="n-sec wrap">
-        <div className="inner-w">
-          <article className="n-card ab-founder rv">
-            {founder.photo ? (
-              <div className="n-vis photo">
-                <Image
-                  src={founder.photo}
-                  alt={founder.name}
-                  fill
-                  sizes="(min-width: 900px) 380px, 100vw"
-                  loading="eager"
-                />
+      <section className="sec" aria-labelledby="founder">
+        <div className="wrap founder">
+          {founder.photo && (
+            <Image
+              className="founder-photo rv"
+              src={founder.photo}
+              alt={founder.name}
+              width={800}
+              height={1000}
+              sizes="(min-width: 900px) 36vw, 90vw"
+            />
+          )}
+          <div className="founder-txt rv">
+            <h2 id="founder" className="h2">
+              {copy.founder.title}
+            </h2>
+            <p className="lede">{copy.founder.body}</p>
+            <div className="person">
+              <div>
+                <b>{founder.name}</b>
+                <span>{copy.founder.role}</span>
               </div>
-            ) : (
-              <div className="n-vis">
-                <span className="monogram" aria-hidden>
-                  {founder.initials}
-                </span>
-              </div>
-            )}
-            <div className="n-body">
-              <h2 className="disp">{founder.name}</h2>
-              <p className="role">{copy.founder.role}</p>
-              {copy.founder.body.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
               <Go href={href("/contact")}>{copy.founder.cta}</Go>
             </div>
-          </article>
+          </div>
         </div>
       </section>
 
-      <section className="wrap">
-        <div className="inner-w">
-          <header className="n-head left">
-            <h2 className="n-h2 disp rv words">
-              <Words text={copy.timeline.title} />
-            </h2>
-            <p className="n-sub rv">{copy.timeline.sub}</p>
-          </header>
-          <ol className="steps" style={{ "--n": 4 } as CSSProperties}>
-            {copy.timeline.steps.map((step, i) => (
-              <li
-                key={step.title}
-                className="rv"
-                style={{ "--i": i, "--dl": `${i * 80}ms` } as CSSProperties}
-              >
-                <h3 className="disp">{step.title}</h3>
-                <p>{step.body}</p>
+      <section className="sec tinted" aria-labelledby="partner">
+        <div className="wrap">
+          <Label as="p">{copy.partner.label}</Label>
+          <h2 id="partner" className="h2 sec-title">
+            {copy.partner.title}
+          </h2>
+          <ol className="cols3">
+            {copy.partner.items.map((item, i) => (
+              <li key={item.title} className="rv">
+                <span className="col-n" aria-hidden>
+                  ({String(i + 1).padStart(2, "0")})
+                </span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="n-sec wrap">
-        <div className="inner-w">
-          <header className="n-head left">
-            <h2 className="n-h2 disp rv words">
-              <Words text={copy.beliefs.title} />
-            </h2>
-          </header>
-          <Promises items={copy.beliefs.items} icons={[Users, Chart, Shield]} />
+      <section className="sec" aria-labelledby="beliefs">
+        <div className="wrap">
+          <Label as="p">{copy.beliefs.label}</Label>
+          <h2 id="beliefs" className="h2 sec-title">
+            {copy.beliefs.title}
+          </h2>
+          <ol className="rows">
+            {copy.beliefs.items.map((item, i) => (
+              <li key={item.title} className="rv">
+                <span aria-hidden>({String(i + 1).padStart(2, "0")})</span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section className="ab-name wrap" style={{ paddingTop: 0 }}>
-        <div className="inner-w">
-          <p className="disp rv words">
-            <Words text={copy.name.text} />
-          </p>
+      <section className="sec why-hej" aria-labelledby="why-hej">
+        <div className="wrap">
+          <Label id="why-hej">{copy.name.label}</Label>
+          <p className="statement rv">{copy.name.body}</p>
         </div>
       </section>
     </>

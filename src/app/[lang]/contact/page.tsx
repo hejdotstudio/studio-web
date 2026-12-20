@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Mail } from "@/components/ui/icons";
+import Image from "next/image";
+import { FaqList } from "@/components/sections/faq-list";
+import { Mail, Phone } from "@/components/ui/icons";
+import { founder } from "@/content/studio";
 import { site } from "@/content/site";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
 import { ContactForm } from "./contact-form";
 import { CopyEmail } from "./copy-email";
-import { FaqItem } from "./faq";
-import { Words } from "@/components/ui/words";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, dict } = await getI18n();
@@ -22,55 +23,56 @@ export default async function ContactPage() {
   const copy = dict.contact;
 
   return (
-    <section className="c-page wrap">
-      <div className="inner-w c-grid">
-        <div>
-          <h1
-            className="c-h1 disp intro words"
-            style={{ "--dl": "120ms" } as React.CSSProperties}
-          >
-            <Words text={copy.title} />
-          </h1>
-          <p
-            className="c-lede intro"
-            style={{ "--dl": "240ms" } as React.CSSProperties}
-          >
-            {copy.lede}
-          </p>
-          <div
-            className="mail-pill intro"
-            style={{ "--dl": "320ms" } as React.CSSProperties}
-          >
-            <a className="mp-main" href={`mailto:${site.email.sales}`}>
-              <span className="mp-ic" aria-hidden>
-                <Mail />
-              </span>
-              {site.email.sales}
-            </a>
-            <CopyEmail
-              email={site.email.sales}
-              label={copy.copyEmail}
-              done={copy.copied}
-            />
+    <>
+      {/* The sky again: who you're writing to on the left, the form on a white card, one
+          question at a time. */}
+      <section className="phead c-head">
+        <div className="wrap c-in">
+          <div className="c-intro">
+            <p className="phead-label">({dict.nav.contact.toLowerCase()})</p>
+            <h1 className="h1">{copy.title}</h1>
+            <p className="lede">{copy.lede}</p>
+            <div className="c-person">
+              {founder.photo && (
+                <Image
+                  className="ava"
+                  src={founder.photo}
+                  alt=""
+                  width={128}
+                  height={128}
+                />
+              )}
+              <div>
+                <b>{founder.name}</b>
+                <span>{dict.home.intro.role}</span>
+              </div>
+            </div>
+            <div className="c-direct">
+              <span>{copy.direct}</span>
+              <div className="mail-pill">
+                <a href={`mailto:${site.email.sales}`}>
+                  <Mail />
+                  {site.email.sales}
+                </a>
+                <CopyEmail
+                  email={site.email.sales}
+                  label={copy.copyEmail}
+                  done={copy.copied}
+                />
+              </div>
+              <a className="tel-pill" href={site.phone.href}>
+                <Phone />
+                {site.phone.display}
+              </a>
+            </div>
+          </div>
+          <div className="c-card" aria-label={copy.formLabel} role="group">
+            <ContactForm copy={copy} />
           </div>
         </div>
-        <div
-          className="intro c-side"
-          style={{ "--dl": "200ms" } as React.CSSProperties}
-        >
-          <ContactForm copy={copy} />
-        </div>
-        <div className="c-faq rv">
-          <span className="eyebrow">{copy.faqLabel}</span>
-          {copy.faq.map((item) => (
-            <FaqItem
-              key={item.question}
-              question={item.question}
-              answer={item.answer}
-            />
-          ))}
-        </div>
-      </div>
-    </section>
+      </section>
+
+      <FaqList label={copy.faqLabel} items={copy.faq} />
+    </>
   );
 }

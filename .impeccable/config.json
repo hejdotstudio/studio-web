@@ -17,6 +17,12 @@
         ],
         "createdAt": "2026-12-08T11:23:01.774Z",
         "reason": "Claude triage: .mp-copy border-left is a neutral 1px var(--line) divider splitting the email pill into segments, not an accent side-tab; predates session (f22f657)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "mona sans",
+        "createdAt": "2026-12-20T04:24:55.683Z",
+        "reason": "Brand typeface: DESIGN.md names Mona Sans as the site's one family (Ostrava blue-hour direction); the email layout matches it"
       }
     ]
   }

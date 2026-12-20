@@ -1,10 +1,9 @@
 "use client";
 
-import { useLenis } from "lenis/react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { Glide } from "@/components/ui/glide";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Go } from "@/components/ui/go";
 import { Wordmark } from "@/components/ui/wordmark";
 import { site } from "@/content/site";
@@ -14,61 +13,49 @@ import { LanguageLinks, LanguageMenu } from "./language-switcher";
 
 type NavItem = { href: string; label: string; path: string };
 
-type HeaderProps = {
-  links: NavItem[];
-  /** The mobile menu also lists Home and Contact. */
-  mobileLinks: NavItem[];
-};
-
 /**
- * A floating glass bar. It turns dark over dark sections (anything marked `data-dark`),
- * and below 860px holds a Menu button that opens a full-screen dark menu.
+ * The header sits on the blue sky every page opens with: white wordmark and links, the
+ * main button in sun yellow. Once you scroll it gets a night-blue background, steps away
+ * while you scroll down and comes back as soon as you scroll up. Below 900px the links
+ * move into a full-screen night menu with the city at its foot.
  */
-export function Header({ links, mobileLinks }: HeaderProps) {
+export function Header({ links }: { links: NavItem[] }) {
   const { ui, href } = useI18n();
   const pathname = usePathname();
   const { path } = splitLocale(pathname);
-  const lenis = useLenis();
-  const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(false);
+  const [away, setAway] = useState(false);
+  const [solid, setSolid] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
-  // Dark over dark sections: checked on scroll, once per frame.
   useEffect(() => {
+    let last = scrollY;
     let frame = 0;
     const check = () => {
       frame = 0;
-      // What's really under the bar's middle, skipping the bar itself: a dark section
-      // can be covered by a light one (the home page's sheet over the journey).
-      const under = document
-        .elementsFromPoint(innerWidth / 2, 40)
-        .find((el) => !el.closest(".bar, .mmenu"));
-      setDark(Boolean(under?.closest("[data-dark]")));
+      const y = scrollY;
+      setSolid(y > 24);
+      if (Math.abs(y - last) < 6) return;
+      setAway(y > last && y > innerHeight * 0.6);
+      last = y;
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(check);
     };
     check();
     addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll);
     return () => {
       removeEventListener("scroll", onScroll);
-      removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
-  }, [pathname]);
+  }, []);
 
-  // The menu closes on navigation; while open, the page behind can't scroll.
   // eslint-disable-next-line react-hooks/set-state-in-effect -- close on route change
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("menu-open", open);
-    if (open) lenis?.stop();
-    else lenis?.start();
+    document.documentElement.classList.toggle("menu-open", open);
     if (!open) return;
-    // The menu covers the page, so the keyboard stays in it: everything else on the page
-    // (content, footer, notes, skip link) is inert until it closes.
+    // The menu covers the page, so the keyboard stays in it.
     const behind = Array.from(document.body.children).filter(
       (el): el is HTMLElement =>
         el instanceof HTMLElement && !el.matches(".bar, .mmenu") && !el.inert,
@@ -76,7 +63,6 @@ export function Header({ links, mobileLinks }: HeaderProps) {
     behind.forEach((el) => (el.inert = true));
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      // Focus goes back to the Menu button, not lost with the closing menu.
       menuButton.current?.focus();
       setOpen(false);
     };
@@ -85,55 +71,68 @@ export function Header({ links, mobileLinks }: HeaderProps) {
       behind.forEach((el) => (el.inert = false));
       removeEventListener("keydown", onKey);
     };
-  }, [open, lenis]);
+  }, [open]);
 
   const current = (item: NavItem) =>
-    item.path === path ||
-    (item.path !== "/" && path.startsWith(item.path + "/"))
-      ? "page"
-      : undefined;
+    item.path === path || path.startsWith(item.path + "/") ? "page" : undefined;
+
+  const cls = ["bar", solid && "solid", away && !open && "away"]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <>
-      <header className={dark && !open ? "bar dark" : "bar"}>
-        <Link
-          className="logo"
-          href={href("/")}
-          aria-label={`${site.name}, ${ui.home}`}
-        >
-          <Wordmark />
-        </Link>
-        <Glide as="nav" className="navl" aria-label={ui.mainNav} watch={path}>
-          {links.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={current(item)}>
-              {item.label}
-            </Link>
-          ))}
-        </Glide>
-        <div className="bar-r">
-          <LanguageMenu />
-          <button
-            ref={menuButton}
-            className="menu-btn"
-            type="button"
-            aria-expanded={open}
-            aria-controls="mmenu"
-            onClick={() => setOpen((value) => !value)}
+      <header className={cls}>
+        <div className="bar-in">
+          <Link
+            className="logo"
+            href={href("/")}
+            aria-label={`${site.name}, ${ui.home}`}
           >
-            {open ? ui.close : ui.menu} <i />
-          </button>
-          <Go href={href("/contact")}>{ui.letsTalk}</Go>
+            <Wordmark />
+          </Link>
+          <nav className="bar-nav" aria-label={ui.mainNav}>
+            {links.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={current(item)}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="bar-r">
+            <LanguageMenu />
+            <Go href={href("/contact")} tone="sun" className="bar-go">
+              {ui.letsTalk}
+            </Go>
+            <button
+              ref={menuButton}
+              className="menu-btn"
+              type="button"
+              aria-expanded={open}
+              aria-controls="mmenu"
+              onClick={() => setOpen((value) => !value)}
+            >
+              {open ? ui.close : ui.menu}
+              <i aria-hidden />
+            </button>
+          </div>
         </div>
       </header>
 
       <div className="mmenu" id="mmenu" inert={!open}>
         <nav aria-label={ui.mobileNav}>
-          {mobileLinks.map((item, i) => (
+          {[
+            ...links,
+            { href: href("/contact"), path: "/contact", label: ui.letsTalk },
+          ].map((item, i) => (
             <Link
               key={item.href}
               href={item.href}
-              style={{ "--i": i } as React.CSSProperties}
-              aria-current={item.path.includes("#") ? undefined : current(item)}
+              style={{ "--i": i } as CSSProperties}
+              aria-current={current(item)}
               onClick={() => setOpen(false)}
             >
               {item.label}
@@ -141,12 +140,17 @@ export function Header({ links, mobileLinks }: HeaderProps) {
           ))}
         </nav>
         <div className="m-foot">
-          <Go href={href("/contact")} light>
-            {ui.startProject}
-          </Go>
           <LanguageLinks />
           <a href={`mailto:${site.email.sales}`}>{site.email.sales}</a>
         </div>
+        <Image
+          className="m-city"
+          src="/art/ostrava.jpg"
+          alt=""
+          width={3000}
+          height={1286}
+          sizes="100vw"
+        />
       </div>
     </>
   );

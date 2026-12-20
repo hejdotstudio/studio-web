@@ -1,7 +1,7 @@
 import { Link, Section, Text } from "react-email";
 import { site } from "@/content/site";
 import { choiceLabels, sampleEnquiry, type Enquiry } from "./enquiry";
-import { Card, EmailLayout, Headline, Label, PillButton, Row } from "./layout";
+import { Card, EmailLayout, PillButton, Row } from "./layout";
 
 /** To the studio (sales@): a new enquiry, always in English. Replying goes to the sender. */
 export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
@@ -19,6 +19,9 @@ export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
     <EmailLayout
       locale="en"
       preview={`${enquiry.name}${enquiry.company ? ` (${enquiry.company})` : ""}: ${choices.services}`}
+      label="New enquiry"
+      title={enquiry.name}
+      soft={enquiry.company || undefined}
       footer={
         <Text className="m-0 text-[12px] leading-[18px] text-dim">
           Sent from the contact form on hej.studio on {received}. The sender got
@@ -26,9 +29,7 @@ export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
         </Text>
       }
     >
-      <Label>New enquiry</Label>
-      <Headline soft={enquiry.company || undefined}>{enquiry.name}</Headline>
-      <Section className="mt-[24px] mb-[32px]">
+      <Section className="mb-[8px]">
         <PillButton href={`mailto:${enquiry.email}`}>
           Reply to {enquiry.name.split(" ")[0]}
         </PillButton>
@@ -42,10 +43,7 @@ export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
         {choices.budget && <Row label="Budget">{choices.budget}</Row>}
         {choices.timeline && <Row label="Timeline">{choices.timeline}</Row>}
         <Row label="Email">
-          <Link
-            href={`mailto:${enquiry.email}`}
-            className="text-cobalt underline"
-          >
+          <Link href={`mailto:${enquiry.email}`} className="text-sky underline">
             {enquiry.email}
           </Link>
         </Row>

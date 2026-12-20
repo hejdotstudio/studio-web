@@ -5,7 +5,7 @@ import { localizePath } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
 import { fill } from "@/i18n/format";
 import { choiceLabels, sampleEnquiry, type Enquiry } from "./enquiry";
-import { Card, EmailLayout, Headline, Label, NightCard, Row } from "./layout";
+import { Card, EmailLayout, Label, NightCard, Row } from "./layout";
 
 /** To the sender: "we've got your message", in the language they used the site in. */
 export default function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
@@ -19,6 +19,7 @@ export default function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
     <EmailLayout
       locale={locale}
       preview={copy.preview}
+      title={fill(copy.greeting, enquiry.name.split(" ")[0])}
       footer={
         <>
           <Text className="m-0 text-[12px] leading-[18px] text-dim">
@@ -38,12 +39,11 @@ export default function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
         </>
       }
     >
-      <Headline>{fill(copy.greeting, enquiry.name.split(" ")[0])}</Headline>
-      <Text className="m-0 mt-[16px] text-[17px] leading-[26px] text-dim">
+      <Text className="m-0 text-[17px] leading-[26px] text-night">
         {copy.intro}
       </Text>
 
-      <Section className="mt-[40px] mb-[12px]">
+      <Section className="mt-[36px]">
         <Label>{copy.summary}</Label>
       </Section>
       <Card>
@@ -60,13 +60,25 @@ export default function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
       </Card>
 
       <NightCard>
-        <Text className="m-0 font-display text-[28px] leading-[32px] font-normal text-on-night">
+        <Text className="m-0 font-display text-[22px] leading-[30px] font-medium text-white">
           {copy.replyHint}
         </Text>
-        <Text className="m-0 mt-[24px] text-[15px] leading-[22px] text-night-dim">
+        <Text className="m-0 mt-[20px] text-[15px] leading-[24px] text-night-dim">
           {copy.signoff}
           <br />
-          <span className="text-on-night">{copy.team}</span>
+          <span className="text-white">{copy.team}</span>
+        </Text>
+        <Text className="m-0 mt-[20px] text-[15px] leading-[24px]">
+          <Link
+            href={`mailto:${site.email.sales}`}
+            className="text-sun no-underline"
+          >
+            {site.email.sales}
+          </Link>
+          <span className="text-night-dim">&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+          <Link href={site.phone.href} className="text-sun no-underline">
+            {site.phone.display}
+          </Link>
         </Text>
       </NightCard>
     </EmailLayout>

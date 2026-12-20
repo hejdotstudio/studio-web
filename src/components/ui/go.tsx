@@ -2,35 +2,56 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight } from "./icons";
 
-type GoProps = {
+/**
+ * The site's button: a pill with the label and the arrow in a round well. On hover the
+ * well grows, as a true circle, until it fills the pill, the label changes colour with it
+ * and the arrow turns (`.go` in globals.css). `sun` is the main action on blue, `ink` on
+ * light surfaces, `line` the quieter second action. One main action per place.
+ */
+export function Go({
+  href,
+  children,
+  label,
+  tone = "ink",
+  className,
+  external,
+}: {
   href: string;
   children: ReactNode;
-  /** White, for dark surfaces. */
-  light?: boolean;
+  /** The visible label, for the recoloured copy the fill reveals. Defaults to `children`
+   * when that is plain text. */
+  label?: string;
+  tone?: "sun" | "ink" | "line";
   className?: string;
-};
-
-/**
- * The site's button: an ink pill with a cobalt circle that grows to fill it on hover
- * (`.go` in globals.css). Use it for the one main action in a place; pair it with a text
- * link (`.tl`) or, on dark, an outline (`.ghost`).
- */
-export function Go({ href, children, light, className }: GoProps) {
-  const cls = ["go", light && "light", className].filter(Boolean).join(" ");
-  // The label again as data-label, for the white copy the fill reveals (see .go::after).
-  const label = typeof children === "string" ? children : undefined;
+  external?: boolean;
+}) {
+  const cls = ["go", tone, className].filter(Boolean).join(" ");
+  const dataLabel =
+    label ?? (typeof children === "string" ? children : undefined);
+  if (external)
+    return (
+      <a
+        className={cls}
+        href={href}
+        target="_blank"
+        rel="noreferrer"
+        data-label={dataLabel}
+      >
+        {children}
+        <GoArrow />
+      </a>
+    );
   return (
-    <Link href={href} className={cls} data-label={label}>
+    <Link className={cls} href={href} data-label={dataLabel}>
       {children}
       <GoArrow />
     </Link>
   );
 }
 
-/** The circle with the arrow, for buttons that aren't links (the contact form). */
 export function GoArrow() {
   return (
-    <i>
+    <i aria-hidden className="arr">
       <ArrowRight />
     </i>
   );

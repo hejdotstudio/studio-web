@@ -1,110 +1,71 @@
 # Hej Studio: design system
 
-A light, precise studio site that feels made by people, not generated. Serif headlines, hairline borders, small product-style panels, one dark scroll story and one dark closing block. The references are Resend, Eden and Plasma: compare a new section with them before shipping it.
+**Ostrava at blue hour.** The site is a small illustrated world, in the manner of the Czech studios it learns from. From BlueGhost: one blue sky and huge light sentences. From Cognito: an illustrated home city, project cards rising out of the hero, a centred bookend footer. From (ant) studio: an extended grotesk with tight tracking, section titles in brackets over a hairline, edge-to-edge split service panels, pill buttons with the arrow in a well.
 
-Hej Studio is a small studio in Ostrava building websites, e-shops and marketing for startups and small businesses, and staying on after launch. The site sells a long-term partnership; the free growth audit is the low-friction first step.
+Hej Studio is a small studio in Ostrava building websites, e-shops and marketing for startups and small firms across Czechia, and staying on after launch. Viktor reads every enquiry; the free growth audit is the easy first step.
 
-Everything below lives in `src/app/globals.css`: tokens in `@theme` and `:root`, components as plain classes grouped by section. Pages use tokens, never raw colours.
+Everything lives in `src/app/globals.css`: tokens in `@theme` and `:root`, components as plain classes grouped by section.
 
-## Colour: 60 / 30 / 10
+## The world
 
-| Token                 | Value                    | Role                                                                    |
-| --------------------- | ------------------------ | ----------------------------------------------------------------------- |
-| `paper`               | `#f4f6fa`                | The page: a cool off-white with a blue undertone (the 60)               |
-| `card`                | `#fbfcfe`                | Cards, the form, the legal document, panels                             |
-| `ink`                 | `#12131a`                | Text and the main button (part of the 30)                               |
-| `night`               | `#0b0d17`                | The journey section, the closing call and the footer (part of the 30)   |
-| `on-night`            | `#f2f3f8`                | Text on night                                                           |
-| `dim`                 | `#6b6d78`                | Secondary text                                                          |
-| `soft`                | `#9a9ca8`                | Tertiary text, placeholders                                             |
-| `cobalt`              | `#2747e8`                | The 10: the button circle, the hero's rotating word, focus, small marks |
-| `cobalt-soft`         | `#8ea0ff`                | Cobalt on night                                                         |
-| `line`                | `rgb(18 19 26 / 0.09)`   | Every divider and card border                                           |
-| `line-strong`         | `rgb(18 19 26 / 0.16)`   | Things you click or type into: outline buttons, inputs                  |
-| `line-night(-strong)` | `rgb(242 243 248 / 0.1)` | The same two lines on night (0.22 for the strong one)                   |
-| `error`               | `#c2410c`                | Field errors                                                            |
+Every page opens in the **sky** (`.hero` on Home and 404, `.phead` everywhere else) and ends over **Ostrava** falling into **night**, where the footer lives (`.foot-sky` > `.foot-city` > `.foot-night`). The illustrations are flat vector scenes in one style, made with Higgsfield (nano_banana_3), the city panorama serving as the style reference for the rest. Their sky starts in the same blue as the page, so they sit in the sky without a frame:
 
-Rules:
+| File                        | Size           | Use                                                                                                                                                                                                                   |
+| --------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `public/art/ostrava.jpg`    | 3000×1286      | Footer, mobile menu, 404, link preview (the hero uses its layers)                                                                                                                                                     |
+| `public/art/websites.jpg` … | 1440×1800      | One per service (`{slug}.jpg`): the panel art, shown whole                                                                                                                                                            |
+| `public/art/studio.jpg`     | 1440×1800      | A lit window in an old Ostrava house (spare)                                                                                                                                                                          |
+| `public/art/head/*.jpg`     | 2800 × 648–877 | Wide scenes for inner-page heads, listed in `src/content/art.ts` with their heights. Each sky is repainted in the exact `--sky` and trimmed to just above the tallest building, so the scene shows whole with no edge |
+| `public/art/hero/*`         | 2400×1029      | The hero city cut into four layers (ridge, far blocks, landmarks, dark rooftops; transparent WebP over a JPEG ridge) for its parallax                                                                                 |
+| `public/art/steps/*.webp`   | 1200×800       | The four process cards (call, design, launch, grow), navy keyed out to transparency; each runs off the card's top or side edge and leaves the top-left corner clear for the number                                    |
 
-- No pure white or pure black anywhere. Translucent whites are `rgb(251 252 254 / a)`.
-- Cobalt stays small. Don't add cobalt surfaces to raise its share: the closing call stays night.
-- On a cobalt surface (none at the moment), buttons are outline or quiet, never light-filled.
-- Hover greys are cool, never beige.
+A new illustration should keep the same flat style, the sky blue at the top, the night blue at the bottom and the warm window light as the only warm colour.
 
-## Typography
+## Colour
 
-- **Instrument Serif** (`.disp`, `--display`), 400 only: every headline, from the hero to card titles. Normal letter spacing, line height 1.02, `text-wrap: balance`. Headlines are plain: no italic second half, no label or eyebrow above them.
-- **Inter** (`--font-sans`): body, buttons and UI. Body 16px / 1.55, `text-wrap: pretty`; UI text 14–15px; weights 400 and 500, 600 only for small numbers.
-- **Mono** (system `ui-monospace`): only tiny uppercase labels, such as the footer's column titles, the FAQ label and language codes.
-- The one italic on the site is the hero's rotating word, in cobalt.
+| Token     | Value     | Role                                                                                        |
+| --------- | --------- | ------------------------------------------------------------------------------------------- |
+| `sky`     | `#3654ea` | Page heads, the hero, the process band, the footer's closing call                           |
+| `night`   | `#0d1647` | Text, the dark button, process cards, the outcome band, the footer                          |
+| `paper`   | `#f1f2f6` | The page between the blue sections                                                          |
+| `white`   | `#ffffff` | Cards, the form card, `.tinted` sections                                                    |
+| `sun`     | `#ffd35c` | The one accent, from the lit windows: the main action on blue, the arrow well, checks, tags |
+| `dim`     | `#4b5274` | Secondary text on paper and white                                                           |
+| `on-blue` | `#dde3ff` | Secondary text on the sky                                                                   |
+| `t0`–`t3` | pastels   | Service panel tints (cool steel, warm window, steel, searchlight)                           |
 
-| Use                | Class     | Size                               |
-| ------------------ | --------- | ---------------------------------- |
-| Home hero          | `hb-h1`   | `clamp(3rem, 8.4vw, 9.4rem)`, 16ch |
-| Subpage title      | `s-h1`    | `clamp(3rem, 8vw, 7.6rem)`, 15ch   |
-| Contact title      | `c-h1`    | `clamp(3.6rem, 8vw, 7.6rem)`       |
-| Closing call       | `n-cta-h` | `clamp(3rem, 7vw, 6.4rem)`, 14ch   |
-| Section title      | `n-h2`    | `clamp(2.6rem, 5.4vw, 4.8rem)`     |
-| Lede under a title | `n-sub`   | 1.1rem, 52ch, `dim`                |
+On blue the main button is sun-filled and the second is an outline (`.go.line`); never a white or paper-filled button on blue.
 
-Czech is the main language. Its one-letter prepositions and conjunctions are kept with the next word by non-breaking spaces (`withCzechSpacing` in `src/i18n/dictionaries`), so "v Ostravě" never splits across lines.
+## Type
 
-## Layout and spacing
+One family, **Mona Sans** (variable, `wght` 200–900, `wdth` 75–125), self-hosted by `next/font` as `--font-mona`.
 
-- Content width 1200px (`.wrap`), gutters 16px on phones and 32px from 768px, plus the safe areas.
-- One vertical rhythm on every page: `--sec` (`clamp(96px, 10vw, 144px)`) between sections, `--sec-s` for tighter ones.
-- One section header pattern (`.n-sec`): a serif title and an optional lede, centred, up to 760px wide, 56px above the content.
-- Breakpoints in use: 600px (phones), 768px, 860px (the header switches to the menu button), 900–1000px (two-column layouts).
-- Nothing may widen the page: `html` and `body` both clip horizontally, so glows can reach past an edge.
-
-## Shape
-
-- **Squircles**: corners are Apple-style continuous curves where the browser supports `corner-shape: squircle`. Fixed radii are written `calc(Npx * var(--rk))`; `--rk` is 1.6 with squircles (they look tighter at the same radius) and 1 without. Layers that sit exactly on a parent use `corner-shape: inherit`.
-- Pills (999px) and circles (50%) stay round.
-- Common radii: cards 24px, panels and inputs 14–20px, small chips 8–10px, the sheets that slide over a section (the paper over the journey, the closing block) 40px.
-
-## Surfaces
-
-- **Cards** (`.n-card`): `card` fill, one `line` hairline, no shadow at rest. Only cards that are links react to hover. Feature cards carry a product-style panel on top (`.n-vis`): example UI such as Lighthouse scores, a checkout, a campaign table or a search result, on a soft glow with a halo of fine dots. Panels are illustrations, not screenshots.
-- **Promises** (`Promises`, `.promises`): short commitments as quiet cards in a row of three: a cobalt line icon on a faint cobalt tile (44px, `rgb(39 71 232 / 0.07)`), a serif title and one sentence. Every item gets an icon, and icons stay cobalt (no per-item colours). In a case study's narrow column they become full-width rows with the icon beside the text.
-- **Screenshots** sit in a quiet browser frame (`Shot`, `.win`) with the domain in its address bar, on a soft cobalt glow (`.halo`).
-- **Glass** is for the functional layer only: the header, its language menu and the floating notes. Never on content, never glass on glass. Light and dark layers cross-fade on `::before` / `::after`; the bar uses `--glass-blur`, menus and notes the denser `--glass-dense-blur`, so text behind them turns to colour, not letters. With "reduce transparency" every glass surface is solid.
-- **Night**: the journey and the closing block. The header and notes turn dark over anything marked `data-dark`.
+- Headlines (`.h1`, `.hero-title`, `.h2`, `.panel-name`, `.foot-title`): `font-stretch: 125%`, weight 540, tracking −0.022 to −0.03em (the user found tighter too cramped), leading about 1, `text-wrap: balance`.
+- Big sentences (`.process-title`): weight 300 at 108%, BlueGhost's light voice. `.statement`: weight 460 at 112%.
+- Section labels (`.label`, `.phead-label`): lowercase words in brackets, weight 560 at 118%, over a 1px hairline (`.label-row`).
+- Text: normal width, 17–18px, line-height 1.5–1.7.
 
 ## Components
 
-- **Header** (`header.tsx`): a floating glass pill, 1120px wide at most. The wordmark, the page links (one pill glides between them and rests on the current page, `Glide`), the language menu and the main button. Below 860px: the wordmark and a Menu button that opens a full-screen night menu.
-- **Buttons** (`Go`, `.go`): the one main action in a place is an ink pill with a cobalt circle; on hover the circle grows into the whole pill and the arrow turns. The secondary action is `.ghost`: same height, a `line-strong` outline. On night the main button is light. Everything you press sinks to 0.97.
-- **Wordmark** (`Wordmark`): the hej.studio SVG inlined with `currentColor`, so one mark works on paper and night. Emails use PNGs from `public/email/`.
-- **Icons**: Lucide at a 1.75 stroke, always through `src/components/ui/icons.tsx`.
-- **Notes** (`Note`): the cookie notice and the language suggestion, small cards in the header's glass at the bottom of the screen. The site sets no cookies, so the cookie notice only informs. If analytics or embeds ever need consent, it must become a real banner with Accept and Reject of equal weight, and nothing may load before Accept.
-- **Forms** (Contact): floating-label fields with an icon, service choices as chips, a hidden spam-trap field. The FAQ is native `<details>` with an animated height.
-
-## Pages
-
-- **Home**: the hero (the headline with its rotating word over soft moving light, the tools we use along the foot); the journey (a pinned night section where each dot is a visitor: the count climbs from 0 as you scroll, enters as an inset card and widens to full bleed); what we do (four cards with panels); the featured project; three promises; then the closing block.
-- **Work**: projects newest first in a two-column grid that ends with a "could be next" card. Case studies: cover, facts, then label, headline, text and list per section, extra screenshots and the outcome.
-- **About**: the founder card, the four steps of a partnership along a line, three beliefs and the statement about the name.
-- **Contact**: the form, the sales email with a copy button, and the FAQ. Contact is the call to action, so it has no closing call.
-- **Legal**: the privacy policy and terms on a card with an "On this page" index.
-- **Closing block** (`Footer`): every page ends in one night block, the closing call ("Jsme připraveni, až budete vy.") and the footer with the business details a Czech trader must show. The page holds still at its end while the block slides up over it (`StackedPage`).
+- `.go`: the pill button, `night` by default, `.sun` on blue, `.line` as an outline. On hover the round arrow well grows, as a true circle, until it fills the pill (`clip-path`), a recoloured copy of the label (`data-label`) is revealed by the same circle, and the arrow turns −45°. `Go` sets `data-label` from plain-text children or its `label` prop.
+- `.chips`: outline tags.
+- `.panel`: one card per service inside the page width: text on a tint, the illustration whole at its own 4:5 (on top below 800px). Never crop the art.
+- `.proj`: the project card, a white card with the cover (and its clip) on the left and the text on the right.
+- `.steps`: four night cards on the sky. Each opens with its illustration flush with the card's top and side edges (`.step-art`), so whatever runs off the picture runs off the card; the sun number sits over its empty top-left corner. Never shrink these into isolated icons.
+- `.cols3`, `.rows`, `.checks`, `.other-list`, `.faq-list`: lists over hairlines, numbered `(01)`.
+- `.frame`: a browser frame for screenshots in case studies. Project screenshots and clips are 16:10 so frames and cards show them whole.
+- Page heads with art (`.phead.has-art`): the text, then the page's wide scene edge to edge along the bottom of the sky (`.phead-scene`), shown whole at its natural height: never cropped, faded or set beside the text. Generate new scenes at 21:9 with the about scene as reference and run them through the same sky repaint.
+- `.audit`: a sun block for the free audit.
 
 ## Motion
 
-Calm, quick and never in the way. `--ease-reveal` (`cubic-bezier(0.22, 1, 0.36, 1)`) is the soft landing used everywhere.
+- Sections rise once into place as they arrive (`.rv`, set by `Reveal` in the layout; without JS everything shows).
+- The hero lines rise in on load and the city's layers settle into place, near ones last. While the hero scrolls away, each layer drifts down by its own share (ridge 24%, far 16%, landmarks 8%, rooftops 0) through a CSS scroll-driven animation, so the far city lags behind the near one. No scroll listeners; reduced motion turns it all off.
+- Hovers: the button fill, a sun underline under nav links. Screenshots and illustrations don't zoom.
+- Only `opacity`, `translate` and `scale` animate; `prefers-reduced-motion` turns it all off.
 
-- **Headlines** reveal word by word (`Words`, `.rv.words`): each word comes out of a blur (0.14em) and a small drop (0.24em). Where the browser supports scroll-driven animations (Chrome, Edge, Safari 26) this follows the scroll both ways, from when the headline's top passes 4vh above the bottom of the screen until it's 30–44vh up. Elsewhere it plays once, 80ms between words. Page titles play it on load (`.intro.words`).
-- **Blocks** (`.rv`): fade and rise 28px, tied to the scroll the same way. No blur on blocks, since redrawing a blur on big cards every frame is too costly.
-- A container holding reveals clips with `overflow: clip`, never `hidden`: `hidden` makes it a scroll container and the reveals inside would never finish.
-- **Page changes** (`PageTransition`): the page fades out and lifts 8px, the new one fades in and rises. The header stays.
-- **Smooth wheel scrolling** with Lenis.
-- **Reduced motion**: everything shows at once, nothing moves.
-- **Performance**: measure scroll frame times (4× CPU throttle) before and after any motion change. Never animate under a `backdrop-filter`. Opacity animations on glass use `fill: backwards`, not `both`, or the glass stops blurring. Decorative motion pauses off screen (`data-pause`).
+## Pages
 
-## Voice
+Home: hero over the city → newest project rising out of it → the studio (statement and Viktor) → services as panels → process band → blog teaser (once posts exist). Services: head → panels → pricing → process → audit → FAQ. Service: head with its scene → what you get → price → related work → FAQ → other services. Work, case study, About, Blog, Contact (form card in the sky), Privacy and 404 all start in the sky and end with the footer.
 
-Plain, warm and specific: short sentences, real numbers, no buzzwords, no lists of promises thrown at the reader. Czech first; English is a full translation, not a summary.
-
-## Emails
-
-React Email templates in `src/emails/`, sent with Resend from `src/lib/email.tsx`: paper page, the wordmark as a PNG, Instrument Serif headlines (Georgia where web fonts are stripped), cards with a hairline and a night closing card. Email clients can't read CSS variables, so the colours are repeated in `src/emails/layout.tsx`: change them in both places. The studio's copy is always in English; the sender's confirmation is in the language they used.
+The logo is the hej.studio wordmark (square dots), inlined in `src/components/ui/wordmark.tsx` with `currentColor`. The `(hej)` symbol is the favicon and app icon, white on the brand cobalt `#2a47e8`. The source files live in `public/brand/`; `public/email/wordmark-white.png` is the wordmark at 3x for email headers.

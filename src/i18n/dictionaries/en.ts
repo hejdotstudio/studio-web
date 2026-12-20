@@ -1,13 +1,12 @@
 // English copy: the source every other language is translated from. The shape of this
 // object is the `Dictionary` type, so a missing or extra key in cs.ts fails the build.
 // Inline marks (see <Rich> in src/components/ui/rich.tsx): **bold** words in running text.
-// Headlines are plain: no italic half, no label above them.
 
 export const en = {
   meta: {
     title: "Hej Studio · Websites, online shops and marketing",
     description:
-      "Hej Studio designs websites, builds online shops and runs marketing for startups and small businesses, as a long-term partner. Ostrava, Czech Republic.",
+      "Hej Studio designs websites, builds online shops and runs marketing for startups and small firms across Czechia, and stays on after launch. Ostrava.",
   },
 
   ui: {
@@ -17,17 +16,18 @@ export const en = {
     menu: "Menu",
     close: "Close",
     home: "Home",
-    letsTalk: "Let’s talk",
+    letsTalk: "Get in touch",
     startProject: "Start a project",
-    getAudit: "Get a free growth audit",
-    readCase: "Read the case study",
+    getAudit: "Get the free audit",
+    readCase: "See the project",
     allWork: "All work",
+    allServices: "All services",
+    allPosts: "All articles",
+    more: "Find out more",
     dismiss: "Dismiss",
     optional: "optional",
     privacy: "Privacy policy",
-    terms: "Terms of use",
     privacyShort: "Privacy",
-    termsShort: "Terms",
     cookies: {
       label: "About cookies",
       message:
@@ -40,7 +40,8 @@ export const en = {
   nav: {
     services: "Services",
     work: "Work",
-    about: "About",
+    about: "Studio",
+    blog: "Blog",
     contact: "Contact",
   },
 
@@ -52,224 +53,277 @@ export const en = {
 
   home: {
     hero: {
-      // The last word of the headline rotates through `words`.
-      title: "Let’s get your brand",
-      words: ["known.", "found.", "chosen.", "loved."],
-      lede: "We design websites, build online shops and run the marketing that brings customers in. One experienced team, by your side for six months and beyond.",
-      tools: "Tools we build with",
+      title: "Websites, online shops and marketing that bring you customers.",
+      lede: "We’re a small studio from Ostrava. For startups and small firms across Czechia we design websites, build online shops and make sure people hear about you.",
+      primary: "Start a project",
+      secondary: "What we do",
     },
-    journey: {
-      label: "From zero views to known",
-      count: "visitors a month",
-      lines: [
-        { kicker: "Day one", text: "Most brands launch into silence." },
-        {
-          kicker: "Months 1–2",
-          text: "We build a site worth finding.",
-        },
-        {
-          kicker: "Months 3–4",
-          text: "Then we bring the right people.",
-        },
-        { kicker: "Month 6", text: "Now they know your name." },
-      ],
-      events: [
-        {
-          title: "Your new website is live",
-          body: "Fast, clear, built to convert",
-        },
-        { title: "First enquiry", body: "From Google search, just now" },
-        { title: "New order", body: "From an Instagram ad, 2 min ago" },
-        {
-          title: "Top result on Google",
-          body: "For the search your customers use",
-        },
-      ],
+    latest: "Latest project",
+    intro: {
+      label: "(the studio)",
+      text: "We don’t make websites for the drawer. We build them to bring you enquiries and orders, and then we stay: ads, SEO, small changes, and advice when you’re not sure where to go next.",
+      role: "founder of Hej Studio",
+      cta: "About the studio",
     },
     services: {
-      title: "Everything it takes to get you seen.",
-      cards: [
+      label: "(what we do)",
+    },
+    process: {
+      label: "(how we work)",
+      title:
+        "From the first call through design and build to launch, ads and care. All under one roof, with one person on the phone.",
+      steps: [
         {
-          title: "Websites",
-          body: "Custom-built or on WordPress. Fast, accessible and easy for you to update, built to turn visitors into enquiries.",
+          title: "The call",
+          body: "Half an hour about your goals, your customers and where you want to be in six months.",
         },
         {
-          title: "Online shops",
-          body: "Shopify, WooCommerce or custom. Payments, shipping and product pages set up so buying feels effortless.",
+          title: "The design",
+          body: "Strategy, structure and design. You see it before we write a line of code.",
         },
         {
-          title: "Marketing & ads",
-          body: "Google and Meta ads, social and email, aimed at the people most likely to buy, and a clear report every month.",
+          title: "The launch",
+          body: "We build the website or shop, test it on real phones and put it live.",
         },
         {
-          title: "SEO & care",
-          body: "Search optimisation, hosting, updates and small changes every month, so you keep showing up where customers look.",
+          title: "Growth",
+          body: "Ads, SEO and content. A report every month, and more of what works.",
         },
       ],
-      // The small product-style panels on the cards: example content, not real data.
-      scores: {
-        title: "yourbrand.com",
-        labels: ["Performance", "Accessibility", "SEO"],
-      },
-      checkout: {
-        product: "Everyday mug",
-        variant: "Sand",
-        price: "€24.00",
-        shipping: "Shipping",
-        free: "Free",
-        total: "Total",
-        methods: ["Card", "Apple Pay", "Google Pay"],
-        pay: "Pay €24.00",
-      },
-      campaigns: {
-        head: ["Campaign", "Channel", "Status"],
-        rows: [
-          "Spring collection",
-          "New customers",
-          "Welcome series",
-          "Retargeting",
-        ],
-        active: "Active",
-        scheduled: "Scheduled",
-      },
-      search: {
-        site: "yourbrand.com",
-        otherSite: "marketplace.com",
-        query: "handmade mugs ostrava",
-        title: "Handmade mugs from Ostrava | Your Brand",
-        snippet: "Free delivery over €50. Made by hand, shipped in 2 days.",
-        other: "Mugs – thousands of results",
-      },
     },
-    work: {
-      title: "Selected work",
-      sub: "For Koutek Beth we designed and built a shop where parents find the right card set in seconds, and buy it as an instant PDF or a printed pack.",
+    blog: {
+      label: "(blog)",
+      title: "Notes from the studio.",
     },
-    why: {
-      title: "A partner, not a supplier.",
-      sub: "We work with a few businesses at a time and stay accountable for the results.",
+  },
+
+  services: {
+    headAlt:
+      "Illustration: a tram passing a row of lit shopfronts in central Ostrava at dusk",
+    metaDescription:
+      "Websites, online shops, marketing and SEO from Hej Studio, a small studio in Ostrava, for startups and small firms across Czechia.",
+    label: "(services)",
+    title: "What we’ll do for you.",
+    lede: "Websites, online shops, marketing and care. Pick one, or let one partner run the lot.",
+    more: "More about",
+    audit: {
+      title: "Not sure where to start?",
+      body: "Send us your website. Within five working days you get three to five concrete changes that bring you more visitors and customers. Free.",
+      cta: "Get the free audit",
+    },
+    pricing: {
+      label: "(pricing)",
+      title: "How we charge.",
       items: [
         {
-          title: "Straight to the makers",
-          body: "You talk to the people designing and building your site, from the first call to launch.",
+          title: "Websites and shops",
+          body: "A fixed price, agreed after a short call.",
         },
         {
-          title: "A fixed price",
-          body: "Agreed before we start and written into the proposal.",
+          title: "Marketing and SEO",
+          body: "A monthly fee, with a report every month.",
         },
         {
-          title: "Everything is yours",
-          body: "The site, the accounts and the data belong to you from day one.",
+          title: "Growth partnership",
+          body: "Six months, because that’s how long ads, SEO and content take to pay off.",
         },
       ],
+    },
+    includes: "What you get.",
+    price: "How we charge.",
+    faq: "Good to know.",
+    related: "From our work.",
+    others: "We also do.",
+    items: {
+      websites: {
+        name: "Websites",
+        short: "Fast, made to measure and built so visitors become enquiries.",
+        title: "A website that brings you enquiries.",
+        lede: "Made for your business, not bought as a template. Quick on every phone, clear about what you do, and built to get people in touch.",
+        includes: [
+          "Design made for you, not a template",
+          "Fast on phones and computers",
+          "Words and structure that lead to an enquiry",
+          "Found on Google from day one",
+          "Texts you can change yourself",
+        ],
+        price:
+          "A fixed price, agreed after a short call. A website on its own can be a one-off.",
+        cta: "I want a website",
+        alt: "Illustration: a giant browser window rising above the rooftops of Ostrava",
+      },
+      "online-shops": {
+        name: "Online shops",
+        short: "Payments, shipping and products set up so buying just happens.",
+        title: "A shop where buying just happens.",
+        lede: "Payments, shipping and products set up properly, so customers find what they want in seconds and the orders run themselves.",
+        includes: [
+          "Payments set up and tested",
+          "The shipping your customers expect",
+          "Categories and filters that make finding easy",
+          "Order emails that go out by themselves",
+          "New products added by you, without us",
+        ],
+        price:
+          "A fixed price, agreed after a short call. A shop on its own can be a one-off.",
+        cta: "I want a shop",
+        alt: "Illustration: a corner shop glowing in an Ostrava tenement at dusk, parcels ready outside",
+      },
+      marketing: {
+        name: "Marketing",
+        short: "Ads, social and email for the people who actually buy.",
+        title: "Customers who actually buy.",
+        lede: "Ads, social media and email aimed at the people who buy, not just the ones who click. Every month we keep what works and drop what doesn’t.",
+        includes: [
+          "Ads aimed at people who buy",
+          "Social media that keeps you in mind",
+          "Emails that bring customers back",
+          "A report every month, in plain words",
+        ],
+        price:
+          "A monthly fee. A growth partnership runs for six months, because that’s how long ads and content take to pay off.",
+        cta: "I want more customers",
+        alt: "Illustration: a megaphone on top of a mine headframe, calling out over the city",
+      },
+      seo: {
+        name: "SEO & care",
+        short: "Hosting, updates and a little higher in search every month.",
+        title: "A little higher in search, every month.",
+        lede: "We look after your website so you don’t have to: hosting, updates, small changes, and steady work on being found.",
+        includes: [
+          "Hosting and updates, handled",
+          "Small changes whenever you need them",
+          "SEO work every month",
+          "A report every month, in plain words",
+        ],
+        price:
+          "A monthly fee. SEO takes months to pay off, so we plan in half-years.",
+        cta: "I want to be found",
+        alt: "Illustration: a searchlight from the New Town Hall tower shining through a giant magnifying glass",
+      },
     },
   },
 
   cta: {
-    title: "Ready when you are.",
-    body: "Tell us where you want to be in six months. Viktor replies within two working days.",
+    title: "Let’s talk.",
+    body: "Tell us where you want to be in six months. Viktor reads every message himself and replies within two working days.",
+    email: "Or write directly",
   },
 
   footer: {
     about:
-      "Websites, online shops and marketing for startups and small businesses. From Ostrava, for anywhere.",
+      "Websites, online shops and marketing for startups and small firms. From Ostrava, for all of Czechia.",
     studio: "Studio",
     contact: "Contact",
-    audit: "Free growth audit",
+    follow: "Follow",
     imprint:
-      "Hej Studio is the trade name of {company}, sole trader registered in the Czech Trade Register, IČ {companyId}, {address}. Not a VAT payer.",
+      "Hej Studio is the trade name of {company}, a sole trader registered in the Czech Trade Register, ID {companyId}, {address}. Not a VAT payer.",
   },
 
   work: {
+    headAlt:
+      "Illustration: the blast furnaces, Bolt Tower and gasholder of Dolní Vítkovice at dusk",
     metaDescription:
       "Websites, online shops and marketing by Hej Studio, and how we work with our partners.",
-    title: "Real shops. Real customers.",
-    lede: "A few projects, done properly. We’d rather show one thing we’re proud of than ten we’re not.",
+    label: "(work)",
+    title: "Our work.",
+    lede: "A few projects, done properly. We’d rather show one thing we’re proud of than ten we aren’t.",
     next: {
-      title: "Your brand could be next.",
-      body: "Tell us about your business and where you want it to go.",
+      title: "The next one could be yours.",
+      body: "We take on a few partners at a time. Tell us about yours.",
     },
   },
 
   caseStudy: {
-    facts: {
-      client: "Client",
-      year: "Year",
-      services: "Services",
-      platform: "Platform",
-      live: "Live site",
-    },
-    challenge: "The challenge",
-    approach: "What we did",
-    outcome: "What changed",
-    gallery: "The shop",
+    client: "Client",
+    year: "Year",
+    services: "What we did",
+    platform: "Built on",
+    visit: "Visit the site",
+    outcome: "What changed.",
     next: "Next project",
   },
 
   about: {
     metaDescription:
       "Hej Studio is a small studio from Ostrava for websites, online shops and marketing. Meet the founder and see how we work.",
+    label: "(the studio)",
     title: "A small studio for the long run.",
-    lede: "Hej Studio is a studio from Ostrava for websites, online shops and marketing. We work with startups and small businesses, and we stay long after launch.",
+    lede: "We’re a studio from Ostrava. We make websites, online shops and marketing for startups and small firms, and we stay with them long after launch.",
+    alt: "Illustration: one lit window in an old Ostrava tenement, a small studio desk inside",
     founder: {
-      role: "Founder, design and strategy",
-      body: [
-        "I started Hej Studio because most small brands get a website and are then left alone with it. I wanted to do it differently: fewer clients, one experienced team, and staying until the work actually brings people in.",
-        "Every enquiry is read by me, and every project gets my full attention.",
-      ],
-      cta: "Talk to Viktor",
+      title: "I’m Viktor, and I read every enquiry myself.",
+      body: "Hej Studio is small on purpose. We take on a few partners at a time, so every project has my attention, from the first call to long after launch. You talk to the person who makes it, not to an account manager.",
+      role: "founder of Hej Studio",
+      cta: "Write to Viktor",
     },
-    timeline: {
-      title: "Six months, step by step.",
-      sub: "A clear plan from the first call, and a report every month after launch.",
-      steps: [
+    partner: {
+      label: "(how it works)",
+      title: "A partner, not a supplier.",
+      items: [
         {
-          title: "A short call",
-          body: "Your goals, your customers, and where you want to be.",
+          title: "Straight to the maker",
+          body: "You talk directly to the people who make it.",
         },
         {
-          title: "Build",
-          body: "Strategy, brand and a website or shop that converts.",
+          title: "A fixed price",
+          body: "Agreed after a short call, before any work starts.",
         },
         {
-          title: "Launch",
-          body: "Campaigns, SEO and content go live.",
-        },
-        {
-          title: "Grow",
-          body: "Monthly reports, and more of what works.",
+          title: "It’s all yours",
+          body: "The design, the code and the accounts belong to you.",
         },
       ],
     },
     beliefs: {
-      title: "Three things we won’t compromise on.",
+      label: "(what we stand for)",
+      title: "Three things we don’t compromise on.",
       items: [
         {
           title: "Fewer clients",
-          body: "We take on a few partners at a time, so each one gets real attention.",
+          body: "A few partners at a time, so nobody waits in a queue.",
         },
         {
           title: "Honest numbers",
-          body: "Monthly reports that show what worked, and what didn’t.",
+          body: "A report every month, in plain words.",
         },
         {
-          title: "Built to last",
-          body: "Fast, accessible sites you can update yourself, on tools that won’t trap you.",
+          title: "Websites that last",
+          body: "Built properly, so you’re not starting again next year.",
         },
       ],
     },
     name: {
-      text: "“Hej” is how you say hi in Swedish, and how you catch someone’s attention in Czech. That’s the job.",
+      label: "(why hej)",
+      body: "“Hej” is hi in Swedish, and in Czech it’s how you get someone’s attention. Getting you attention is our job.",
     },
+  },
+
+  blog: {
+    headAlt:
+      "Illustration: Masaryk Square with the Old Town Hall and a glowing newspaper kiosk at dusk",
+    metaDescription:
+      "Notes on websites, online shops and getting found, from Hej Studio.",
+    label: "(blog)",
+    title: "Blog.",
+    lede: "Notes on websites, online shops and getting found, written by us.",
+    empty: {
+      title: "The first article is on its way.",
+      body: "We’re writing it now. In the meantime, ask us anything directly.",
+    },
+    minutes: "# min read",
+    back: "All articles",
   },
 
   contact: {
     metaDescription:
       "Tell us where you want to be in six months. Viktor replies within two working days.",
     title: "Let’s talk.",
-    lede: "Tell us where you want to be in six months. You’ll hear back from Viktor within two working days.",
+    lede: "Tell us where you want to be in six months. Viktor reads every message himself and replies within two working days.",
+    direct: "Rather email or call?",
     copyEmail: "Copy email address",
     copied: "Copied",
+    formLabel: "The form",
     faqLabel: "Good to know",
     faq: [
       {
@@ -308,6 +362,34 @@ export const en = {
       // Not asked on the form any more; still used to label older enquiries in emails.
       budget: "Budget",
       timeline: "Timeline",
+    },
+    // The form asks one question at a time.
+    flow: {
+      questions: {
+        services: "What can we help you with?",
+        name: "What’s your name?",
+        email: "Where should we reply?",
+        company: "Which company is it for?",
+        details: "Where do you want to be in six months?",
+      },
+      hints: {
+        services: "Choose as many as you like.",
+        company: "Both are optional.",
+        details: "A few sentences are plenty.",
+      },
+      placeholders: {
+        name: "Type your answer here…",
+        email: "name@company.com",
+        company: "Company name",
+        website: "yourwebsite.com",
+        details: "Type your answer here…",
+      },
+      ok: "OK",
+      back: "Previous question",
+      next: "Next question",
+      press: "press",
+      newLine: "Shift + Enter for a new line",
+      progress: "Question {0} of {1}",
     },
     privacyNote: "We only use your details to reply.",
     send: "Send message",
@@ -365,9 +447,13 @@ export const en = {
   },
 
   notFound: {
-    title: "Hej, this page doesn’t exist.",
+    title: "This page got lost somewhere in Ostrava.",
     body: "It may have moved, or the link might be wrong.",
     back: "Back to home",
+  },
+
+  art: {
+    city: "Illustration of Ostrava at dusk: the Vítkovice blast furnaces with Bolt Tower, mine headframes, the gasholder, the New Town Hall tower and prefab blocks",
   },
 
   projects: {
@@ -376,9 +462,8 @@ export const en = {
       summary:
         "An online shop for children’s activity cards, sold as instant PDFs and printed, laminated packs.",
       lede: "An online shop for children’s activity cards, for parents who want less time on screens and more time playing together.",
-      services: ["E-commerce", "Web design", "SEO"],
+      services: ["Online shop", "Web design", "SEO"],
       platform: "WordPress & WooCommerce",
-      // The three short facts under the shot on the home page.
       facts: [
         {
           title: "2 ways to buy",
@@ -395,39 +480,15 @@ export const en = {
       ],
       challenge: {
         title: "A shop that feels like the cards themselves.",
-        body: "Koutek Beth makes activity cards that turn ordinary moments into small adventures, on trips, outdoors or at home. They needed a shop as warm and playful as the cards, that made buying simple for busy parents, and that they could run on their own.",
       },
       approach: {
         title: "Built for parents in a hurry.",
-        body: "Every card set sells two ways: as an instant PDF to print at home, or as a printed, laminated pack sent by PPL. Sets are sorted by age, so parents find the right one in seconds, and free cards let new visitors try before they buy.",
-        deliverables: [
-          "Brand-led design",
-          "WooCommerce shop",
-          "Instant PDF downloads",
-          "PPL shipping",
-          "Sets sorted by age",
-          "Free cards to download",
-          "Blog",
-          "SEO foundations",
-        ],
       },
-      outcome: {
-        title: "A shop that runs itself.",
-        items: [
-          {
-            title: "Orders and downloads are automatic",
-            body: "A PDF arrives the moment a parent pays; printed packs go straight to shipping.",
-          },
-          {
-            title: "The right set in seconds",
-            body: "Sorting by age replaced long product lists.",
-          },
-          {
-            title: "New sets go live in minutes",
-            body: "The client adds products and blog posts without us.",
-          },
-        ],
-      },
+      outcome: [
+        "Orders run themselves.",
+        "The right set takes seconds to find.",
+        "New sets go live without us.",
+      ],
       // Alt text for the screenshots.
       alts: {
         cover: "The Koutek Beth online shop",

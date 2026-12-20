@@ -1,10 +1,10 @@
 import { Link, Section, Text } from "react-email";
-import { site } from "@/content/site";
 import { fillLegal } from "@/content/legal";
+import { site } from "@/content/site";
 import { localizePath } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
 import { fill } from "@/i18n/format";
-import { choiceLabels, sampleEnquiry, type Enquiry } from "./enquiry";
+import { sampleEnquiry, serviceLabels, type Enquiry } from "./enquiry";
 import { Card, EmailLayout, Label, NightCard, Row } from "./layout";
 
 /** To the sender: "we've got your message", in the language they used the site in. */
@@ -13,7 +13,6 @@ export default function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
   const dict = dictionaries[locale];
   const copy = dict.email;
   const fields = dict.contact.fields;
-  const choices = choiceLabels(enquiry, locale);
 
   return (
     <EmailLayout
@@ -48,12 +47,8 @@ export default function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
       </Section>
       <Card>
         <Row label={fields.services} first>
-          {choices.services}
+          {serviceLabels(enquiry, locale)}
         </Row>
-        {choices.budget && <Row label={fields.budget}>{choices.budget}</Row>}
-        {choices.timeline && (
-          <Row label={fields.timeline}>{choices.timeline}</Row>
-        )}
         {enquiry.company && <Row label={fields.company}>{enquiry.company}</Row>}
         {enquiry.website && <Row label={fields.website}>{enquiry.website}</Row>}
         <Row label={fields.details}>{enquiry.details}</Row>

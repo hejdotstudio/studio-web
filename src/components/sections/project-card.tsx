@@ -63,11 +63,9 @@ export function ProjectCard({
 export function ProjectStage({
   project,
   href,
-  sizes = "(min-width: 900px) 50vw, 90vw",
 }: {
   project: Project;
   href: string;
-  sizes?: string;
 }) {
   return (
     <Link className="proj-media" href={href} tabIndex={-1} aria-hidden>
@@ -77,7 +75,7 @@ export function ProjectStage({
           alt=""
           width={project.cover.width}
           height={project.cover.height}
-          sizes={sizes}
+          sizes="(min-width: 900px) 50vw, 90vw"
         />
         {project.clip && <Clip {...project.clip} className="proj-clip" />}
       </span>

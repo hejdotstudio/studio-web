@@ -18,16 +18,12 @@ export const en = {
     home: "Home",
     letsTalk: "Get in touch",
     startProject: "Start a project",
-    getAudit: "Get the free audit",
     readCase: "See the project",
-    allWork: "All work",
     allServices: "All services",
     allPosts: "All articles",
     more: "Find out more",
-    dismiss: "Dismiss",
     optional: "optional",
     privacy: "Privacy policy",
-    privacyShort: "Privacy",
     cookies: {
       label: "About cookies",
       message:
@@ -207,7 +203,6 @@ export const en = {
   cta: {
     title: "Let’s talk.",
     body: "Tell us where you want to be in six months. Viktor reads every message himself and replies within two working days.",
-    email: "Or write directly",
   },
 
   footer: {
@@ -370,9 +365,6 @@ export const en = {
       company: "Company",
       website: "Website",
       details: "Where do you want to be in six months?",
-      // Not asked on the form any more; still used to label older enquiries in emails.
-      budget: "Budget",
-      timeline: "Timeline",
     },
     // The form asks one question at a time.
     flow: {
@@ -399,7 +391,6 @@ export const en = {
       back: "Previous question",
       next: "Next question",
       press: "press",
-      newLine: "Shift + Enter for a new line",
       progress: "Question {0} of {1}",
     },
     privacyNote: "We only use your details to reply.",
@@ -425,13 +416,6 @@ export const en = {
         "Marketing & ads",
         "SEO & care",
         "Free growth audit",
-      ],
-      budgets: ["< €3k", "€3k – €8k", "€8k – €20k", "€20k +"],
-      timelines: [
-        "As soon as possible",
-        "Within 3 months",
-        "Later this year",
-        "Just exploring",
       ],
     },
   },

@@ -14,7 +14,7 @@
 
 import type { Locale } from "@/i18n/config";
 
-export type PostCopy = {
+type PostCopy = {
   title: string;
   /** One or two sentences for the list and for search results. */
   excerpt: string;

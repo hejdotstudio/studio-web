@@ -6,13 +6,14 @@ import { FaqList } from "@/components/sections/faq-list";
 import { Label } from "@/components/sections/label";
 import { PageHead } from "@/components/sections/page-head";
 import { Process } from "@/components/sections/process";
-import { headArt } from "@/content/art";
 import { ProjectCard } from "@/components/sections/project-card";
 import { Go } from "@/components/ui/go";
 import { ArrowRight } from "@/components/ui/icons";
 import { ScrollWords } from "@/components/ui/scroll-words";
+import { headArt } from "@/content/art";
 import { getProject } from "@/content/projects";
 import { getServices, isServiceSlug, serviceSlugs } from "@/content/services";
+import { twoDigits } from "@/i18n/format";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
 
@@ -55,7 +56,7 @@ export default async function ServicePage({
   return (
     <>
       <PageHead
-        label={`(${String(index + 1).padStart(2, "0")}) ${service.name}`}
+        label={`(${twoDigits(index + 1)}) ${service.name}`}
         title={service.title}
         lede={service.lede}
         art={headArt[slug] && { ...headArt[slug], alt: service.alt }}
@@ -82,7 +83,7 @@ export default async function ServicePage({
             {service.includes.map((item, i) => (
               <li key={item} className="get rv">
                 <span className="get-n" aria-hidden>
-                  {String(i + 1).padStart(2, "0")}
+                  {twoDigits(i + 1)}
                 </span>
                 {service.art[i] && (
                   <Image
@@ -151,7 +152,7 @@ export default async function ServicePage({
                       />
                     </span>
                     <span className="other-n" aria-hidden>
-                      ({String(i + 1).padStart(2, "0")})
+                      ({twoDigits(i + 1)})
                     </span>
                     <b>
                       {other.name}

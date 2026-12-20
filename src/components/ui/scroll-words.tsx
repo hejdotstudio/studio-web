@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 /**
  * A big sentence whose words light up one after another as it scrolls through the
- * screen (`.sw` in globals.css, a CSS scroll-driven animation). Where that isn't
+ * screen (`.sw` in styles/motion.css, a CSS scroll-driven animation). Where that isn't
  * supported, or with reduced motion, the sentence simply shows.
  */
 export function ScrollWords({

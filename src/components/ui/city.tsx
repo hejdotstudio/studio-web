@@ -6,7 +6,7 @@ const LAYERS = ["0-ridge.jpg", "1-far.webp", "2-mid.webp", "3-front.webp"];
 
 /**
  * The city as stacked layers, so it can move in depth: the hero lets the far layers lag
- * as you scroll away, the footer lets them rise into place as you arrive (globals.css).
+ * as you scroll away, the footer lets them rise into place as you arrive (styles/hero.css, styles/footer.css).
  * With a label it is one image to screen readers; without, it is decoration.
  */
 export function City({

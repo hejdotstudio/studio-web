@@ -1,0 +1,152 @@
+/* ---------------------------------------------------------------- Footer */
+
+/* The bookend: the closing call in the sky, Ostrava, then night. */
+.foot {
+  color: var(--white);
+}
+.foot-sky {
+  background: var(--sky);
+  overflow: hidden;
+}
+.foot-cta {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 32px clamp(32px, 6vw, 96px);
+  align-items: end;
+  padding-top: var(--sec);
+}
+.foot-title {
+  font-size: clamp(2.8rem, 7vw, 6.6rem);
+  font-weight: 540;
+  font-stretch: 125%;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.foot-cta-r {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.foot-cta-r p {
+  color: var(--on-blue);
+  font-size: clamp(1.1rem, 1.35vw, 1.25rem);
+}
+.foot-direct {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.mail {
+  font-weight: 560;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+  overflow-wrap: anywhere;
+}
+.mail:hover {
+  color: var(--sun);
+}
+/* The footer's city rises into place as you arrive: the far layers start lower and catch
+   up with the near ones, the hero's parallax played the other way. */
+.foot-city {
+  overflow: hidden;
+  margin-top: -9vw;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .foot-city .city-layer {
+      animation: arrive linear both;
+      animation-timeline: --foot-city;
+      animation-range: entry 0% cover 55%;
+    }
+    .foot-city {
+      view-timeline: --foot-city;
+    }
+  }
+}
+@keyframes arrive {
+  from {
+    translate: 0 calc(var(--drift) * 1.6);
+  }
+}
+@media (max-width: 799px) {
+  .foot-cta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .foot-city {
+    margin-top: 0;
+    aspect-ratio: auto;
+    height: 260px;
+  }
+}
+.foot-night {
+  margin-top: -1px;
+  background: var(--night);
+  padding: clamp(40px, 5vw, 72px) 0 32px;
+}
+.foot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  gap: 40px clamp(24px, 4vw, 56px);
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+.foot-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.foot-brand p {
+  max-width: 26em;
+  color: rgb(221 227 255 / 0.75);
+  font-size: 15px;
+}
+.foot-grid h2 {
+  margin-bottom: 14px;
+  color: rgb(221 227 255 / 0.6);
+  font-size: 14px;
+  font-weight: 500;
+}
+.foot-grid ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.foot-grid ul a {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  transition: color 200ms;
+}
+.foot-grid ul a:hover {
+  color: var(--sun);
+}
+.foot-bot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+  color: rgb(221 227 255 / 0.6);
+  font-size: 13px;
+}
+.foot-bot a:hover {
+  color: var(--white);
+}
+.foot-bot .imprint {
+  flex-basis: 100%;
+}
+@media (max-width: 899px) {
+  .foot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .foot-brand {
+    grid-column: 1 / -1;
+  }
+}

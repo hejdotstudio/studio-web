@@ -1,10 +1,10 @@
 import { render } from "react-email";
 import { Resend } from "resend";
 import { site } from "@/content/site";
-import { dictionaries } from "@/i18n/dictionaries";
+import { serviceLabels, type Enquiry } from "@/emails/enquiry";
 import EnquiryConfirmation from "@/emails/enquiry-confirmation";
-import { choiceLabels, type Enquiry } from "@/emails/enquiry";
 import EnquiryNotification from "@/emails/enquiry-notification";
+import { dictionaries } from "@/i18n/dictionaries";
 
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
@@ -35,7 +35,7 @@ export async function sendEnquiry(
     return process.env.NODE_ENV !== "production";
   }
 
-  const services = choiceLabels(enquiry, "en").services;
+  const services = serviceLabels(enquiry, "en");
   const notification = await resend.emails.send(
     {
       from: site.email.from.notification,

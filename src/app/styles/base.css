@@ -1,0 +1,104 @@
+/* ---------------------------------------------------------------- Base */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f);
+  font-size: 17px;
+  line-height: 1.6;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+::selection {
+  background: var(--sun);
+  color: var(--night);
+}
+.skip {
+  position: fixed;
+  z-index: 100;
+  left: 16px;
+  top: 16px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--night);
+  font-weight: 600;
+  translate: 0 -200%;
+}
+.skip:focus {
+  translate: 0 0;
+}
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+  box-sizing: border-box;
+}
+.sec {
+  padding-block: var(--sec);
+}
+.sec + .sec:not(.tinted) {
+  padding-top: 0;
+}
+.tinted {
+  background: var(--white);
+}
+.sec.tinted + .sec {
+  padding-top: var(--sec);
+}
+
+/* Sections rise into place once (Reveal in the layout). Without JS they simply show. */
+.js .rv {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity 700ms var(--ease),
+    translate 900ms var(--ease);
+}
+.js .rv[data-in] {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .rv {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}

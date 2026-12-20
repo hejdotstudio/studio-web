@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "@/components/ui/icons";
 import { PageHead } from "@/components/sections/page-head";
-import { headArt } from "@/content/art";
 import { brandStyle, ProjectStage } from "@/components/sections/project-card";
 import { Go } from "@/components/ui/go";
+import { ArrowRight } from "@/components/ui/icons";
+import { headArt } from "@/content/art";
 import { getProjects } from "@/content/projects";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";

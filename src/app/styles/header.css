@@ -1,0 +1,310 @@
+/* ---------------------------------------------------------------- Header */
+
+.bar {
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto;
+  color: var(--white);
+  transition:
+    background-color 300ms,
+    box-shadow 300ms,
+    translate 450ms var(--ease);
+}
+.bar.solid {
+  background: var(--night);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.08);
+}
+.bar.away {
+  translate: 0 -100%;
+}
+html.menu-open .bar {
+  background: var(--night);
+  translate: 0 0;
+}
+.bar-in {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  height: 84px;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+  box-sizing: border-box;
+  transition: height 300ms var(--ease);
+}
+.bar.solid .bar-in {
+  height: 72px;
+}
+.logo {
+  justify-self: start;
+  display: inline-flex;
+}
+.logo svg {
+  height: 22px;
+  width: auto;
+}
+.bar-nav {
+  display: flex;
+  gap: 6px;
+}
+.bar-nav a {
+  position: relative;
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 560;
+  font-stretch: 110%;
+}
+.bar-nav a::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--sun);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 400ms var(--ease);
+}
+.bar-nav a:hover::after,
+.bar-nav a[aria-current]::after {
+  scale: 1 1;
+}
+.bar-r {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar .go {
+  --r: 17px;
+  --pr: 6px;
+  padding-left: 20px;
+  font-size: 15px;
+}
+.menu-btn {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 18px;
+  border: 1.5px solid rgb(255 255 255 / 0.5);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 560 15px/1 var(--f);
+  font-stretch: 110%;
+  cursor: pointer;
+}
+.menu-btn i {
+  position: relative;
+  width: 16px;
+  height: 10px;
+  border-block: 2px solid currentColor;
+  box-sizing: border-box;
+  transition: border-color 200ms;
+}
+html.menu-open .menu-btn i {
+  border-color: transparent;
+}
+html.menu-open .menu-btn i::before,
+html.menu-open .menu-btn i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2px;
+  height: 2px;
+  background: currentColor;
+  rotate: 45deg;
+}
+html.menu-open .menu-btn i::after {
+  rotate: -45deg;
+}
+
+/* The language menu. */
+.lang {
+  position: relative;
+}
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 46px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 600 14px/1 var(--f);
+  font-stretch: 110%;
+  cursor: pointer;
+  transition: background-color 200ms;
+}
+.lang-btn:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+.lang-btn svg {
+  width: 17px;
+  height: 17px;
+}
+.lang-btn .chev {
+  width: 14px;
+  height: 14px;
+  transition: rotate 300ms var(--ease);
+}
+.lang.open .chev {
+  rotate: 180deg;
+}
+.lang ul {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  min-width: 190px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 24px 50px -22px rgb(13 22 71 / 0.5);
+  opacity: 0;
+  translate: 0 -6px;
+  visibility: hidden;
+  transition:
+    opacity 200ms,
+    translate 300ms var(--ease),
+    visibility 0s 300ms;
+}
+.lang.open ul {
+  opacity: 1;
+  translate: 0 0;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.lang li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 12px;
+  border-radius: 12px;
+  font-weight: 560;
+  font-size: 15px;
+}
+.lang li a:hover {
+  background: var(--paper);
+}
+.lang li a small {
+  color: var(--dim);
+  font-size: 12px;
+  font-weight: 650;
+}
+.lang li a[aria-current="true"] {
+  color: var(--sky);
+}
+
+/* The full-screen menu, below 900px: night blue, the city at its foot. */
+.mmenu {
+  position: fixed;
+  z-index: 45;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 108px var(--pad) 0;
+  overflow: hidden;
+  background: linear-gradient(var(--night) 25%, var(--sky) 64%);
+  color: var(--white);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 250ms,
+    visibility 0s 250ms;
+}
+html.menu-open .mmenu {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.mmenu > nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.mmenu > nav a {
+  font-size: clamp(2.2rem, 10vw, 3.6rem);
+  font-weight: 540;
+  font-stretch: 125%;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  translate: 0 16px;
+  opacity: 0;
+  transition:
+    translate 500ms var(--ease) calc(var(--i) * 50ms),
+    opacity 300ms calc(var(--i) * 50ms),
+    color 200ms;
+}
+html.menu-open .mmenu > nav a {
+  translate: 0 0;
+  opacity: 1;
+}
+.mmenu > nav a[aria-current] {
+  color: var(--sun);
+}
+.m-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 560;
+}
+.m-langs {
+  display: flex;
+  gap: 6px;
+}
+.m-langs a {
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  height: 40px;
+  border: 1.5px solid rgb(255 255 255 / 0.5);
+  border-radius: 999px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.m-langs a[aria-current="true"] {
+  background: var(--sun);
+  border-color: var(--sun);
+  color: var(--night);
+}
+.m-city {
+  margin-top: auto;
+  margin-inline: calc(var(--pad) * -1);
+  width: calc(100% + var(--pad) * 2);
+  max-width: none;
+  height: 34vh;
+  object-fit: cover;
+  object-position: 58% 100%;
+}
+
+@media (max-width: 899px) {
+  .bar-in {
+    grid-template-columns: auto 1fr;
+  }
+  .bar-nav,
+  .bar .lang {
+    display: none;
+  }
+  .menu-btn {
+    display: inline-flex;
+  }
+}
+@media (max-width: 519px) {
+  .bar .go {
+    display: none;
+  }
+}

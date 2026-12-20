@@ -1,0 +1,92 @@
+/* ---------------------------------------------------------------- Process */
+
+/* BlueGhost's manner: one big light sentence in the sky, then cards in night blue. */
+.process {
+  padding-block: var(--sec);
+  background: var(--sky);
+  color: var(--white);
+}
+.process .label-row,
+.outcome .label-row {
+  --hair: rgb(255 255 255 / 0.6);
+  border-color: var(--hair);
+}
+.process-title {
+  max-width: 30ch;
+  font-size: clamp(1.8rem, 3.6vw, 3.4rem);
+  font-weight: 300;
+  font-stretch: 108%;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: clamp(48px, 6vw, 88px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  padding: clamp(22px, 2.4vw, 32px);
+  box-sizing: border-box;
+  border-radius: var(--r-l);
+  background: var(--night);
+}
+.steps li:nth-child(2) {
+  transition-delay: 80ms;
+}
+.steps li:nth-child(3) {
+  transition-delay: 160ms;
+}
+.steps li:nth-child(4) {
+  transition-delay: 240ms;
+}
+.step-n {
+  position: absolute;
+  top: clamp(22px, 2.4vw, 32px);
+  left: clamp(22px, 2.4vw, 32px);
+  z-index: 1;
+  color: var(--sun);
+  font-size: 15px;
+  font-weight: 600;
+  font-stretch: 110%;
+}
+/* The illustration fills the top of the card, flush with its top and side edges, so what
+   runs off the picture runs off the card. */
+.step-art {
+  display: block;
+  width: calc(100% + 2 * clamp(22px, 2.4vw, 32px));
+  max-width: none;
+  height: auto;
+  margin: calc(clamp(22px, 2.4vw, 32px) * -1)
+    calc(clamp(22px, 2.4vw, 32px) * -1) 0;
+}
+.steps h3 {
+  font-size: clamp(1.4rem, 1.9vw, 1.75rem);
+  font-weight: 540;
+  font-stretch: 122%;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+}
+.steps p {
+  color: var(--on-blue);
+  font-size: 16px;
+  line-height: 1.5;
+}
+@media (max-width: 1023px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 559px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

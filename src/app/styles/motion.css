@@ -1,0 +1,96 @@
+/* ---------------------------------------------------------------- Scroll-driven motion */
+
+/* Scroll-linked motion, all CSS scroll-driven animations (no scroll listeners), only where
+   supported and only without reduced motion; otherwise everything simply shows.
+   - .sw (ScrollWords): the words of a big sentence light up in reading order while it
+     passes through the screen.
+   - .label-row: the hairline under a section label draws itself across.
+   - .step-art, .get-art: card illustrations settle from their bleeding corner.
+   - Projects: the card's phone rises beside its browser; on a case study the phone
+     captures scroll through the whole site, the colour circles pop in one by one and
+     the second screenshot rises over the first. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sw {
+      view-timeline: --sw;
+    }
+    .sw span {
+      opacity: 0.2;
+      animation: lit linear both;
+      animation-timeline: --sw;
+      animation-range: cover calc(10% + var(--i) / var(--n) * 34%) cover
+        calc(16% + var(--i) / var(--n) * 34%);
+    }
+    div.label-row,
+    .process div.label-row,
+    .outcome div.label-row,
+    .price-band div.label-row {
+      position: relative;
+      border-bottom-color: transparent;
+    }
+    .label-row::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 1px;
+      background: var(--hair, var(--line-strong));
+      transform-origin: 0 50%;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 40%;
+    }
+    .step-art,
+    .get-art {
+      transform-origin: 100% 0;
+      animation: settle-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    .proj-phone {
+      animation: lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+    .phone-scroll img {
+      animation: page-through linear both;
+      animation-timeline: --screen;
+      animation-range: cover 20% cover 85%;
+    }
+    .swatches li {
+      animation: pop linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i) * 10%) entry
+        calc(50% + var(--i) * 10%);
+    }
+    .case-shot:nth-child(even) {
+      animation: lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+  }
+}
+@keyframes lift {
+  from {
+    translate: 0 30%;
+  }
+}
+@keyframes page-through {
+  to {
+    translate: 0 calc(-100% + 100cqh);
+  }
+}
+@keyframes pop {
+  from {
+    scale: 0.4;
+  }
+}
+@keyframes lit {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes draw {
+  from {
+    scale: 0 1;
+  }
+}

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 /** A short, silent, looping video. */
 export type ClipSource = {
-  /** An MP4 (H.264) in /public, e.g. "/work/koutek-beth/clips/home-sm.mp4". */
+  /** An MP4 (H.264) in /public, e.g. "/work/koutek-beth/clips/home.mp4". */
   src: string;
   /** Its first frame as a JPG: shown until it plays, and instead of it with reduced motion. */
   poster: string;

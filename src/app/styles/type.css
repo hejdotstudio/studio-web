@@ -1,0 +1,57 @@
+/* ---------------------------------------------------------------- Type */
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+.h1,
+.hero-title {
+  font-size: clamp(2.5rem, 5.4vw, 5.1rem);
+  font-weight: 540;
+  font-stretch: 125%;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.h2 {
+  font-size: clamp(2rem, 3.9vw, 3.6rem);
+  font-weight: 540;
+  font-stretch: 125%;
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.lede {
+  font-size: clamp(1.1rem, 1.35vw, 1.3rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.sec-title {
+  max-width: 18ch;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+.statement {
+  max-width: 26ch;
+  font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+  font-weight: 460;
+  font-stretch: 112%;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+/* (ant)'s section title: lowercase words in brackets over a hairline. */
+.label-row {
+  margin-bottom: clamp(28px, 3.6vw, 52px);
+  padding-bottom: clamp(14px, 1.6vw, 20px);
+  border-bottom: 1px solid var(--line-strong);
+}
+.label {
+  font-size: clamp(1.2rem, 1.8vw, 1.7rem);
+  font-weight: 560;
+  font-stretch: 118%;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+}

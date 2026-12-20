@@ -1,0 +1,474 @@
+/* ---------------------------------------------------------------- Contact */
+
+.c-head {
+  padding-bottom: var(--sec);
+}
+.c-in {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.c-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.c-intro .lede {
+  color: var(--on-blue);
+}
+.c-person {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.c-person b {
+  display: block;
+  font-weight: 600;
+  font-stretch: 110%;
+}
+.c-person span {
+  color: var(--on-blue);
+  font-size: 15px;
+}
+.ava {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--white);
+}
+.c-direct {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  color: var(--on-blue);
+  font-size: 15px;
+}
+.mail-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 6px 6px 6px 18px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.5);
+  color: var(--white);
+}
+.mail-pill a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 560;
+}
+.mail-pill a svg {
+  flex: none;
+}
+/* The phone, a quieter pill under the email. */
+.tel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px 12px 18px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.5);
+  color: var(--white);
+  font-weight: 560;
+  transition: box-shadow 200ms;
+}
+.tel-pill svg {
+  flex: none;
+}
+.tel-pill:hover {
+  box-shadow: inset 0 0 0 1.5px var(--sun);
+}
+.mp-copy {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--night);
+  cursor: pointer;
+}
+.mp-copy span {
+  grid-area: 1 / 1;
+  display: grid;
+  transition:
+    opacity 200ms,
+    scale 300ms var(--ease);
+}
+.mp-copy svg {
+  width: 18px;
+  height: 18px;
+}
+.mp-copy .cp-b,
+.mp-copy.done .cp-a {
+  opacity: 0;
+  scale: 0.5;
+}
+.mp-copy.done .cp-b {
+  opacity: 1;
+  scale: 1;
+}
+.c-card {
+  padding: clamp(22px, 3.4vw, 44px);
+  border-radius: var(--r-xl);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 50px 80px -50px rgb(5 10 40 / 0.85);
+}
+@media (max-width: 899px) {
+  .c-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The form, one question at a time (contact-form.tsx). It keeps one height whichever
+   question shows. */
+.c-form {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 24px;
+  min-height: 440px;
+}
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.tf-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.tf-count {
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+.tf-bar {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.tf-bar i {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: var(--sky);
+  transform-origin: left;
+  transition: scale 600ms var(--ease);
+}
+.tf-steps {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+}
+.tf-step {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  animation: tf-in 500ms var(--ease);
+}
+.tf-step[hidden] {
+  display: none;
+}
+@keyframes tf-in {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+}
+.tf[data-back] .tf-step {
+  animation-name: tf-back;
+}
+@keyframes tf-back {
+  from {
+    opacity: 0;
+    translate: 0 -20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tf-step {
+    animation: none;
+  }
+}
+.tf-q {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+  font-weight: 540;
+  font-stretch: 125%;
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.tf-hint {
+  margin: 10px 0 0;
+  color: var(--dim);
+  font-size: 15px;
+}
+.tf-in {
+  display: block;
+  width: 100%;
+  margin-top: 26px;
+  padding: 0 0 12px;
+  border: 0;
+  border-bottom: 2px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 clamp(1.15rem, 1.7vw, 1.4rem) / 1.35 var(--f);
+  outline: none;
+  transition: border-color 250ms;
+}
+.tf-in::placeholder {
+  color: #737891;
+}
+.tf-in:hover {
+  border-color: rgb(11 13 28 / 0.35);
+}
+.tf-in:focus {
+  border-color: var(--sky);
+}
+textarea.tf-in {
+  resize: none;
+  height: calc(3 * 1.35em + 12px);
+}
+.tf-in[aria-invalid] {
+  border-color: var(--err);
+}
+.tf-pair {
+  display: grid;
+  gap: 18px 24px;
+}
+@media (min-width: 640px) {
+  .tf-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.tf-pair label {
+  margin-top: 24px;
+}
+.tf-pair .tf-in {
+  margin-top: 8px;
+}
+.tf-lab {
+  display: block;
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 560;
+}
+.tf-lab small {
+  font-size: inherit;
+  font-weight: 500;
+}
+.tf-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.tf-opt {
+  position: relative;
+  cursor: pointer;
+}
+.tf-opt input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.tf-opt span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px 6px 6px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 15px;
+  font-weight: 600;
+  font-stretch: 105%;
+  transition:
+    background-color 200ms,
+    border-color 200ms,
+    color 200ms;
+}
+.tf-opt kbd {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--dim);
+  font: 700 12px/1 var(--f);
+  transition:
+    background-color 200ms,
+    color 200ms;
+}
+.tf-opt kbd > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 200ms,
+    scale 300ms var(--ease);
+}
+.tf-opt kbd svg {
+  width: 15px;
+  height: 15px;
+  opacity: 0;
+  scale: 0.5;
+}
+.tf-opt:hover span {
+  border-color: var(--sky);
+}
+.tf-opt input:checked + span {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: var(--white);
+}
+.tf-opt input:checked + span kbd {
+  background: var(--sun);
+  color: var(--ink);
+}
+.tf-opt input:checked + span kbd b {
+  opacity: 0;
+  scale: 0.5;
+}
+.tf-opt input:checked + span kbd svg {
+  opacity: 1;
+  scale: 1;
+}
+.tf-opt input:focus-visible + span {
+  outline: 3px solid var(--sky);
+  outline-offset: 3px;
+}
+.err {
+  margin: 10px 0 0;
+  color: var(--err);
+  font-size: 15px;
+  font-weight: 600;
+}
+.tf-note {
+  margin: 16px 0 0;
+  color: var(--dim);
+  font-size: 14px;
+}
+.tf-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+.tf-foot .alert {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--err);
+  font-size: 15px;
+  font-weight: 600;
+}
+.tf-act {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.tf-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--dim);
+  font-size: 14px;
+}
+.tf-key b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.tf-key svg {
+  width: 14px;
+  height: 14px;
+}
+.tf-nav {
+  display: flex;
+  gap: 6px;
+}
+.tf-nav button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 200ms,
+    border-color 200ms,
+    color 200ms;
+}
+.tf-nav button:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+.tf-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.tf-nav svg {
+  width: 18px;
+  height: 18px;
+}
+.f-done {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  background: var(--white);
+  animation: rise 600ms var(--ease) both;
+  transform-origin: 0 100%;
+}
+.f-done h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 540;
+  font-stretch: 125%;
+  line-height: 1;
+  letter-spacing: -0.012em;
+}
+.f-done p {
+  margin: 0;
+  color: var(--dim);
+  font-size: 18px;
+}
+.ok-ic {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--sun);
+  font-size: 30px;
+}

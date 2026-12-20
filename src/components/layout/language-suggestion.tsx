@@ -11,11 +11,13 @@ import {
   type Locale,
 } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { LOCALE_CHOICE_KEY } from "./language-switcher";
+import { LOCALE_CHOICE_KEY, rememberChoice } from "./language-switcher";
 import { Note } from "./note";
 
 type Suggestions = Record<Locale, Dictionary["suggestion"]>;
 
+// Dismissed in this page view, for when storage is unavailable.
+let hidden = false;
 const listeners = new Set<() => void>();
 
 function subscribe(onChange: () => void) {
@@ -31,17 +33,12 @@ function readChoice() {
   }
 }
 
+/** Remembers the choice and closes the card (for this page view, without storage). */
 function saveChoice(locale: Locale) {
-  try {
-    localStorage.setItem(LOCALE_CHOICE_KEY, locale);
-  } catch {
-    // Without storage the card simply closes for this page view.
-  }
+  rememberChoice(locale);
   hidden = true;
   listeners.forEach((listener) => listener());
 }
-
-let hidden = false;
 
 /** The browser's first preferred language that the site supports, if any. */
 function preferredLocale(): Locale | null {
@@ -100,12 +97,7 @@ export function LanguageSuggestion({
           {copy.action}
           <GoArrow />
         </a>
-        <button
-          type="button"
-          onClick={() => saveChoice(locale)}
-          className="tl"
-          style={{ background: "none", border: 0, cursor: "pointer" }}
-        >
+        <button type="button" onClick={() => saveChoice(locale)} className="tl">
           {copy.dismiss}
         </button>
       </div>

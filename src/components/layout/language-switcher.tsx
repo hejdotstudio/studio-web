@@ -7,7 +7,6 @@ import {
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
-import { Glide } from "@/components/ui/glide";
 import { CaretDown, Globe } from "@/components/ui/icons";
 import { useI18n } from "@/i18n/client";
 import {
@@ -30,7 +29,7 @@ function useAlternates() {
 }
 
 /** Remembers an explicit choice, so the language suggestion doesn't come back. */
-function rememberChoice(locale: Locale) {
+export function rememberChoice(locale: Locale) {
   try {
     localStorage.setItem(LOCALE_CHOICE_KEY, locale);
   } catch {
@@ -134,7 +133,7 @@ export function LanguageMenu() {
         <span>{locale.toUpperCase()}</span>
         <CaretDown className="chev" />
       </button>
-      <Glide as="ul" watch={open}>
+      <ul>
         {alternates.map((item) => (
           <li key={item.locale}>
             <a
@@ -150,7 +149,7 @@ export function LanguageMenu() {
             </a>
           </li>
         ))}
-      </Glide>
+      </ul>
     </div>
   );
 }

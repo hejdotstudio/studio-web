@@ -15,6 +15,7 @@ import { Rich } from "@/components/ui/rich";
 import { useI18n } from "@/i18n/client";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { submitContact, type ContactState } from "./actions";
+import { twoDigits } from "@/i18n/format";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -31,7 +32,6 @@ const STEPS: { key: string; fields: Field[] }[] = [
 ];
 const LAST = STEPS.length - 1;
 const LETTERS = "ABCDEFGHIJ";
-const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
  * The enquiry form, one question at a time: what they need, their name, their email, the
@@ -234,7 +234,7 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
 
       <div className="tf-top">
         <span className="tf-count" aria-label={progress}>
-          {pad(step + 1)} / {pad(STEPS.length)}
+          {twoDigits(step + 1)} / {twoDigits(STEPS.length)}
         </span>
         <span className="tf-bar" aria-hidden>
           <i style={{ scale: `${(step + 1) / STEPS.length} 1` }} />

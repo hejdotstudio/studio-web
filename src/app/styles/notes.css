@@ -1,0 +1,39 @@
+/* ---------------------------------------------------------------- Notes */
+
+.note {
+  position: fixed;
+  z-index: 40;
+  left: 16px;
+  bottom: 16px;
+  display: grid;
+  gap: 14px;
+  max-width: min(380px, calc(100vw - 32px));
+  padding: 18px 20px;
+  box-sizing: border-box;
+  border-radius: 22px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 24px 50px -24px rgb(13 22 71 / 0.55);
+  animation: rise 600ms var(--ease) both;
+}
+.note p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.note .go {
+  --r: 16px;
+  --pr: 6px;
+  padding-left: 18px;
+  font-size: 15px;
+}
+.tl {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: 560 15px/1.2 var(--f);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}

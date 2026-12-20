@@ -17,7 +17,7 @@ import {
 import { site } from "@/content/site";
 import type { Locale } from "@/i18n/config";
 
-// Brand tokens from src/app/globals.css. Email clients can't read CSS variables, so the
+// Brand tokens from src/app/styles/tokens.css. Email clients can't read CSS variables, so the
 // values are repeated here. Keep the two in step.
 const colors = {
   sky: "#3654ea",

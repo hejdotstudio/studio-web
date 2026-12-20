@@ -19,7 +19,7 @@ export const cs: LegalDocs = {
       {
         heading: "Co shromažďujeme a proč",
         blocks: [
-          "Když nám pošlete poptávku přes kontaktní formulář, dostaneme údaje, které vyplníte: jméno, e-mailovou adresu, firmu (pokud ji uvedete), vybrané služby, rozpočet a termín a vaši zprávu.",
+          "Když nám pošlete poptávku přes kontaktní formulář, dostaneme údaje, které vyplníte: jméno, e-mailovou adresu, firmu a web (pokud je uvedete), vybrané služby a vaši zprávu.",
           "Používáme je jen k tomu, abychom vám odpověděli, připravili nabídku a v případě spolupráce realizovali projekt. Právním základem je provedení opatření před uzavřením smlouvy na vaši žádost (čl. 6 odst. 1 písm. b) GDPR) a náš oprávněný zájem odpovídat na poptávky (čl. 6 odst. 1 písm. f) GDPR).",
           "Totéž platí, když nám napíšete přímo e-mailem.",
           "Vaše údaje nikdy nepoužíváme pro newslettery ani marketing a nikdy je neprodáváme.",

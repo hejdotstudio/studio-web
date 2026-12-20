@@ -1,11 +1,11 @@
 import { Link, Section, Text } from "react-email";
 import { site } from "@/content/site";
-import { choiceLabels, sampleEnquiry, type Enquiry } from "./enquiry";
+import { sampleEnquiry, serviceLabels, type Enquiry } from "./enquiry";
 import { Card, EmailLayout, PillButton, Row } from "./layout";
 
 /** To the studio (sales@): a new enquiry, always in English. Replying goes to the sender. */
 export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
-  const choices = choiceLabels(enquiry, "en");
+  const services = serviceLabels(enquiry, "en");
   const language = new Intl.DisplayNames(["en"], { type: "language" }).of(
     enquiry.locale,
   );
@@ -18,7 +18,7 @@ export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
   return (
     <EmailLayout
       locale="en"
-      preview={`${enquiry.name}${enquiry.company ? ` (${enquiry.company})` : ""}: ${choices.services}`}
+      preview={`${enquiry.name}${enquiry.company ? ` (${enquiry.company})` : ""}: ${services}`}
       label="New enquiry"
       title={enquiry.name}
       soft={enquiry.company || undefined}
@@ -39,9 +39,7 @@ export default function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
         <Row label="Project details" first>
           {enquiry.details}
         </Row>
-        <Row label="What they need">{choices.services}</Row>
-        {choices.budget && <Row label="Budget">{choices.budget}</Row>}
-        {choices.timeline && <Row label="Timeline">{choices.timeline}</Row>}
+        <Row label="What they need">{services}</Row>
         <Row label="Email">
           <Link href={`mailto:${enquiry.email}`} className="text-sky underline">
             {enquiry.email}

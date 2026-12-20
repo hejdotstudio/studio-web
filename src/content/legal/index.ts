@@ -5,7 +5,7 @@ import { cs } from "./cs";
 import { en } from "./en";
 import type { LegalDocs } from "./types";
 
-export type { LegalBlock, LegalDoc } from "./types";
+export type { LegalBlock } from "./types";
 
 const docs: Record<Locale, LegalDocs> = {
   cs: withCzechSpacing(cs),

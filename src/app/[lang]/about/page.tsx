@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Label } from "@/components/sections/label";
 import { PageHead } from "@/components/sections/page-head";
-import { headArt } from "@/content/art";
 import { Go } from "@/components/ui/go";
 import { ScrollWords } from "@/components/ui/scroll-words";
+import { headArt } from "@/content/art";
 import { founder } from "@/content/studio";
+import { twoDigits } from "@/i18n/format";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
 
@@ -69,7 +70,7 @@ export default async function AboutPage() {
             {copy.partner.items.map((item, i) => (
               <li key={item.title} className="rv">
                 <span className="col-n" aria-hidden>
-                  ({String(i + 1).padStart(2, "0")})
+                  ({twoDigits(i + 1)})
                 </span>
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
@@ -88,7 +89,7 @@ export default async function AboutPage() {
           <ol className="rows">
             {copy.beliefs.items.map((item, i) => (
               <li key={item.title} className="rv">
-                <span aria-hidden>({String(i + 1).padStart(2, "0")})</span>
+                <span aria-hidden>({twoDigits(i + 1)})</span>
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
               </li>

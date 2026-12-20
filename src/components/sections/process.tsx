@@ -1,7 +1,8 @@
 import Image from "next/image";
-import type { Dictionary } from "@/i18n/dictionaries";
 import { ScrollWords } from "@/components/ui/scroll-words";
+import type { Dictionary } from "@/i18n/dictionaries";
 import { Label } from "./label";
+import { twoDigits } from "@/i18n/format";
 
 // One illustration per step, in the order of the steps (public/art/steps): the call, the
 // design, the launch, the growth. Each fills the top of its card and runs off the card's
@@ -22,7 +23,7 @@ export function Process({ copy }: { copy: Dictionary["home"]["process"] }) {
           {copy.steps.map((step, i) => (
             <li key={step.title} className="rv">
               <span className="step-n" aria-hidden>
-                {String(i + 1).padStart(2, "0")}
+                {twoDigits(i + 1)}
               </span>
               {ART[i] && (
                 <Image

@@ -4,7 +4,7 @@
 
 export type LegalBlock = string | { list: string[] };
 
-export type LegalDoc = {
+type LegalDoc = {
   title: string;
   description: string;
   intro: string;

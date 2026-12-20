@@ -5,8 +5,7 @@ import { ArticleBody } from "@/components/blog/article-body";
 import { PageHead } from "@/components/sections/page-head";
 import { ArrowLeft } from "@/components/ui/icons";
 import { getPost, posts, readingMinutes } from "@/content/posts";
-import { localeTags } from "@/i18n/config";
-import { fill } from "@/i18n/format";
+import { fill, formatDate } from "@/i18n/format";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
 
@@ -41,16 +40,12 @@ export default async function PostPage({
   const { dict, href, locale } = await getI18n();
   const post = getPost(locale, slug);
   if (!post) notFound();
-  const date = new Intl.DateTimeFormat(localeTags[locale], {
-    dateStyle: "long",
-    timeZone: "UTC",
-  }).format(new Date(post.date));
 
   return (
     <>
       <PageHead label={dict.blog.label} title={post.title} lede={post.excerpt}>
         <p className="phead-meta">
-          <time dateTime={post.date}>{date}</time> ·{" "}
+          <time dateTime={post.date}>{formatDate(locale, post.date)}</time> ·{" "}
           {fill(dict.blog.minutes, readingMinutes(post.body))}
         </p>
       </PageHead>

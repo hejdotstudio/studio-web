@@ -12,6 +12,7 @@ import { plain } from "@/components/ui/rich";
 import { fontClass } from "@/content/project-fonts";
 import { getNextProject, getProject, projectMeta } from "@/content/projects";
 import { founder } from "@/content/studio";
+import { twoDigits } from "@/i18n/format";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
 
@@ -231,7 +232,7 @@ export default async function CaseStudyPage({
           <ol className="outcome-list">
             {project.outcome.map((line, i) => (
               <li key={line} className="rv">
-                <span aria-hidden>({String(i + 1).padStart(2, "0")})</span>
+                <span aria-hidden>({twoDigits(i + 1)})</span>
                 {line}
               </li>
             ))}

@@ -1,0 +1,40 @@
+/* The markup uses no Tailwind utilities; Tailwind supplies only its reset (preflight),
+   which takes the page's default font from here. */
+@theme {
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --sky: #3654ea;
+  --night: #0d1647;
+  --ink: #0d1647;
+  --paper: #f1f2f6;
+  --white: #ffffff;
+  --sun: #ffd35c;
+  --mist: #e3e8fb;
+  /* Secondary text: on paper and white, and tinted from the sky on blue. */
+  --dim: #4b5274;
+  --on-blue: #dde3ff;
+  --line: rgb(13 22 71 / 0.14);
+  --line-strong: rgb(13 22 71 / 0.85);
+  --err: #c2330c;
+  /* The service panels' tints, after the illustrations: cool steel, a warm window, cool
+     steel, the searchlight. */
+  --t0: #dfe5fc;
+  --t1: #fbedcf;
+  --t2: #e4e7ee;
+  --t3: #f7f0d6;
+
+  --pad: clamp(18px, 4vw, 56px);
+  --max: 1360px;
+  --sec: clamp(72px, 9vw, 136px);
+  --r-xl: 32px;
+  --r-l: 24px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --f: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+
+  color-scheme: light;
+  scrollbar-color: var(--sky) var(--paper);
+  accent-color: var(--sky);
+}

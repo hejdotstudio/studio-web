@@ -9,7 +9,6 @@ import type { Dictionary } from "@/i18n/dictionaries";
  * ridge, the far panel blocks, the landmarks and the dark rooftops. As you scroll, the far
  * ones lag behind the near ones, so the city gains depth.
  */
-
 export function Hero({
   copy,
   alt,

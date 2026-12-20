@@ -149,33 +149,3 @@ export function getNextProject(dict: Dictionary, slug: string) {
   const index = projects.findIndex((project) => project.slug === slug);
   return projects[(index + 1) % projects.length];
 }
-
-/** What a project card shows: plain data, safe to hand to a client component. */
-export type FeatureProject = Pick<
-  Project,
-  | "slug"
-  | "title"
-  | "summary"
-  | "services"
-  | "cover"
-  | "clip"
-  | "facts"
-  | "brand"
-  | "phoneCover"
->;
-
-export function featureOf(project: Project): FeatureProject {
-  const { slug, title, summary, services, cover, clip, facts, brand } = project;
-  const { phoneCover } = project;
-  return {
-    slug,
-    title,
-    summary,
-    services,
-    cover,
-    clip,
-    facts,
-    brand,
-    phoneCover,
-  };
-}

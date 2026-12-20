@@ -5,7 +5,7 @@ import { ArrowRight } from "./icons";
 /**
  * The site's button: a pill with the label and the arrow in a round well. On hover the
  * well grows, as a true circle, until it fills the pill, the label changes colour with it
- * and the arrow turns (`.go` in globals.css). `sun` is the main action on blue, `ink` on
+ * and the arrow turns (`.go` in styles/buttons.css). `sun` is the main action on blue, `ink` on
  * light surfaces, `line` the quieter second action. One main action per place.
  */
 export function Go({

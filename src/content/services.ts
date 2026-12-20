@@ -28,7 +28,7 @@ type ServiceMeta = {
   art: string[];
 };
 
-export const serviceMeta: Record<ServiceSlug, ServiceMeta> = {
+const serviceMeta: Record<ServiceSlug, ServiceMeta> = {
   websites: {
     formChoice: 0,
     faq: [0, 2, 3],

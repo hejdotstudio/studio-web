@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/sections/page-head";
-import { headArt } from "@/content/art";
 import { Go } from "@/components/ui/go";
+import { headArt } from "@/content/art";
 import { postsIn, readingMinutes } from "@/content/posts";
-import { localeTags } from "@/i18n/config";
-import { fill } from "@/i18n/format";
+import { fill, formatDate } from "@/i18n/format";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
 
@@ -22,10 +21,6 @@ export default async function BlogPage() {
   const { dict, href, locale } = await getI18n();
   const copy = dict.blog;
   const posts = postsIn(locale);
-  const date = new Intl.DateTimeFormat(localeTags[locale], {
-    dateStyle: "long",
-    timeZone: "UTC",
-  });
 
   return (
     <>
@@ -43,7 +38,7 @@ export default async function BlogPage() {
                 <li key={post.slug} className="rv">
                   <Link href={href(`/blog/${post.slug}`)}>
                     <time dateTime={post.date}>
-                      {date.format(new Date(post.date))} ·{" "}
+                      {formatDate(locale, post.date)} ·{" "}
                       {fill(copy.minutes, readingMinutes(post.body))}
                     </time>
                     <h2>{post.title}</h2>

@@ -1,0 +1,123 @@
+/* ---------------------------------------------------------------- Inner pages */
+
+.phead {
+  background: var(--sky);
+  color: var(--white);
+  padding: clamp(136px, 14vw, 196px) 0 clamp(64px, 7vw, 104px);
+}
+.phead-in {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(32px, 5vw, 80px);
+}
+.phead.has-art {
+  padding-bottom: 0;
+}
+.phead-txt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 1000px;
+}
+.phead-label {
+  color: var(--on-blue);
+  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+  font-weight: 560;
+  font-stretch: 118%;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+}
+.phead .lede {
+  max-width: 36em;
+  color: var(--on-blue);
+}
+.phead-meta {
+  color: var(--on-blue);
+  font-size: 15px;
+}
+.phead .acts {
+  margin-top: 8px;
+}
+/* The scene runs edge to edge under the text, shown whole at its own size. Its sky is
+   repainted in the exact --sky, so there is no edge to see. */
+.phead-scene {
+  margin-top: clamp(16px, 3vw, 40px);
+}
+.phead-scene img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+/* Three numbered columns over a hairline: pricing, how we work together. */
+.cols3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cols3 li {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-strong);
+}
+.cols3 li:nth-child(2) {
+  transition-delay: 80ms;
+}
+.cols3 li:nth-child(3) {
+  transition-delay: 160ms;
+}
+.col-n {
+  color: var(--dim);
+  font-size: 15px;
+  font-weight: 600;
+}
+.cols3 h3 {
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  font-weight: 540;
+  font-stretch: 122%;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+}
+.cols3 p {
+  color: var(--dim);
+}
+@media (max-width: 799px) {
+  .cols3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The free audit: a block of sun. */
+.audit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+  padding: clamp(32px, 5vw, 72px);
+  border-radius: var(--r-xl);
+  background: var(--sun);
+  color: var(--night);
+}
+.audit > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.audit p {
+  font-size: clamp(1.1rem, 1.35vw, 1.3rem);
+  line-height: 1.5;
+}
+@media (max-width: 799px) {
+  .audit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

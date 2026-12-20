@@ -3,7 +3,6 @@
 
 export const founder = {
   name: "Viktor Čierňava",
-  initials: "VČ",
-  /** A portrait in /public (e.g. "/studio/viktor.jpg", 4:5). Until set, the initials show. */
+  /** A portrait in /public (e.g. "/studio/viktor.jpg", 4:5). Pages leave it out until set. */
   photo: "/studio/viktor.jpg" as string | undefined,
 };

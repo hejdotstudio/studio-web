@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { pages, site } from "@/content/site";
 import { postsIn } from "@/content/posts";
 import { projectMeta } from "@/content/projects";
 import { serviceSlugs } from "@/content/services";
+import { pages, site } from "@/content/site";
 import { locales, localizePath } from "@/i18n/config";
 
 /** Every page in every language, each listing its translations as hreflang alternates. */

@@ -1,0 +1,72 @@
+/* ---------------------------------------------------------------- Prose and legal */
+
+.prose {
+  max-width: 44em;
+  font-size: 18px;
+  line-height: 1.7;
+}
+.prose h2 {
+  margin: 2em 0 0.6em;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-weight: 540;
+  font-stretch: 118%;
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+}
+.prose > :first-child h2,
+.prose > h2:first-child {
+  margin-top: 0;
+}
+.prose p,
+.prose ul {
+  margin: 0 0 1em;
+}
+.prose ul {
+  padding-left: 1.2em;
+}
+.prose a {
+  color: var(--sky);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.legal-toc {
+  position: sticky;
+  top: 100px;
+}
+.legal-toc p {
+  margin-bottom: 12px;
+  font-weight: 600;
+  font-stretch: 110%;
+}
+.legal-toc ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.legal-toc a {
+  color: var(--dim);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.legal-toc a:hover {
+  color: var(--ink);
+}
+.legal .prose section {
+  scroll-margin-top: 100px;
+}
+@media (max-width: 899px) {
+  .legal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .legal-toc {
+    position: static;
+  }
+}

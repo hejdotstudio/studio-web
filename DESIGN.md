@@ -4,7 +4,7 @@
 
 Hej Studio is a small studio in Ostrava building websites, e-shops and marketing for startups and small firms across Czechia, and staying on after launch. Viktor reads every enquiry; the free growth audit is the easy first step.
 
-Everything lives in `src/app/globals.css`: tokens in `@theme` and `:root`, components as plain classes grouped by section.
+Styles live in `src/app/styles/`, one file per section (tokens, base, motion, type, buttons, header, then each page's sections), imported in order by `src/app/globals.css`. Components are plain classes; Tailwind supplies only its reset.
 
 ## The world
 
@@ -79,4 +79,4 @@ One family, **Mona Sans** (variable, `wght` 200–900, `wdth` 75–125), self-ho
 
 Home: hero over the city → newest project rising out of it → the studio (statement and Viktor) → services as panels → process band → blog teaser (once posts exist). Services: head → panels → pricing → process → audit → FAQ. Page titles read `Page | Hej Studio`. Service: head with its scene → what you get (illustrated cards) → price band → process → related work → FAQ → other services as cards. Work, case study, About, Blog, Contact (form card in the sky), Privacy and 404 all start in the sky and end with the footer.
 
-The logo is the hej.studio wordmark (square dots), inlined in `src/components/ui/wordmark.tsx` with `currentColor`. The `(hej)` symbol is the favicon and app icon, white on the brand cobalt `#2a47e8`. The source files live in `public/brand/`; `public/email/wordmark-white.png` is the wordmark at 3x for email headers.
+The logo is the hej.studio wordmark (square dots), inlined in `src/components/ui/wordmark.tsx` with `currentColor`. The `(hej)` symbol is the favicon and app icon, white on the brand cobalt `#2a47e8`. The source files live in `assets/brand/`; `public/email/wordmark-white.png` is the wordmark at 3x for email headers.

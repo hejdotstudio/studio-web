@@ -12,7 +12,7 @@ import { postsIn } from "@/content/posts";
 import { getProjects } from "@/content/projects";
 import { getServices } from "@/content/services";
 import { founder } from "@/content/studio";
-import { localeTags } from "@/i18n/config";
+import { formatDate } from "@/i18n/format";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
 
@@ -29,10 +29,6 @@ export default async function Home() {
   const home = dict.home;
   const [latest] = getProjects(dict);
   const posts = postsIn(locale).slice(0, 3);
-  const date = new Intl.DateTimeFormat(localeTags[locale], {
-    dateStyle: "long",
-    timeZone: "UTC",
-  });
 
   return (
     <>
@@ -102,7 +98,7 @@ export default async function Home() {
                 <li key={post.slug}>
                   <Link href={href(`/blog/${post.slug}`)}>
                     <time dateTime={post.date}>
-                      {date.format(new Date(post.date))}
+                      {formatDate(locale, post.date)}
                     </time>
                     <h3>{post.title}</h3>
                     <p>{post.excerpt}</p>

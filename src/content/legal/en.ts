@@ -20,7 +20,7 @@ export const en: LegalDocs = {
       {
         heading: "What we collect, and why",
         blocks: [
-          "When you send an enquiry through the contact form, we receive the details you enter: your name, email address, company (if given), the services, budget and timeline you pick, and your message.",
+          "When you send an enquiry through the contact form, we receive the details you enter: your name, email address, company and website (if given), the services you pick, and your message.",
           "We use them only to reply to you, prepare a proposal and, if we work together, run the project. The legal basis is taking steps at your request before entering into a contract (Art. 6(1)(b) GDPR) and our legitimate interest in answering enquiries (Art. 6(1)(f) GDPR).",
           "The same applies when you email us directly.",
           "We never use your details for newsletters or marketing, and we never sell them.",

@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { FaqList } from "@/components/sections/faq-list";
 import { Label } from "@/components/sections/label";
 import { PageHead } from "@/components/sections/page-head";
-import { headArt } from "@/content/art";
 import { Process } from "@/components/sections/process";
 import { ServicePanels } from "@/components/sections/service-panels";
 import { Go } from "@/components/ui/go";
+import { headArt } from "@/content/art";
 import { getServices } from "@/content/services";
+import { twoDigits } from "@/i18n/format";
 import { alternates } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
 
@@ -57,7 +58,7 @@ export default async function ServicesPage() {
             {copy.pricing.items.map((item, i) => (
               <li key={item.title} className="rv">
                 <span className="col-n" aria-hidden>
-                  ({String(i + 1).padStart(2, "0")})
+                  ({twoDigits(i + 1)})
                 </span>
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>

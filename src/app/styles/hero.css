@@ -1,0 +1,124 @@
+/* ---------------------------------------------------------------- Hero */
+
+/* The headline in the sky, the city under it. The illustration's own sky starts in the
+   same blue, so the image slides up under the words without a seam. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--sky);
+  color: var(--white);
+  padding-top: clamp(132px, 15vw, 210px);
+}
+.hero-in {
+  position: relative;
+  z-index: 1;
+}
+.hero-title {
+  max-width: 14.5ch;
+  font-size: clamp(2.6rem, 6.1vw, 5.9rem);
+}
+.hero-lede {
+  max-width: 34em;
+  margin-top: clamp(20px, 2.4vw, 32px);
+  color: var(--on-blue);
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.hero .acts {
+  margin-top: clamp(28px, 3vw, 40px);
+}
+.hero-in > * {
+  animation: rise 1s var(--ease) both;
+}
+.hero-in > :nth-child(2) {
+  animation-delay: 90ms;
+}
+.hero-in > :nth-child(3) {
+  animation-delay: 180ms;
+}
+.hero-in > :nth-child(4) {
+  animation-delay: 270ms;
+}
+/* The city, in four layers stacked in one box (City). Each layer has its own depth:
+   --drift is how far it lags behind the page, the far ones most. */
+.city {
+  position: relative;
+  aspect-ratio: 2400 / 1029;
+}
+.city-layer {
+  object-fit: cover;
+  object-position: 52% 100%;
+  background: none;
+}
+.city-layer.l0 {
+  --drift: 24%;
+}
+.city-layer.l1 {
+  --drift: 16%;
+}
+.city-layer.l2 {
+  --drift: 8%;
+}
+.city-layer.l3 {
+  --drift: 0%;
+}
+.hero-city {
+  margin-top: -16vw;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+@keyframes drift {
+  to {
+    translate: 0 var(--drift);
+  }
+}
+/* On arrival the near layers settle a little later than the far ones. */
+@keyframes settle {
+  from {
+    transform: translateY(var(--settle));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-city .city-layer {
+    --settle: calc(var(--drift) * 0.25 + 3%);
+    animation: settle 1.6s var(--ease) both;
+  }
+  .hero-city .l3 {
+    animation-delay: 120ms;
+  }
+  @supports (animation-timeline: scroll()) {
+    .hero-city .city-layer {
+      animation:
+        settle 1.6s var(--ease) both,
+        drift linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range:
+        normal,
+        0 100vh;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-in > * {
+    animation: none;
+  }
+}
+@media (max-width: 699px) {
+  .hero-city {
+    margin-top: -24px;
+    aspect-ratio: auto;
+    height: 300px;
+  }
+}
+
+/* The newest project rises out of the city, like Cognito's reference cards. */
+.latest {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(-150px, -8vw, -48px);
+}

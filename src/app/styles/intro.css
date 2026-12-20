@@ -1,0 +1,43 @@
+/* ---------------------------------------------------------------- Intro */
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: end;
+}
+.intro-txt {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 56px);
+}
+.person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+.person b {
+  display: block;
+  font-weight: 600;
+  font-stretch: 110%;
+}
+.person span {
+  color: var(--dim);
+  font-size: 15px;
+}
+.intro-photo,
+.founder-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--r-xl);
+}
+@media (max-width: 899px) {
+  .intro-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .intro-photo {
+    max-width: 440px;
+  }
+}

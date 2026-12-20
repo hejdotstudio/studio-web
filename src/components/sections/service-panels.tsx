@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Go } from "@/components/ui/go";
 import type { Service } from "@/content/services";
+import { twoDigits } from "@/i18n/format";
 
 /**
  * The four services as (ant)-style panels, edge to edge and a screen tall: a tinted half
  * with the name, what's included and the way in; the other half a scene from the
  * illustrated Ostrava. On wide screens each panel sticks as it reaches the top and the
- * next slides over it, while the covered one sinks back (all in globals.css). A row of
+ * next slides over it, while the covered one sinks back (all in styles/service-panels.css). A row of
  * the four names marks which one you're on.
  */
 export function ServicePanels({
@@ -37,7 +38,7 @@ export function ServicePanels({
                 ))}
               </ul>
               <span className="panel-n" aria-hidden>
-                ({String(i + 1).padStart(2, "0")})
+                ({twoDigits(i + 1)})
               </span>
               <H className="panel-name">{service.name}</H>
               <p className="panel-short">{service.short}</p>

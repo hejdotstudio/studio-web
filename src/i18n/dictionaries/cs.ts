@@ -20,16 +20,12 @@ export const cs: Dictionary = {
     home: "Úvod",
     letsTalk: "Napište nám",
     startProject: "Začít projekt",
-    getAudit: "Chci audit zdarma",
     readCase: "Prohlédnout projekt",
-    allWork: "Všechny projekty",
     allServices: "Všechny služby",
     allPosts: "Všechny články",
     more: "Zjistit víc",
-    dismiss: "Zavřít",
     optional: "nepovinné",
     privacy: "Ochrana osobních údajů",
-    privacyShort: "Soukromí",
     cookies: {
       label: "Informace o cookies",
       message:
@@ -211,7 +207,6 @@ export const cs: Dictionary = {
   cta: {
     title: "Pojďme se pobavit.",
     body: "Napište nám, kde chcete být za půl roku. Viktor čte každou zprávu sám a odpoví do dvou pracovních dnů.",
-    email: "Nebo rovnou na e-mail",
   },
 
   footer: {
@@ -374,8 +369,6 @@ export const cs: Dictionary = {
       company: "Firma",
       website: "Web",
       details: "Kde chcete být za půl roku?",
-      budget: "Rozpočet",
-      timeline: "Termín",
     },
     // Formulář se ptá na jednu věc po druhé.
     flow: {
@@ -402,7 +395,6 @@ export const cs: Dictionary = {
       back: "Předchozí otázka",
       next: "Další otázka",
       press: "stiskněte",
-      newLine: "Shift + Enter pro nový řádek",
       progress: "Otázka {0} z {1}",
     },
     privacyNote: "Vaše údaje použijeme jen k odpovědi.",
@@ -427,18 +419,6 @@ export const cs: Dictionary = {
         "Marketing a reklama",
         "SEO a péče",
         "Růstový audit zdarma",
-      ],
-      budgets: [
-        "< 3 000 €",
-        "3 000 – 8 000 €",
-        "8 000 – 20 000 €",
-        "20 000 € +",
-      ],
-      timelines: [
-        "Co nejdřív",
-        "Do 3 měsíců",
-        "Později letos",
-        "Zatím se jen rozhlížím",
       ],
     },
   },

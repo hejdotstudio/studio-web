@@ -1,4 +1,4 @@
-// The hej.studio wordmark, from public/brand/wordmark - asset.svg. Inlined and filled with
+// The hej.studio wordmark, from assets/brand/wordmark - asset.svg. Inlined and filled with
 // currentColor, so one mark serves the paper, white and blue surfaces. To change the logo,
 // replace WORDMARK_VIEWBOX and WORDMARK_PATHS with the new mark's (the header, footer and
 // link preview all draw it from here).
@@ -29,7 +29,7 @@ export const WORDMARK_PATHS = [
   "M91.43,9.99c0-3.37,2.49-5.86,5.96-5.86s5.97,2.49,5.97,5.86-2.49,5.87-5.97,5.87S91.43,13.37,91.43,9.99ZM100.91,9.99c0-2.14-1.51-3.59-3.52-3.59s-3.52,1.45-3.52,3.59,1.52,3.58,3.52,3.58S100.91,12.14,100.91,9.99Z",
 ];
 
-/** Decorative: the link around it carries the name. Sized by `.logo svg` in globals.css. */
+/** Decorative: the link around it carries the name. Sized by `.logo svg` in styles/header.css. */
 export function Wordmark({ className }: { className?: string }) {
   return (
     <svg

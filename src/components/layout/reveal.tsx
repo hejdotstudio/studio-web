@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 /**
  * Lets `.rv` elements rise into place once as they scroll into view. Without JavaScript,
- * or with reduced motion, everything simply shows (see `.js .rv` in globals.css).
+ * or with reduced motion, everything simply shows (see `.js .rv` in styles/base.css).
  */
 export function Reveal() {
   const pathname = usePathname();

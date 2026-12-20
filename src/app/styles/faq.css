@@ -1,0 +1,74 @@
+/* ---------------------------------------------------------------- FAQ */
+
+.faq {
+  padding-block: var(--sec);
+}
+.sec + .faq {
+  padding-top: 0;
+}
+.faq-list {
+  margin-top: calc(clamp(28px, 3.6vw, 52px) * -1);
+}
+.faq-list details {
+  border-bottom: 1px solid var(--line-strong);
+}
+.faq-list summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding-block: clamp(16px, 2vw, 24px);
+}
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.faq-q {
+  font-size: clamp(1.2rem, 2vw, 1.75rem);
+  font-weight: 520;
+  font-stretch: 115%;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  transition: color 200ms;
+}
+.faq-list summary:hover .faq-q {
+  color: var(--sky);
+}
+/* A + drawn with two bars, which turns into a × as the answer opens. */
+.faq-list summary::after {
+  content: "";
+  box-sizing: border-box;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background:
+    linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat;
+  transition:
+    rotate 420ms var(--ease),
+    background-color 300ms,
+    border-color 300ms;
+}
+.faq-list details[open] summary::after {
+  rotate: 45deg;
+  background-color: var(--sun);
+  border-color: var(--sun);
+}
+.faq-list details:has(.faq-body[data-closing]) summary::after {
+  rotate: 0deg;
+  background-color: transparent;
+  border-color: var(--ink);
+}
+.faq-body {
+  overflow: hidden;
+}
+.faq-body p {
+  margin: 0;
+  max-width: 40em;
+  padding-bottom: clamp(18px, 2.2vw, 26px);
+  color: var(--dim);
+  font-size: 18px;
+  line-height: 1.55;
+}

@@ -33,13 +33,14 @@ Keep keys in `.env.local`, which is not committed. With a real key set, submitti
 | Path                      | What                                                                                        |
 | ------------------------- | ------------------------------------------------------------------------------------------- |
 | `src/app/[lang]/`         | Pages; every page exists in each language                                                   |
-| `src/app/globals.css`     | Tokens and every component's styles                                                         |
-| `src/components/`         | `home/`, `layout/` (header, footer, transitions, reveals), `ui/`, `work/`, `sections/`      |
+| `src/app/styles/`         | Tokens and styles, one file per section, imported in order by `src/app/globals.css`         |
+| `src/components/`         | `layout/` (header, footer, notices, reveals), `sections/`, `ui/`, `home/`, `blog/`          |
 | `src/i18n/dictionaries/`  | All copy. `en.ts` defines the shape; a missing key in `cs.ts` fails the build               |
 | `src/content/`            | Site details and socials (`site.ts`), case studies (`projects.ts`), the founder, legal text |
 | `src/emails/`, `src/lib/` | Enquiry emails (React Email) and sending them                                               |
 | `src/proxy.ts`            | Routing: Czech at clean URLs, `/cs/…` redirects there, retired languages go to English      |
-| `public/`                 | Icons, screenshots, the portrait, email images                                              |
+| `public/`                 | Icons, illustrations, screenshots, the portrait, email images                               |
+| `assets/`                 | Files the build reads but doesn't serve: logo sources, the link-preview font                |
 
 ## Adding a case study
 

@@ -54,10 +54,10 @@ export async function submitContact(
   if (formData.get("website"))
     return { status: "success", submittedAt: Date.now() };
 
-  // Choices arrive as labels in the visitor's language; keep their indexes so each email can
-  // show them in its own language. Anything that isn't one of our options is dropped.
-  const choice = (list: string[], value: FormDataEntryValue | null) => {
-    const index = list.indexOf(String(value ?? ""));
+  // Services arrive as labels in the visitor's language; keep their indexes so each email can
+  // name them in its own language. Anything that isn't one of our options is dropped.
+  const serviceIndex = (value: FormDataEntryValue) => {
+    const index = options.services.indexOf(String(value));
     return index === -1 ? null : index;
   };
 
@@ -65,10 +65,8 @@ export async function submitContact(
     locale,
     services: formData
       .getAll("services")
-      .map((value) => choice(options.services, value))
+      .map(serviceIndex)
       .filter((index) => index !== null),
-    budget: choice(options.budgets, formData.get("budget")),
-    timeline: choice(options.timelines, formData.get("timeline")),
     name: line(formData.get("name"), 200),
     email: line(formData.get("email"), 254),
     company: line(formData.get("company"), 200),

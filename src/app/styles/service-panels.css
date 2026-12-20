@@ -1,0 +1,217 @@
+/* ---------------------------------------------------------------- Service panels */
+
+/* No space after the panels: the last one runs straight into the next band. */
+.services-home,
+.services-list {
+  padding-top: var(--sec);
+}
+/* One panel per service, edge to edge: the text on its tint, lined up with the page's
+   grid, and the illustration filling the other half. */
+.panels {
+  timeline-scope: --p1, --p2, --p3;
+}
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--t0);
+}
+.panel.t1 {
+  background: var(--t1);
+}
+.panel.t2 {
+  background: var(--t2);
+}
+.panel.t3 {
+  background: var(--t3);
+}
+.panel-txt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 22px;
+  padding: clamp(48px, 7vw, 112px) clamp(32px, 5vw, 80px)
+    clamp(48px, 7vw, 112px)
+    max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
+}
+/* The four names, the current one filled: where you are in the stack. */
+.panel-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 clamp(4px, 2vh, 24px);
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: 0.01em;
+}
+.panel-tabs li {
+  padding: 5px 12px;
+  border: 1.5px solid rgb(13 22 71 / 0.28);
+  border-radius: 999px;
+  color: rgb(13 22 71 / 0.6);
+}
+.panel-tabs li.on {
+  border-color: var(--night);
+  background: var(--night);
+  color: var(--white);
+}
+.panel-n {
+  font-size: 15px;
+  font-weight: 600;
+  font-stretch: 110%;
+}
+.panel-name {
+  font-size: clamp(2.8rem, 6.4vw, 6.4rem);
+  font-weight: 540;
+  font-stretch: 125%;
+  line-height: 0.96;
+  letter-spacing: -0.032em;
+}
+.panel-short {
+  max-width: 26em;
+  font-size: clamp(1.1rem, 1.35vw, 1.3rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.panel .go {
+  margin-top: 10px;
+}
+.panel-art {
+  display: block;
+  overflow: hidden;
+  background: var(--sky);
+}
+.panel-art img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 70%;
+  background: none;
+}
+/* Wide screens: a screen-tall stack. Each panel sticks at the top; the next one slides
+   over it, and while it does (its own view timeline, --p1 to --p3) the one underneath
+   shrinks back and dims. The illustration settles in as its panel arrives. */
+@media (min-width: 800px) and (min-height: 560px) {
+  .panel {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    overflow: hidden;
+    transform-origin: 50% 0;
+  }
+  /* Exactly a screen tall (unless the text needs more): the art fills its half rather
+     than setting the height, so nothing hides under the next panel. */
+  .panel-txt {
+    padding-block: clamp(32px, 7vh, 112px);
+  }
+  .panel-art {
+    position: relative;
+  }
+  .panel-art img {
+    position: absolute;
+    inset: 0;
+  }
+  .panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--night);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .panel.t1 {
+    view-timeline: --p1;
+  }
+  .panel.t2 {
+    view-timeline: --p2;
+  }
+  .panel.t3 {
+    view-timeline: --p3;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      /* Rounded while it slides in, square once it fills the screen, rounded again
+         as the next one covers it. A panel arrives after one screen of scrolling;
+         ranges are in lengths because Chrome stretches a sticky element's named
+         `entry` range by the time it stays stuck. */
+      .panel {
+        animation:
+          square linear both,
+          sink linear both;
+        animation-range:
+          entry 65svh entry 100svh,
+          entry 0px entry 100svh;
+      }
+      .panel::after {
+        animation: dim linear both;
+        animation-range: entry 0px entry 100svh;
+      }
+      .panel.t0 {
+        animation-timeline: view(), --p1;
+      }
+      .panel.t1 {
+        animation-timeline: view(), --p2;
+      }
+      .panel.t2 {
+        animation-timeline: view(), --p3;
+      }
+      .panel.t0::after {
+        animation-timeline: --p1;
+      }
+      .panel.t1::after {
+        animation-timeline: --p2;
+      }
+      .panel.t2::after {
+        animation-timeline: --p3;
+      }
+      .panel.t3 {
+        animation: square linear both;
+        animation-timeline: view();
+        animation-range: entry 65svh entry 100svh;
+      }
+      .panel.t3::after {
+        animation: none;
+      }
+      .panel-art img {
+        animation: settle-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0px entry 100svh;
+      }
+    }
+  }
+}
+@keyframes square {
+  from {
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+  }
+}
+@keyframes sink {
+  to {
+    scale: 0.92;
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+  }
+}
+@keyframes dim {
+  to {
+    opacity: 0.5;
+  }
+}
+@keyframes settle-in {
+  from {
+    scale: 1.14;
+  }
+}
+@media (max-width: 799px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel-art {
+    order: -1;
+    aspect-ratio: 4 / 3;
+  }
+}
